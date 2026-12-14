@@ -171,6 +171,73 @@ h2.sec{font-size:22px;margin:18px 2px 6px}
   .handle{width:30px}
   .who b{max-width:110px;overflow:hidden;text-overflow:ellipsis}
 }
+
+:root{--bg:#f5f7fb;--bg2:#eef3fa;--card:#ffffff;--card2:#f7f9fc;--ink:#101828;--muted:#6b7a90;
+ --line:#e4eaf2;--shadow:0 2px 10px rgba(16,24,40,.06);--chip:#edf1f7;--accent:#009e83;--accent-ink:#fff}
+[data-theme=dark]{--bg:#070d1f;--bg2:#0a1226;--card:#0c162e;--card2:#101c38;--ink:#ffffff;--muted:#8fa3c8;
+ --line:#1a2947;--shadow:none;--chip:#14213f;--accent:#00d9b5;--accent-ink:#04241c;
+ --mint:#0d3b2e;--mint-i:#2ee6a8;--peach:#4a2a12;--peach-i:#ffb37a;--sky:#123a5c;--sky-i:#6fc3ff;
+ --lav:#33245e;--lav-i:#c4a8ff;--butter:#4d3f10;--butter-i:#ffd968;--rose:#4d1f33;--rose-i:#ff9db4;
+ --good:#2ee6a8;--bad:#ff5c7a}
+body{background:var(--bg)}
+nav.tabs{background:transparent;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:0;gap:2px}
+nav.tabs button{background:transparent;color:var(--muted);border-radius:0;padding:12px 10px 10px;
+ font-size:12.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;box-shadow:inset 0 -3px 0 transparent}
+nav.tabs button.on{background:transparent;color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
+.chips{gap:7px}
+.chip{border-radius:999px;padding:8px 16px;background:var(--chip);color:var(--muted);
+ font-weight:800;font-size:13px;letter-spacing:.4px;border:1.5px solid transparent}
+.chip.on{background:var(--card2);color:var(--ink);border-color:var(--accent)}
+.search{background:var(--card2);border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.tierdiv{border-radius:10px;margin:20px 0 0;padding:7px 12px;font-size:12px;letter-spacing:.7px;text-transform:uppercase}
+.tierdiv span{text-transform:none;letter-spacing:0}
+.brow{display:block;background:var(--card);border:none;border-bottom:1px solid var(--line);
+ border-radius:0;box-shadow:none;margin:0;padding:12px 4px 10px;cursor:pointer}
+.brow .btop{display:flex;align-items:center;gap:11px}
+.brow .rk{font-size:16px;font-weight:800;min-width:26px;text-align:center;color:var(--ink)}
+.brow .ava{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;
+ justify-content:center;font-weight:900;font-size:14px;letter-spacing:.3px}
+.brow .main{flex:1;min-width:0}
+.brow .nm{font-weight:800;font-size:16.5px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .sub{color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .sub .rdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.brow .sub .role{font-weight:800}
+.role-WK{color:#e07b39}.role-BAT{color:#2f8fd0}.role-AR{color:#8b6fd8}.role-BOWL{color:#12a37a}
+[data-theme=dark] .role-WK{color:#ffb37a}[data-theme=dark] .role-BAT{color:#6fc3ff}
+[data-theme=dark] .role-AR{color:#c4a8ff}[data-theme=dark] .role-BOWL{color:#2ee6a8}
+.rdot-WK{background:#e07b39}.rdot-BAT{background:#2f8fd0}.rdot-AR{background:#8b6fd8}.rdot-BOWL{background:#12a37a}
+.projbox{flex-shrink:0;background:var(--card2);border-radius:12px;padding:6px 12px 7px;text-align:center;min-width:74px}
+.projbox small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.2px}
+.projbox b{font-size:19px;font-weight:900;letter-spacing:-.3px}
+.statstrip{display:flex;gap:26px;padding:9px 4px 2px 81px;overflow-x:auto;scrollbar-width:none}
+.statstrip .st{flex-shrink:0}
+.statstrip .st small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.statstrip .st b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.brow .detail{display:none;padding:10px 4px 4px 81px;color:var(--muted);font-size:13px;line-height:1.55}
+.brow.open .detail{display:block}
+.brow .detail .dgrid2{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:6px}
+.brow .detail b{color:var(--ink)}
+.movebtns{gap:2px}
+.movebtns button{width:26px;height:22px;border-radius:7px;background:transparent;color:var(--muted);font-size:12px}
+.handle{width:24px;height:44px;color:var(--muted);opacity:.55;font-size:15px}
+.delta{font-size:12px}
+table{background:var(--card)}
+th{letter-spacing:1px;font-size:10.5px;padding:10px 8px}
+td{padding:11px 8px;border-bottom:1px solid var(--line)}
+td .nm{font-size:14.5px}
+.tblwrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.dpick{background:var(--card);border:none;border-bottom:1px solid var(--line);border-radius:0;padding:11px 4px}
+.dgrid{gap:0}
+.dpick .pk{color:var(--ink);font-size:15px;min-width:28px}
+.dpick .nm{font-size:15px}
+.round h3{letter-spacing:.8px;text-transform:uppercase;font-size:12.5px;color:var(--muted)}
+@media(max-width:560px){
+ .statstrip,.brow .detail{padding-left:4px}
+ .brow .ava{width:40px;height:40px;font-size:13px}
+ .projbox{min-width:66px;padding:5px 9px 6px}.projbox b{font-size:17px}
+ #statTable th:nth-child(8),#statTable td:nth-child(8),#statTable th:nth-child(9),#statTable td:nth-child(9),
+ #statTable th:nth-child(10),#statTable td:nth-child(10),#statTable th:nth-child(11),#statTable td:nth-child(11){display:none}
+}
 </style></head><body><div class="wrap">
 <header class="top"><div>
 <h1>Fasak IPL <span class="hl">2027</span></h1>
@@ -188,14 +255,14 @@ h2.sec{font-size:22px;margin:18px 2px 6px}
 
 <section class="tab on" id="tab-board">
 <div class="card"><b>How this board ranks</b>
-<p class="note">Projected 2027 points start from recent form — 2026 (heavier) and 2025 CricBattle totals in Fasak scoring, partial-season floor, regression to the mean — then blend in a <b>career prior</b>: what a locked-XI player with that all-time IPL record (seasons, elite 500-run / 18-wicket years, career volume) would normally score. The prior carries 30–45% weight for proven stars with long elite track records and almost none for breakouts like Vaibhav, so one bad year (Bumrah, SKY) regresses toward the career mean instead of cratering, and one spike year regresses down the same way. Two straight years far below the prior halves its weight — that's decline, not a blip. XI certainty, auction and overseas-XI discounts, a softened age curve and modest retire risk apply after the blend, and players are ranked by projected points adjusted for <b>role scarcity</b> — how hard that role is to replace from the pool. <b>Roles are official CricBattle designations</b> from the Fasak IPL 26 Player Ranking role tabs (269 players, extracted Dec 14) — not research guesses. That matters: Rashid Khan and Abhishek Sharma are AR, Anshul Kamboj, Pat Cummins and Harshal Patel are AR, and Angkrish Raghuvanshi, Tristan Stubbs and Finn Allen are BAT, not WK. Only names absent from the CricBattle list (new/auction pool) carry a provisional role, flagged "role TBC". Each row shows projected points, value over replacement at his role, and his rank within that role. Rows tagged "career prior ↑/↓" are where the prior moved the projection a lot. Unavailable and excluded: Dhoni (retired), Head and Starc (opted out), Marsh and Jansen (retired from IPL), Rahane, Bethell, Maxwell. Pre-auction starting point for debate, not a prediction; squads and projections update after the Dec 15 auction.</p>
+<p class="note">Projected 2027 points start from recent form — 2026 (heavier) and 2025 CricBattle totals in Fasak scoring, partial-season floor, regression to the mean — then blend in a <b>career prior</b>: what a locked-XI player with that all-time IPL record (seasons, elite 500-run / 18-wicket years, career volume) would normally score. The prior carries 30–45% weight for proven stars with long elite track records and almost none for breakouts like Vaibhav, so one bad year (Bumrah, SKY) regresses toward the career mean instead of cratering, and one spike year regresses down the same way. Two straight years far below the prior halves its weight — that's decline, not a blip. XI certainty, auction and overseas-XI discounts, a softened age curve and modest retire risk apply after the blend, and players are ranked by projected points adjusted for <b>role scarcity</b> — how hard that role is to replace from the pool. <b>Roles are official CricBattle designations</b> from the Fasak IPL 26 Player Ranking role tabs (269 players, extracted Dec 14) — not research guesses. That matters: Rashid Khan and Abhishek Sharma are AR, Anshul Kamboj, Pat Cummins and Harshal Patel are AR, and Angkrish Raghuvanshi, Tristan Stubbs and Finn Allen are BAT, not WK. Only names absent from the CricBattle list (new/auction pool) carry a provisional role, flagged "role TBC". Tap a player for the full detail — value over replacement, career-prior effect, draft history. Unavailable and excluded: Dhoni (retired), Head and Starc (opted out), Marsh and Jansen (retired from IPL), Rahane, Bethell, Maxwell. Pre-auction starting point for debate, not a prediction; squads and projections update after the Dec 15 auction.</p>
 <p class="note" id="metaLine"></p></div>
 <div id="viewBanner"></div>
 <div class="toolbar"><input class="search" id="boardSearch" placeholder="Search player…">
 <div class="chips" id="boardChips"></div>
 <button class="btn ghost small" id="resetBtn">Reset to Milo's board</button>
 <span class="status" id="saveStatus"></span></div>
-<p class="note">Drag the ⠿ handle or use ↑ ↓. Your order autosaves under your name. Tier bands are Milo's; +/- shows how far you've moved a player from Milo's rank.</p>
+<p class="note">Tap a player for detail. Drag the ⠿ handle or use ↑ ↓ — your order autosaves under your name.</p>
 <div id="boardList"></div>
 </section>
 
@@ -253,7 +320,12 @@ const API = "https://mantledb.sh/v2/fasakipl2027-2600587bef9c";
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const byId={}; DATA.board.forEach(p=>byId[p.id]=p);
 const miloOrder=DATA.board.map(p=>p.id), miloRank={}; miloOrder.forEach((id,i)=>miloRank[id]=i+1);
-let me=null, order=miloOrder.slice(), viewing=null, boardFilter="ALL", saveTimer=null;
+let me=null, order=miloOrder.slice(), viewing=null, boardFilter="ALL", saveTimer=null, expandedId=null;
+const draftPicks={}; ["2026","2025"].forEach(y=>(DATA.drafts[y]||[]).forEach(p=>{
+ (draftPicks[p.name]=draftPicks[p.name]||[]).push(y+" pick "+p.pick+" ("+p.manager+")");}));
+const initials=n=>{const w=n.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean);
+ return ((w[0]||"")[0]||"")+((w.length>1?w[w.length-1][0]:"")||"");};
+const AVATEXT={CSK:"#3d2f00",GT:"#ffffff",AUCTION:"#2c1e4d"};
 const TEAMCOLORS={CSK:"#f9cd05",MI:"#004ba0",RCB:"#ec1c24",KKR:"#3a225d",SRH:"#f26522",RR:"#ea1a85",DC:"#17479e",PBKS:"#ed1b24",LSG:"#a72056",GT:"#1c1c1c",AUCTION:"#b8a6d9"};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -326,16 +398,33 @@ function renderBoard(){
    d.className="tierdiv";d.style.background=`var(--tier${t.tier})`;
    d.innerHTML=`Tier ${t.tier} · ${esc(t.name)} <span>${esc(t.ranks)} — ${esc(t.rationale)}</span>`;list.appendChild(d);}
   shown++;
-  const row=document.createElement("div");row.className="brow";row.dataset.id=id;
-  row.style.borderLeftColor=`var(--tier${p.tier})`;
-  row.innerHTML=`<div class="rk">${i+1}</div>
-   <div class="main"><div class="nm">${esc(p.name)} <span class="pos ${p.role}">${p.role}</span></div>
-   <div class="meta"><span class="dot2" style="background:${TEAMCOLORS[p.team]||"#ccc"}"></span>${p.team==="AUCTION"?"Auction pool":p.team} · age ${p.age}${p.os?" · overseas":""} · ${p.xi} XI · ${p.role}${p.role_rank} · 2026 ${p.pts26??"—"} pts · 2025 ${p.pts25??"—"}</div>
-   <div class="meta">${esc(p.note||"")}${Math.abs(p.prior_delta||0)>=60?` <span class="pill">career prior ${p.prior_delta>0?"↑":"↓"} ${p.prior_delta>0?"+":""}${p.prior_delta}</span>`:""}${p.dual?` <span class="pill">role TBC</span>`:""}</div></div>
-   <div class="nums"><div class="ppg">${p.proj}<small> proj</small></div>
-   <div class="meta">Value over replacement ${p.vorp>0?"+":""}${p.vorp} · Rd ${p.round}</div>${deltaHtml(id,i+1)}</div>
+  const row=document.createElement("div");row.className="brow"+(expandedId===id?" open":"");row.dataset.id=id;
+  const teamLabel=p.team==="AUCTION"?"Auction pool":p.team;
+  const d=miloRank[id]-i-1;
+  row.innerHTML=`<div class="btop"><div class="rk">${i+1}</div>
+   <div class="ava" style="background:${TEAMCOLORS[p.team]||"#8fa3c8"};color:${AVATEXT[p.team]||"#fff"}">${esc(initials(p.name))}</div>
+   <div class="main"><div class="nm">${esc(p.name)}</div>
+   <div class="sub"><span class="rdot rdot-${p.role}"></span><span class="role role-${p.role}">${p.role}</span> · ${teamLabel}${d!==0?` · ${deltaHtml(id,i+1)}`:""}</div></div>
+   <div class="projbox"><small>PROJ</small><b>${p.proj}</b></div>
    ${readOnly?"":`<div class="movebtns"><button data-m="-1" aria-label="Move up">↑</button><button data-m="1" aria-label="Move down">↓</button></div>
-   <div class="handle" title="Drag">⠿</div>`}`;
+   <div class="handle" title="Drag">⠿</div>`}</div>
+   <div class="statstrip">
+    <div class="st"><small>2026 pts</small><b>${p.pts26??"—"}</b></div>
+    <div class="st"><small>2025 pts</small><b>${p.pts25??"—"}</b></div>
+    <div class="st"><small>Age</small><b>${p.age}</b></div>
+    <div class="st"><small>${p.role} rank</small><b>${p.role_rank}</b></div>
+   </div>
+   <div class="detail"><div class="dgrid2">
+    <span>Value over replacement <b>${p.vorp>0?"+":""}${p.vorp}</b></span>
+    <span>Round <b>${p.round}</b></span><span>XI <b>${p.xi}</b></span>
+    ${p.os?"<span>Overseas</span>":""}
+    ${Math.abs(p.prior_delta||0)>=60?`<span>Career prior <b>${p.prior_delta>0?"↑ +":"↓ "}${p.prior_delta}</b></span>`:""}
+    ${p.dual?"<span>Role TBC</span>":""}
+    ${draftPicks[p.name]?`<span>Drafted <b>${esc(draftPicks[p.name].join(" · "))}</b></span>`:""}
+   </div>${p.note?esc(p.note):""}</div>`;
+  row.addEventListener("click",e=>{if(e.target.closest(".movebtns,.handle"))return;
+   expandedId=expandedId===id?null:id;
+   list.querySelectorAll(".brow").forEach(r=>r.classList.toggle("open",r.dataset.id===expandedId));});
   if(!readOnly){row.querySelectorAll(".movebtns button").forEach(b=>b.onclick=()=>movePlayer(id,+b.dataset.m));
    const h=row.querySelector(".handle"); h.addEventListener("pointerdown",e=>startDrag(e,row));}
   list.appendChild(row);});
@@ -370,7 +459,8 @@ function renderStats(){
    return (typeof x==="string"?String(x).localeCompare(String(y)):(x??-1)-(y??-1))*statSort.dir;});
  const cols=[["rank","#"],["name","Player"],["role","Role"],["ipl","IPL"],["total","Pts"],["runs","Runs"],["wkts","Wkts"],["fours","4s"],["sixes","6s"],["ct","Ct"],["mom","MOM"],["pick","Pick"],["owner","Owner"]];
  $("#statTable").innerHTML="<tr>"+cols.map(([k,l])=>`<th data-k="${k}" class="${k==="name"||k==="owner"?"l":""}" style="cursor:pointer">${l}${statSort.k===k?(statSort.dir<0?" ↓":" ↑"):""}</th>`).join("")+"</tr>"+
- rows.map(r=>`<tr><td>${r.rank}</td><td class="l"><span class="nm">${esc(r.name)}</span></td>
+ rows.map(r=>`<tr><td>${r.rank}</td><td class="l"><span class="nm">${esc(r.name)}</span>
+  <div class="sub" style="color:var(--muted);font-size:12px">${r.role?`<span class="rdot rdot-${r.role}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px"></span><span class="role role-${r.role}" style="font-weight:800">${r.role}</span> · `:""}${esc(r.ipl)}</div></td>
   <td>${r.role?`<span class="pos ${r.role}">${r.role}</span>`:""}</td><td>${esc(r.ipl)}</td>
   <td><b>${r.total}</b></td><td>${r.runs}</td><td>${r.wkts}</td><td>${r.fours}</td><td>${r.sixes}</td>
   <td>${r.ct}</td><td>${r.mom}</td><td>${r.pick??"—"}</td><td class="l">${esc(r.owner||"—")}</td></tr>`).join("");
@@ -391,9 +481,12 @@ function renderDraft(){
   const rows=picks.filter(p=>p.round===rd&&(!mgr||p.manager===mgr)&&(!q||p.name.toLowerCase().includes(q)));
   if(!rows.length)continue;
   html+=`<div class="round"><h3>Round ${rd}</h3><div class="dgrid">`+rows.map(p=>
-   `<div class="dpick"><div class="pk">${p.pick}</div><div><div class="nm">${esc(p.name)}
-    ${p.role?`<span class="pos ${p.role}">${p.role}</span>`:""}</div>
-    <div class="by">${esc(p.manager)} · ${esc(p.ipl)} · finished rank ${p.rank} · ${p.total} pts</div></div></div>`).join("")+"</div></div>";}
+   `<div class="dpick"><div class="pk">${p.pick}</div>
+    <div class="ava" style="width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;background:${TEAMCOLORS[p.ipl]||"#8fa3c8"};color:${AVATEXT[p.ipl]||"#fff"}">${esc(initials(p.name))}</div>
+    <div style="flex:1;min-width:0"><div class="nm">${esc(p.name)}</div>
+    <div class="by">${p.role?`<span class="rdot rdot-${p.role}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px"></span><span class="role role-${p.role}" style="font-weight:800">${p.role}</span> · `:""}${esc(p.ipl)} · ${esc(p.manager)}</div>
+    <div class="by" style="text-transform:uppercase;letter-spacing:.8px;font-size:10.5px;margin-top:3px">Finished rank ${p.rank}</div></div>
+    <div class="projbox"><small>PTS</small><b>${p.total}</b></div></div>`).join("")+"</div></div>";}
  $("#draftList").innerHTML=html||'<div class="empty">No picks match.</div>';}
 $("#draftMgr").addEventListener("change",renderDraft);
 $("#draftSearch").addEventListener("input",renderDraft);
@@ -436,18 +529,20 @@ function renderGod(){
  const avg={};miloOrder.forEach(id=>{avg[id]=all.reduce((s,o)=>s+o.indexOf(id)+1,0)/all.length;});
  const cons=miloOrder.slice().sort((a,b)=>avg[a]-avg[b]).slice(0,60);
  $("#consensus").innerHTML=cons.map((id,i)=>{const p=byId[id];
-  return `<div class="brow"><div class="rk">${i+1}</div><div class="main">
-   <div class="nm">${esc(p.name)} <span class="pos ${p.role}">${p.role}</span></div>
-   <div class="meta">avg rank ${avg[id].toFixed(1)} across ${all.length} board(s) · Milo #${miloRank[id]}</div></div>
-   <div class="nums">${deltaHtml(id,i+1)}</div></div>`;}).join("");
+  return `<div class="brow"><div class="btop"><div class="rk">${i+1}</div>
+   <div class="ava" style="background:${TEAMCOLORS[p.team]||"#8fa3c8"};color:${AVATEXT[p.team]||"#fff"}">${esc(initials(p.name))}</div>
+   <div class="main"><div class="nm">${esc(p.name)}</div>
+   <div class="sub"><span class="rdot rdot-${p.role}"></span><span class="role role-${p.role}">${p.role}</span> · ${p.team==="AUCTION"?"Auction pool":p.team} · avg rank ${avg[id].toFixed(1)} · Milo #${miloRank[id]}</div></div>
+   <div class="projbox"><small>PROJ</small><b>${p.proj}</b></div></div></div>`;}).join("");
  if(boards.length<2){$("#disagree").innerHTML='<div class="empty">Need 2+ saved boards.</div>';return;}
  const spread=miloOrder.map(id=>{const rs=boards.map(o=>o.indexOf(id)+1);
    return{id,lo:Math.min(...rs),hi:Math.max(...rs),sp:Math.max(...rs)-Math.min(...rs)};})
   .sort((a,b)=>b.sp-a.sp).slice(0,12);
  $("#disagree").innerHTML=spread.map(s=>{const p=byId[s.id];
-  return `<div class="brow"><div class="rk">${s.sp}</div><div class="main">
-   <div class="nm">${esc(p.name)} <span class="pos ${p.role}">${p.role}</span></div>
-   <div class="meta">ranked between #${s.lo} and #${s.hi} · Milo #${miloRank[s.id]}</div></div></div>`;}).join("");}
+  return `<div class="brow"><div class="btop"><div class="rk">${s.sp}</div>
+   <div class="ava" style="background:${TEAMCOLORS[p.team]||"#8fa3c8"};color:${AVATEXT[p.team]||"#fff"}">${esc(initials(p.name))}</div>
+   <div class="main"><div class="nm">${esc(p.name)}</div>
+   <div class="sub"><span class="rdot rdot-${p.role}"></span><span class="role role-${p.role}">${p.role}</span> · ranked #${s.lo}–#${s.hi} · Milo #${miloRank[s.id]}</div></div></div></div>`;}).join("");}
 $("#godRefresh").onclick=loadGod;
 $("#inclMilo").addEventListener("change",renderGod);
 /* init */
