@@ -254,9 +254,6 @@ td .nm{font-size:14.5px}
 </nav>
 
 <section class="tab on" id="tab-board">
-<div class="card"><b>How this board ranks</b>
-<p class="note">Projected 2027 points start from recent form — 2026 (heavier) and 2025 CricBattle totals in Fasak scoring, partial-season floor, regression to the mean — then blend in a <b>career prior</b>: what a locked-XI player with that all-time IPL record (seasons, elite 500-run / 18-wicket years, career volume) would normally score. The prior carries 30–45% weight for proven stars with long elite track records and almost none for breakouts like Vaibhav, so one bad year (Bumrah, SKY) regresses toward the career mean instead of cratering, and one spike year regresses down the same way. Two straight years far below the prior halves its weight — that's decline, not a blip. XI certainty, auction and overseas-XI discounts, a softened age curve and modest retire risk apply after the blend, and players are ranked by projected points adjusted for <b>role scarcity</b> — how hard that role is to replace from the pool. <b>Roles are official CricBattle designations</b> from the Fasak IPL 26 Player Ranking role tabs (269 players, extracted Dec 14) — not research guesses. That matters: Rashid Khan and Abhishek Sharma are AR, Anshul Kamboj, Pat Cummins and Harshal Patel are AR, and Angkrish Raghuvanshi, Tristan Stubbs and Finn Allen are BAT, not WK. Only names absent from the CricBattle list (new/auction pool) carry a provisional role, flagged "role TBC". Tap a player for the full detail — value over replacement, career-prior effect, draft history. Unavailable and excluded: Dhoni (retired), Head and Starc (opted out), Marsh and Jansen (retired from IPL), Rahane, Bethell, Maxwell. Pre-auction starting point for debate, not a prediction; squads and projections update after the Dec 15 auction.</p>
-<p class="note" id="metaLine"></p></div>
 <div id="viewBanner"></div>
 <div class="toolbar"><input class="search" id="boardSearch" placeholder="Search player…">
 <div class="chips" id="boardChips"></div>
@@ -546,7 +543,6 @@ function renderGod(){
 $("#godRefresh").onclick=loadGod;
 $("#inclMilo").addEventListener("change",renderGod);
 /* init */
-$("#metaLine").textContent=DATA.meta.format+" "+DATA.meta.champions+".";
 $("#foot").innerHTML=esc(DATA.meta.scoring)+"<br>"+esc(DATA.meta.as_of)+
  "<br>Stats: CricBattle Fasak IPL 26 / 25 final player rankings. Honor system — name-only login, anyone with the link can view boards.";
 renderBoardChips();renderBoard();renderStatControls();renderStats();
