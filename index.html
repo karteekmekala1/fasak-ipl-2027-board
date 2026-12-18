@@ -726,6 +726,19 @@ body.sheet-open{overflow:hidden}
  #statTable thead th{padding:9px 2px;letter-spacing:.35px}
  #statTable td{padding:7px 2px}
 }
+
+/* screenshot fixes Dec 17 late */
+.topwrap{background:var(--bg);box-shadow:0 6px 18px rgba(0,0,0,.28)}
+html{scroll-padding-top:118px}
+section.tab{scroll-margin-top:118px;padding-top:18px}
+h2.sec{scroll-margin-top:118px}
+section.tab>h2.sec:first-child{margin-top:2px}
+.sqhead{line-height:1.45;white-space:normal}
+.sqhead .sqcap{display:block;margin-top:1px}
+.sqteamhead .sqteamchev{font-size:22px;padding:2px 4px 0;color:var(--muted)}
+#unavail .keep{flex-direction:column;align-items:flex-start;gap:2px;padding:11px 2px}
+#unavail .keep .nm{flex:none;width:100%;font-size:15px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+#unavail .keep .note{width:100%;font-size:12px;line-height:1.45;color:var(--muted);white-space:normal;overflow-wrap:anywhere;text-align:left}
 </style></head><body><div class="wrap">
 <div class="topwrap"><header class="top">
 <button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button>
@@ -1235,7 +1248,7 @@ function renderSquads(){
   const rows=squadRows(code,s); if(!rows.length)return ""; any=true;
   const teamOpen=filtering?!squadFilterClosed.has(code):squadExpanded.has(code);
   return `<div class="kcard"><div class="sqteamhead${teamOpen?" open":""}" data-team="${code}" role="button" tabindex="0" aria-expanded="${teamOpen}" aria-label="${esc(TEAMNAMES[code]||code)} roster"><div class="sqteammain"><h3><span class="dot2" style="background:${TEAMCOLORS[code]||"#ccc"}"></span>${esc(TEAMNAMES[code]||code)} <span style="color:var(--muted);font-size:12px;font-weight:700">${code}</span></h3>
-  <div class="sqhead">Purse left <b>₹${s.purse_cr} cr</b> · Spent <b>₹${s.spent_cr} cr</b> · Squad <b>${s.retained_count}</b> · Overseas <b>${s.overseas_slots}</b> · Captain <b>${esc(s.captain||"TBC")}</b>${filtering?` · <b>${rows.length}</b> matching`:""}</div></div><span class="sqteamchev">▾</span></div>`+
+  <div class="sqhead">Purse <b>₹${s.purse_cr}cr</b> · Spent <b>₹${s.spent_cr}cr</b> · <b>${s.retained_count}</b> squad · <b>${s.overseas_slots}</b> OS${filtering?` · <b>${rows.length}</b> matching`:""}<span class="sqcap">Captain <b>${esc(s.captain||"TBC")}</b></span></div></div><span class="sqteamchev">▾</span></div>`+
   (teamOpen?`<div class="sqgrid">${rows.map(r=>{const key=code+"|"+r.name,open=squadOpen===key;
    return `<div class="sqrow${open?" open":""}" data-key="${esc(key)}">${avatarHtml(r.name,code)}
    <div class="main"><div class="nm">${esc(r.name)}<span class="chev">▾</span></div>
@@ -1257,7 +1270,7 @@ function renderSquads(){
    .sort((a,b)=>b.price_cr-a.price_cr).slice(0,15);
  $("#auctionPool").innerHTML=buys.map(b=>{
    return `<div class="keep">${avatarHtml(b.name,b.team,"statava")}<span class="nm">${esc(b.name)}</span><span class="note">${b.team}</span><span class="pill proj">₹${b.price_cr} cr</span></div>`;}).join("");
- $("#unavail").innerHTML=DATA.unavailable.map(u=>`<div class="keep"><span class="nm">${esc(u.name)}</span><span class="note">${esc(u.reason)}</span></div>`).join("");}
+ $("#unavail").innerHTML=DATA.unavailable.flatMap(u=>u.name.split(" / ").map(n=>({name:n,reason:u.reason}))).map(u=>`<div class="keep"><span class="nm">${esc(u.name)}</span><span class="note">${esc(u.reason)}</span></div>`).join("");}
 /* past leagues: clean list. CricBattle standings/playoffs; draft pts = sum of drafted
    players' final totals (draft quality, trades/captain not included). Tap a manager
    row to expand detail. */
