@@ -586,16 +586,12 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
 header.top{position:static;display:flex;align-items:center;gap:10px;padding:10px 0;min-height:64px}
 header.top h1{flex:1 1 auto;min-width:0;margin:0;text-align:center;font-size:clamp(21px,6vw,26px);
  line-height:1.1;letter-spacing:-.4px;color:var(--ink);white-space:nowrap;pointer-events:none}
-#menuBtn{position:static;flex:0 0 44px;width:44px;height:44px;min-width:44px;padding:0;
- display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);
- border:1px solid var(--line);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;
- touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .topbtns{position:static;flex:0 0 44px;display:flex}
 header.top .iconbtn{position:static;width:44px;height:44px;min-width:44px;padding:0;
  display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);
  border:1px solid var(--line);box-shadow:none;font-size:17px;line-height:1;cursor:pointer;
  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.whorow{display:none;justify-content:flex-end;padding:0 0 8px}
+.whorow{display:none;justify-content:flex-end;padding:0;flex:0 1 auto;min-width:0}
 .whorow.on{display:flex}
 nav.tabs{display:none;position:absolute;left:12px;top:calc(100% + 6px);z-index:101;
  flex-direction:column;align-items:stretch;min-width:230px;max-width:calc(100vw - 24px);
@@ -613,7 +609,7 @@ section.tab{padding-top:14px;scroll-margin-top:104px}
 section.tab>.toolbar:first-child{margin-top:0}
 .toolbar{margin:10px 0;gap:6px}
 .toolbar .search{padding:10px 14px;font-size:15px}
-.whorow{padding:0 0 6px}
+.whorow{padding:0}
 .who{gap:6px;padding:3px 4px 3px 10px;font-size:12px;box-shadow:none}
 .who button{padding:3px 8px;font-size:11.5px}
 .tierdiv{margin:14px 0 0;padding:6px 10px;font-size:11.5px}
@@ -942,21 +938,110 @@ body.pmodal-open{overflow:hidden}
 .mock-final{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.mock-final .mock-panel{padding:13px}
 .mock-final h3{margin:0;font-size:15px;font-weight:740}.mock-final .total{color:var(--accent);font-weight:720;font-size:12.5px;margin:3px 0 7px}.mock-final .bench{opacity:.62}.mock-final .xihead{color:var(--mock-muted);font-size:10px;font-weight:800;letter-spacing:.09em;margin:9px 0 2px}
 @media(max-width:900px){#tab-mock{width:calc(100vw - 14px)}.mock-head{align-items:flex-start;flex-direction:column;gap:9px}.mock-controls{width:100%}.mock-lower{grid-template-columns:1fr}.mock-board{min-width:1280px}.mock-tablewrap{max-height:520px}.mock-player .nm{max-width:170px}.mock-player .meta{max-width:190px}}
+
+/* ===== top tabs nav + league home Dec 18 ===== */
+.topwrap{padding:env(safe-area-inset-top) 12px 0}
+header.top{min-height:52px;padding:8px 0 2px;gap:8px}
+header.top h1{text-align:left;font-size:clamp(19px,5vw,23px);flex:1 1 auto}
+nav.tabs{display:flex;position:static;flex-direction:row;align-items:center;gap:4px;
+ min-width:0;max-width:none;background:transparent;border:none;border-radius:0;padding:4px 0 9px;
+ box-shadow:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;text-align:center;padding:8px 15px;border-radius:999px;
+ color:var(--muted);font-size:13.5px;font-weight:750;letter-spacing:.1px}
+nav.tabs button:hover{color:var(--ink);background:var(--card2)}
+nav.tabs button.on{background:var(--ink);color:var(--bg)}
+html{scroll-padding-top:132px}
+section.tab{scroll-margin-top:132px}
+h2.sec{scroll-margin-top:132px}
+.home-head{display:flex;align-items:center;gap:14px;padding:8px 0 14px}
+.home-logo{width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:var(--card);
+ border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+ font-weight:900;font-size:21px;color:var(--accent);box-shadow:var(--shadow)}
+.home-head h2{margin:0;font-size:23px;font-weight:850;letter-spacing:-.4px;line-height:1.1}
+.home-head .muted{color:var(--muted);font-size:13px;margin-top:3px}
+.home-status{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.home-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+ box-shadow:var(--shadow);padding:14px;margin:0}
+.home-card .lab{font-size:10.5px;font-weight:850;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.home-card .big{font-size:17px;font-weight:800;line-height:1.2}
+.home-card .sub2{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.4}
+.home-card .btn{margin-top:11px}
+.home-cols{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;align-items:start}
+.home-h{font-size:11.5px;font-weight:850;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin:2px 0 10px}
+.home-table{width:100%;border-collapse:collapse;background:transparent;font-size:13.5px}
+.home-table th,.home-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.home-table th{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.home-table tr:last-child td{border-bottom:0}
+.home-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.home-av{width:26px;height:26px;border-radius:50%;background:var(--chip);color:var(--ink);
+ display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;
+ vertical-align:middle;margin-right:8px}
+.home-tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--mint-i);white-space:nowrap}
+.home-tag.grey{background:var(--chip);color:var(--muted)}
+.home-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;
+ padding:9px 2px;border-bottom:1px solid var(--line);text-align:left;background:transparent}
+.home-row:last-child{border-bottom:0}
+.home-row .main{min-width:0}
+.home-row .nm{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-row .meta{color:var(--muted);font-size:12px;margin-top:1px}
+.home-row .val{font-weight:850;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.home-row .rk{color:var(--muted);font-weight:800;margin-right:7px}
+button.home-row{cursor:pointer}
+@media(max-width:760px){
+ .home-cols{grid-template-columns:1fr}
+ .home-status{grid-template-columns:1fr 1fr}
+ .home-status .home-card:last-child{grid-column:span 2}
+ .home-table td .team{display:none}
+ nav.tabs button{padding:8px 13px;font-size:13px}
+ header.top h1{font-size:19px}
+}
+
+/* ===== league chat Dec 18 ===== */
+.chat-head{display:flex;align-items:center;gap:12px;padding:8px 0 12px}
+.chat-head h2{margin:0;font-size:21px;font-weight:850;letter-spacing:-.3px}
+.chat-head .muted{color:var(--muted);font-size:12.5px;margin-top:2px}
+.chat-note{color:var(--muted);font-size:12px;line-height:1.45;background:var(--card);
+ border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:12px}
+.chat-feed{display:flex;flex-direction:column;gap:2px;padding-bottom:8px}
+.chat-day{align-self:center;color:var(--muted);font-size:11px;font-weight:750;
+ background:var(--chip);border-radius:999px;padding:3px 11px;margin:10px 0 8px}
+.chat-msg{display:flex;gap:10px;padding:7px 8px;border-radius:12px;align-items:flex-start}
+.chat-msg:hover{background:var(--card2)}
+.chat-msg.mine{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.chat-av{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:flex;align-items:center;
+ justify-content:center;font-size:12px;font-weight:850;color:#fff}
+.chat-main{flex:1;min-width:0}
+.chat-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.chat-name{font-weight:800;font-size:13.5px}
+.chat-team{color:var(--muted);font-size:11.5px}
+.chat-time{color:var(--muted);font-size:11px}
+.chat-text{font-size:14px;line-height:1.45;margin-top:1px;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-composer{position:sticky;bottom:0;z-index:30;display:flex;gap:8px;align-items:center;
+ background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:6px}
+.chat-input{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1px solid var(--line);
+ background:var(--card);box-shadow:var(--shadow);outline:none;font-size:16px}
+.chat-input:focus{border-color:var(--accent)}
+.chat-send{flex:0 0 auto;padding:12px 20px;border-radius:999px;background:var(--accent);
+ color:var(--accent-ink);font-weight:850;box-shadow:var(--shadow)}
+.chat-send:disabled{opacity:.45;cursor:not-allowed}
 </style></head><body><div class="wrap">
 <div class="topwrap"><header class="top">
-<button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button>
 <h1>Fasak IPL <span class="hl">HQ</span></h1>
-<div class="topbtns"><button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">🌙</button></div></header>
 <div class="whorow" id="whoRow">
 <div class="who" id="whoBox" style="display:none"><span>👋 <b id="whoName"></b></span><button id="switchBtn">Switch</button></div></div>
-<nav class="tabs">
-<button data-tab="stats" class="on">Stats</button>
-<button data-tab="board">2027 Draft Projections</button>
-<button data-tab="mock">Mock Draft</button>
-<button data-tab="draft">Draft History</button>
-<button data-tab="squads">IPL Squads</button>
-<button data-tab="past">Past Leagues</button>
+<div class="topbtns"><button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">🌙</button></div></header>
+<nav class="tabs" aria-label="League">
+<button data-tab="home" class="on">Home</button>
+<button data-tab="stats">Stats</button>
+<button data-tab="board">Board</button>
+<button data-tab="mock">Mock</button>
+<button data-tab="squads">Squads</button>
+<button data-tab="history">History</button>
+<button data-tab="chat">Chat</button>
 </nav></div>
+
+<section class="tab on" id="tab-home"><div id="homeBody"></div></section>
 
 <section class="tab" id="tab-board">
 <div id="viewBanner"></div>
@@ -967,7 +1052,7 @@ body.pmodal-open{overflow:hidden}
 <div id="boardList"></div>
 </section>
 
-<section class="tab on" id="tab-stats">
+<section class="tab" id="tab-stats">
 <div class="toolbar statbar"><div class="chips" id="statYear"></div>
 <button class="sortbtn" id="sortBtn" aria-haspopup="dialog">AVG ⌄</button></div>
 <div class="toolbar statbar"><input class="search" id="statSearch" placeholder="Search player or owner…"></div>
@@ -1019,6 +1104,15 @@ body.pmodal-open{overflow:hidden}
 <h2 class="sec">Past leagues</h2>
 <div class="toolbar"><div class="chips" id="pastYear"></div></div>
 <div id="pastBody"></div>
+</section>
+
+<section class="tab" id="tab-chat">
+<div class="chat-head"><div class="home-logo">F</div><div><h2>League Chat</h2>
+<div class="muted">Fasak IPL 27 · 10 managers</div></div></div>
+<div class="chat-note">Demo chat on this device only. Messages save in your browser. Real multi-user chat needs the backend (Supabase) so everyone sees the same feed live.</div>
+<div class="chat-feed" id="chatFeed"></div>
+<div class="chat-composer"><input class="chat-input" id="chatInput" placeholder="Message league…" autocomplete="off" maxlength="500">
+<button class="chat-send" id="chatSend">Send</button></div>
 </section>
 
 <footer id="foot"></footer>
@@ -1185,14 +1279,18 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#playerModalWrap
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("fasakipl-theme-v2",t)}catch(e){}$("#themeBtn").textContent=t==="dark"?"☀️":"🌙";}
 setTheme(document.documentElement.dataset.theme||"dark");
 $("#themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
-/* tabs */
-const menuBtn=$("#menuBtn"),navTabs=document.querySelector("nav.tabs");
-function closeMenu(){navTabs.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");}
-menuBtn.onclick=e=>{e.stopPropagation();const open=navTabs.classList.toggle("open");menuBtn.setAttribute("aria-expanded",open);};
-document.addEventListener("click",e=>{if(!e.target.closest("nav.tabs,#menuBtn"))closeMenu();});
-$$("nav.tabs button").forEach(b=>b.onclick=()=>{$$("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
- $$("section.tab").forEach(s=>s.classList.toggle("on",s.id==="tab-"+b.dataset.tab)); closeMenu(); window.scrollTo(0,0);});
-function showTab(t){document.querySelector(`nav.tabs button[data-tab="${t}"]`).click();}
+/* tabs: top nav, always visible. History = Draft History + Past Leagues. */
+const TAB_SECTIONS={home:["home"],stats:["stats"],board:["board"],mock:["mock"],
+ squads:["squads"],history:["draft","past"],chat:["chat"],draft:["history"],past:["history"]};
+function showTab(t){
+ const nav=(t==="draft"||t==="past")?"history":t;
+ const secs=TAB_SECTIONS[nav]||[nav];
+ $$("nav.tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab===nav));
+ $$("section.tab").forEach(s=>s.classList.toggle("on",secs.includes(s.id.replace("tab-",""))));
+ const active=document.querySelector(`nav.tabs button[data-tab="${nav}"]`);
+ if(active)active.scrollIntoView({block:"nearest",inline:"nearest"});
+ window.scrollTo(0,0);syncTopbar();}
+$$("nav.tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 /* login */
 const ALIASES={"karthikvepuri":"Karthik V","karthik vepuri":"Karthik V","karthikv":"Karthik V","raja shekar reddy erri":"Raja","raja erri":"Raja","karteek mekala":"karteek"};
 function findMember(name){const n=name.trim().toLowerCase(); if(ALIASES[n])return DATA.members.find(m=>m.u===ALIASES[n]);
@@ -1200,7 +1298,7 @@ function findMember(name){const n=name.trim().toLowerCase(); if(ALIASES[n])retur
 function syncTopbar(){const t=document.querySelector(".topwrap");if(t)document.documentElement.style.setProperty("--topbar-h",t.offsetHeight+"px");}
 window.addEventListener("resize",syncTopbar);
 function setMe(m){me=m;$("#whoBox").style.display=m?"flex":"none";$("#whoRow").classList.toggle("on",!!m);if(m)$("#whoName").textContent=m.u;
- $("#loginOverlay").classList.remove("on");syncTopbar();}
+ $("#loginOverlay").classList.remove("on");syncTopbar();const hw=$("#homeWho");if(hw)hw.textContent=m?m.u:"Guest";if(typeof renderChat==="function")renderChat();}
 async function login(name){
  const m=findMember(name);
  if(!m){$("#loginErr").textContent="That name isn't in the league. Check spelling, or continue as guest.";return;}
@@ -1950,11 +2048,89 @@ $("#mockUndoBtn").onclick=()=>{clearTimeout(mockBotTimer);clearInterval(mockTime
 $("#mockTimerSel").onchange=()=>{if(mockIsUserTurn())mockStartTimer();mockRenderClock();};
 mockRenderSpots();
 
+
+/* league home */
+function renderHome(){
+ const y=(DATA.past||{})["2026"]||{},st=y.standings||[];
+ const fin=(y.playoffs||[]).find(m=>typeof m==="object"&&m.match==="Final");
+ const tag=x=>x.manager===y.champion?'<span class="home-tag">Champion</span>'
+  :x.rank===2?'<span class="home-tag grey">Runner up</span>'
+  :x.manager==="karteek"?'<span class="home-tag grey">Most pts</span>'
+  :x.rank<=4?'<span class="home-tag grey">Playoffs</span>':"";
+ const rows=st.map(x=>`<tr><td class="num" style="text-align:left;color:var(--muted);font-weight:800">${x.rank}</td>
+  <td><span class="home-av">${esc(x.manager[0].toUpperCase())}</span><b>${esc(x.manager)}</b> <span class="team" style="color:var(--muted);font-size:12px">${esc(x.team)}</span></td>
+  <td class="num">${x.w}-${x.l}${x.tie?"-"+x.tie:""}</td><td class="num">${tag(x)}</td></tr>`).join("");
+ const top=(DATA.board||[]).slice(0,5).map((p,i)=>`<button class="home-row" data-home-player="${esc(p.name)}">
+  <span class="main"><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}</span>
+  <div class="meta" style="margin-left:24px">${esc(p.role)} · ${esc(p.team)}</div></span>
+  <span class="val">${fmtN(p.proj)}</span></button>`).join("");
+ $("#homeBody").innerHTML=`
+ <div class="home-head"><div class="home-logo">F</div><div><h2>Fasak IPL 27</h2>
+ <div class="muted">10 managers · snake draft · 13 rounds</div></div></div>
+ <div class="home-status">
+  <div class="home-card"><div class="lab">Draft status</div><div class="big">Not scheduled</div>
+  <div class="sub2">Order TBD by commissioner</div>
+  <button class="btn small" data-home-tab="mock">Start mock draft</button></div>
+  <div class="home-card"><div class="lab">Defending champion</div><div class="big">${esc(y.champion||"Harsha")}</div>
+  <div class="sub2">${fin?`Beat ${esc(fin.loser)} in 2026 final`:"2026 champion"}</div>
+  <button class="btn ghost small" data-home-tab="history">Past leagues</button></div>
+  <div class="home-card"><div class="lab">Your board</div><div class="big" id="homeWho">${me?esc(me.u):"Guest"}</div>
+  <div class="sub2">Saved order and tiers ready</div>
+  <button class="btn ghost small" data-home-tab="board">Open board</button></div>
+ </div>
+ <div class="home-cols">
+  <div class="home-card"><div class="home-h">2026 standings</div>
+  <table class="home-table"><tr><th>#</th><th>Manager</th><th class="num">Record</th><th></th></tr>${rows}</table></div>
+  <div>
+   <div class="home-card" style="margin-bottom:12px"><div class="home-h">Top of the board</div>${top}</div>
+   <div class="home-card"><div class="home-h">League</div>
+    <button class="home-row" data-home-tab="stats"><span class="nm">Player stats</span><span class="meta">2026 · 2025</span></button>
+    <button class="home-row" data-home-tab="squads"><span class="nm">IPL squads</span><span class="meta">249 players</span></button>
+    <button class="home-row" data-home-tab="history"><span class="nm">Draft history</span><span class="meta">2024 to 2026</span></button>
+   </div>
+  </div>
+ </div>`;
+ $$("#homeBody [data-home-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+ $$("#homeBody [data-home-player]").forEach(b=>b.onclick=()=>{
+  const p=(DATA.board||[]).find(x=>x.name===b.dataset.homePlayer);
+  if(p)openPlayerModal(p.name,p.team,`${p.role} · ${p.team}`,{board:p});});}
+
+
+/* league chat (local demo) */
+const CHAT_SEED=[
+ {u:"Harsha",text:"Champion checking in. Draft order when?",time:"Dec 16"},
+ {u:"Sid",text:"Mock draft is live on the site. Pick your spot and try it.",time:"Dec 18"},
+ {u:"Vishal",text:"Hope opening for SRH changes my whole board",time:"Dec 18"},
+ {u:"karteek",text:"Board updated. Confirmed starters boosted, backups downgraded.",time:"Dec 18"},
+ {u:"Raja",text:"Stokes opening and bowling for KKR is a cheat code",time:"Dec 18"}];
+const CHAT_COLORS=["#0f766e","#7c5cbf","#b45309","#1d6fb8","#be4b6b","#4d7c0f","#0e7490","#a16207","#6d28d9","#15803d"];
+function chatColor(u){let h=0;for(const c of u)h=(h*31+c.charCodeAt(0))>>>0;return CHAT_COLORS[h%CHAT_COLORS.length];}
+function chatMine(){try{return JSON.parse(localStorage.getItem("fasakipl-chat-demo")||"[]");}catch(e){return[];}}
+function chatTeam(u){const m=DATA.members.find(x=>x.u===u);return m?m.t:"Guest";}
+function renderChat(){
+ const mine=chatMine(),all=[...CHAT_SEED,...mine];
+ $("#chatFeed").innerHTML='<div class="chat-day">League chat</div>'+all.map(m=>{
+  const isMe=me&&m.u===me.u;
+  return `<div class="chat-msg${isMe?" mine":""}"><div class="chat-av" style="background:${chatColor(m.u)}">${esc(m.u[0].toUpperCase())}</div>
+  <div class="chat-main"><div class="chat-meta"><span class="chat-name">${esc(m.u)}</span>
+  <span class="chat-team">${esc(chatTeam(m.u))}</span><span class="chat-time">${esc(m.time||"")}</span></div>
+  <div class="chat-text">${esc(m.text)}</div></div></div>`;}).join("");
+ const inp=$("#chatInput");if(inp)inp.placeholder=me?`Message as ${me.u}…`:"Message as guest…";}
+function sendChat(){
+ const inp=$("#chatInput"),text=inp.value.trim();if(!text)return;
+ const mine=chatMine();
+ mine.push({u:me?me.u:"Guest",text,time:new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})});
+ try{localStorage.setItem("fasakipl-chat-demo",JSON.stringify(mine.slice(-200)));}catch(e){}
+ inp.value="";renderChat();
+ const f=$("#chatFeed");if(f)f.lastElementChild?.scrollIntoView({block:"end"});}
+$("#chatSend").onclick=sendChat;
+$("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
+
 /* init */
 $("#foot").innerHTML=esc(DATA.meta.scoring)+"<br>"+esc(DATA.meta.as_of)+
  "<br>Stats: CricBattle Fasak IPL 26 / 25 final player rankings. Player profiles and headshots: ESPNcricinfo. Honor system — name-only login.";
 renderBoardChips();renderBoard();renderStatControls();renderStats();
-renderDraftControls();renderDraft();renderSquads();renderPast();
+renderDraftControls();renderDraft();renderSquads();renderPast();renderHome();renderChat();syncTopbar();
 const savedUser=localStorage.getItem("fasakipl-user");
 if(savedUser&&savedUser!=="guest"&&findMember(savedUser)){login(savedUser);}
 else if(savedUser==="guest"){setMe(null);loadGuestBoard();renderBoard();}
