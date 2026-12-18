@@ -330,13 +330,37 @@ td.avg b{color:var(--accent);font-size:15px}
 .pdetail .kv b{color:var(--ink)}
 .pdetail .pnote{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.5}
 
+
+/* stats filter sheet */
+.filterbtn{margin-left:auto;flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--ink);
+ font-weight:800;font-size:12px;letter-spacing:.8px;text-transform:uppercase;border-radius:999px;
+ padding:7px 12px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.filterbtn.on{border-color:var(--accent);color:var(--accent)}
+.filterbtn .fcount{background:var(--accent);color:var(--accent-ink);border-radius:999px;min-width:18px;height:18px;
+ display:inline-flex;align-items:center;justify-content:center;font-size:11px;padding:0 5px}
+.activefilters{display:none;gap:7px;flex-wrap:wrap;margin:2px 0 8px}
+.activefilters.on{display:flex}
+.activefilters .af{background:var(--card2);border:1px solid var(--accent);color:var(--ink);border-radius:999px;
+ padding:6px 8px 6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.activefilters .af b{color:var(--accent);font-size:14px;line-height:1}
+.sheet .opts.owners{grid-template-columns:1fr 1fr}
+.sheet .opt small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;margin-top:2px}
+.sheet .opt.on small{color:var(--accent)}
+.sheet .clearall{width:100%;margin-top:14px;background:transparent;border:1px solid var(--line);color:var(--muted);
+ border-radius:13px;padding:12px;font-size:13px;font-weight:800;letter-spacing:1px;cursor:pointer}
+
 .sortbtn{margin-left:auto;background:transparent;border:none;color:var(--accent);font-weight:900;
  font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:8px 2px;white-space:nowrap}
 .sheetwrap{position:fixed;inset:0;background:rgba(3,8,20,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
 .sheetwrap.on{display:flex}
 .sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
  border-radius:20px 20px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
-.sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+.sheet{transition:transform .28s cubic-bezier(.32,.72,.24,1);will-change:transform}
+.sheet.dragging{transition:none}
+.sheet .grab{width:72px;height:24px;margin:-6px auto 6px;position:relative;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.sheet .grab::before{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:44px;height:5px;border-radius:99px;background:var(--line)}
+.sheet h3{cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.sheet.dragging .grab,.sheet.dragging h3{cursor:grabbing}
 .sheet h3{margin:0 0 4px;font-size:19px;font-weight:900;letter-spacing:-.2px}
 .sheet .seclabel{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin:18px 0 9px}
 .sheet .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -661,7 +685,8 @@ section.tab>.toolbar:first-child{margin-top:0}
 <div class="toolbar statbar"><div class="chips" id="statYear"></div>
 <button class="sortbtn" id="sortBtn" aria-haspopup="dialog">AVG ⌄</button></div>
 <div class="toolbar statbar"><input class="search" id="statSearch" placeholder="Search player or owner…"></div>
-<div class="toolbar statbar"><div class="chips" id="statChips"></div></div>
+<div class="toolbar statbar"><div class="chips" id="statChips"></div><button class="filterbtn" id="filterBtn" aria-haspopup="dialog">Filters</button></div>
+<div class="activefilters" id="activeFilters"></div>
 <div class="tblwrap"><table id="statTable"></table></div>
 </section>
 
@@ -717,6 +742,13 @@ section.tab>.toolbar:first-child{margin-top:0}
 <div class="seclabel">Season</div><div class="opts" id="seasonOpts"></div>
 <div class="seclabel">Order</div><div class="opts" id="orderOpts"></div>
 <button class="done" id="sortDone">DONE</button>
+</div></div>
+<div class="sheetwrap" id="filterSheetWrap"><div class="sheet" role="dialog" aria-label="Filter players">
+<div class="grab"></div><h3>Filter players</h3>
+<div class="seclabel">Owner</div><div class="opts owners" id="ownerOpts"></div>
+<div class="seclabel">IPL team</div><div class="opts" id="iplOpts"></div>
+<button class="clearall" id="filterClear">CLEAR ALL</button>
+<button class="done" id="filterDone">DONE</button>
 </div></div>
 <div class="sheetwrap" id="squadSortWrap"><div class="sheet" role="dialog" aria-label="Squad sort settings">
 <div class="grab"></div><h3>Squad Sort</h3>
@@ -919,11 +951,11 @@ function startDrag(e,row){e.preventDefault();const list=$("#boardList");
 $("#boardSearch").addEventListener("input",renderBoard);
 $("#resetBtn").onclick=()=>{if(viewing)return;order=miloOrder.slice();renderBoard();onOrderChanged();};
 /* stats */
-let statYear="2026",statRole="ALL",statSort={k:"season_avg",dir:-1},statExpanded=null;
+let statYear="2026",statRole="ALL",statSort={k:"season_avg",dir:-1},statExpanded=null,statOwner="ALL",statIpl="ALL";
 const statsByName={},boardByName={};
 ["2026","2025"].forEach(y=>(DATA.stats[y]||[]).forEach(r=>{(statsByName[r.name]=statsByName[r.name]||{})[y]=r;}));
 DATA.board.forEach(p=>boardByName[p.name]=p);
-function renderStatControls(){chips($("#statYear"),["2026","2025"],statYear,v=>{statYear=v;renderStatControls();renderStats();});
+function renderStatControls(){chips($("#statYear"),["2026","2025"],statYear,v=>{statYear=v;statOwner="ALL";renderStatControls();renderStats();});
  chips($("#statChips"),["ALL","WK","BAT","AR","BOWL"],statRole,v=>{statRole=v;renderStatControls();renderStats();});}
 function seasonPanel(name){
  const yrs=statsByName[name]||{},bp=boardByName[name];
@@ -939,16 +971,88 @@ function renderSortSheet(){
  const mk=(el,items,cur,cb)=>{el.innerHTML="";items.forEach(([v,l])=>{const b=document.createElement("button");
   b.className="opt"+(v===cur?" on":"");b.textContent=l;b.onclick=()=>cb(v);el.appendChild(b);});};
  mk($("#sortOpts"),SORT_OPTS,statSort.k,v=>{statSort={k:v,dir:statSort.dir};renderSortSheet();renderStats();});
- mk($("#seasonOpts"),[["2026","2026"],["2025","2025"]],statYear,v=>{statYear=v;renderStatControls();renderSortSheet();renderStats();});
+ mk($("#seasonOpts"),[["2026","2026"],["2025","2025"]],statYear,v=>{statYear=v;statOwner="ALL";renderStatControls();renderSortSheet();renderStats();});
  mk($("#orderOpts"),[[-1,"High to low"],[1,"Low to high"]],statSort.dir,v=>{statSort.dir=v;renderSortSheet();renderStats();});}
 $("#sortBtn").onclick=()=>{renderSortSheet();$("#sortSheetWrap").classList.add("on");};
 $("#sortDone").onclick=()=>$("#sortSheetWrap").classList.remove("on");
 $("#sortSheetWrap").addEventListener("click",e=>{if(e.target.id==="sortSheetWrap")e.target.classList.remove("on");});
+/* drag-down-to-dismiss for all bottom sheets */
+function initSheetDrag(wrap){
+ const sheet=wrap.querySelector(".sheet");if(!sheet)return;
+ let startY=0,dy=0,lastY=0,lastT=0,vel=0,dragging=false,pid=null;
+ function closeSheet(){
+  sheet.classList.remove("dragging");
+  sheet.style.transform="translateY(105%)";
+  setTimeout(()=>{wrap.classList.remove("on");sheet.style.transform="";wrap.style.background="";},240);}
+ function snapBack(){sheet.classList.remove("dragging");sheet.style.transform="";wrap.style.background="";}
+ function onDown(e){
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  dragging=true;pid=e.pointerId;startY=lastY=e.clientY;lastT=performance.now();dy=0;vel=0;
+  sheet.classList.add("dragging");
+  try{e.currentTarget.setPointerCapture(pid);}catch(_){}}
+ function onMove(e){
+  if(!dragging||e.pointerId!==pid)return;
+  const now=performance.now(),y=e.clientY;
+  if(now>lastT)vel=(y-lastY)/(now-lastT);
+  lastY=y;lastT=now;
+  dy=Math.max(0,y-startY);
+  sheet.style.transform="translateY("+dy+"px)";
+  wrap.style.background="rgba(3,8,20,"+Math.max(.12,.55-dy/900)+")";
+  if(e.cancelable)e.preventDefault();}
+ function onUp(e){
+  if(!dragging||e.pointerId!==pid)return;
+  dragging=false;pid=null;
+  if(dy>90||(dy>40&&vel>0.5))closeSheet();else snapBack();
+  dy=0;}
+ sheet.querySelectorAll(".grab,h3").forEach(h=>{
+  h.addEventListener("pointerdown",onDown);
+  h.addEventListener("pointermove",onMove);
+  h.addEventListener("pointerup",onUp);
+  h.addEventListener("pointercancel",onUp);});
+ /* reset any leftover transform whenever sheet reopens */
+ new MutationObserver(()=>{if(wrap.classList.contains("on")&&!dragging){sheet.style.transform="";wrap.style.background="";}})
+  .observe(wrap,{attributes:true,attributeFilter:["class"]});
+}
+$$(".sheetwrap").forEach(initSheetDrag);
+
+const OWNER_MGR={"Poya.. Mosam":"karteek","Bava kosam...":"Harsha","OrangeArmy":"Vishal",
+ "Appula Apparao Army":"Anirudh","Super Kings":"Sai","Goku":"Sid","RCB":"vishwa","Sanivaman":"Ravi",
+ "DeccanChargers":"Raja","Eleven":"Karthik V","Sunsetters":"karteek","Titans":"Harsha",
+ "Super KINGS":"Sai","Saiyans":"Sid","IPL Calling":"Anirudh"};
+const IPL_TEAMS=["CSK","DC","GT","KKR","LSG","MI","PBKS","RCB","RR","SRH"];
+function ownerOptions(){const c={};(DATA.stats[statYear]||[]).forEach(r=>{if(r.owner)c[r.owner]=(c[r.owner]||0)+1;});
+ return Object.keys(c).filter(o=>c[o]>=5).sort((a,b)=>(OWNER_MGR[a]||a).localeCompare(OWNER_MGR[b]||b));}
+function activeFilterCount(){return (statOwner!=="ALL"?1:0)+(statIpl!=="ALL"?1:0);}
+function renderFilterUI(){const n=activeFilterCount(),btn=$("#filterBtn");
+ btn.classList.toggle("on",n>0);
+ btn.innerHTML="Filters"+(n?` <span class="fcount">${n}</span>`:"");
+ const af=$("#activeFilters");af.classList.toggle("on",n>0);af.innerHTML="";
+ const pill=(label,clear)=>{const b=document.createElement("button");b.className="af";
+  b.innerHTML=esc(label)+" <b>\u00d7</b>";b.onclick=()=>{clear();renderStats();};af.appendChild(b);};
+ if(statOwner!=="ALL")pill(statOwner==="UNDRAFTED"?"Undrafted":(OWNER_MGR[statOwner]?OWNER_MGR[statOwner]+" \u00b7 ":"")+ownerFull(statOwner),()=>statOwner="ALL");
+ if(statIpl!=="ALL")pill(statIpl,()=>statIpl="ALL");}
+function renderFilterSheet(){
+ const mk=(el,items,cur,cb)=>{el.innerHTML="";items.forEach(([v,l,sub])=>{const b=document.createElement("button");
+  b.className="opt"+(v===cur?" on":"");b.innerHTML=esc(l)+(sub?`<small>${esc(sub)}</small>`:"");
+  b.onclick=()=>cb(v);el.appendChild(b);});};
+ mk($("#ownerOpts"),[["ALL","All owners"]].concat(
+  ownerOptions().map(o=>[o,OWNER_MGR[o]||ownerFull(o),ownerFull(o)]),
+  [["UNDRAFTED","Undrafted","never drafted"]]),
+  statOwner,v=>{statOwner=v;renderFilterSheet();renderStats();});
+ mk($("#iplOpts"),[["ALL","All teams"]].concat(IPL_TEAMS.map(t=>[t,t])),
+  statIpl,v=>{statIpl=v;renderFilterSheet();renderStats();});}
+$("#filterBtn").onclick=()=>{renderFilterSheet();$("#filterSheetWrap").classList.add("on");};
+$("#filterDone").onclick=()=>$("#filterSheetWrap").classList.remove("on");
+$("#filterClear").onclick=()=>{statOwner="ALL";statIpl="ALL";renderFilterSheet();renderStats();};
+$("#filterSheetWrap").addEventListener("click",e=>{if(e.target.id==="filterSheetWrap")e.target.classList.remove("on");});
 function renderStats(){
- $("#sortBtn").textContent=sortLabel();
+ $("#sortBtn").textContent=sortLabel();renderFilterUI();
  const q=$("#statSearch").value.trim().toLowerCase();
  let rows=DATA.stats[statYear].filter(r=>(statRole==="ALL"||r.role===statRole)&&
-   (!q||r.name.toLowerCase().includes(q)||(r.owner||"").toLowerCase().includes(q)));
+   (statOwner==="ALL"||(statOwner==="UNDRAFTED"?r.pick==null:r.owner===statOwner))&&
+   (statIpl==="ALL"||r.ipl===statIpl)&&
+   (!q||r.name.toLowerCase().includes(q)||(r.owner||"").toLowerCase().includes(q)||
+    (OWNER_MGR[r.owner]||"").toLowerCase().includes(q)));
  rows=rows.slice().sort((a,b)=>{const x=a[statSort.k],y=b[statSort.k];
    if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1;
    return (typeof x==="string"?String(x).localeCompare(String(y)):x-y)*statSort.dir;});
