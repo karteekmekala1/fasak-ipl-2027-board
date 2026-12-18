@@ -317,6 +317,9 @@ td{padding:11px 8px;border-bottom:1px solid var(--line)}
 td .nm{font-size:14.5px}
 .tblwrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto}
 td.avg b{color:var(--accent);font-size:15px}
+#statTable th:nth-child(1),#statTable td:nth-child(1){position:sticky;left:0;z-index:3;background:var(--card);min-width:34px}
+#statTable th:nth-child(2),#statTable td:nth-child(2){position:sticky;left:34px;z-index:3;background:var(--card);box-shadow:6px 0 8px -6px rgba(0,0,0,.45)}
+#statTable tr.prow:hover td:nth-child(1),#statTable tr.prow:hover td:nth-child(2){background:var(--card2)}
 #statTable tbody tr.prow{cursor:pointer}
 #statTable tbody tr.prow:hover td{background:var(--card2)}
 #statTable tr.pdetail td{background:var(--card2);padding:14px 16px;text-align:left}
