@@ -546,6 +546,21 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
  .statbar .chip{padding:6px 8px;font-size:11.5px}
  .statbar .sortbtn{font-size:12px;padding:6px 0 6px 6px}
 }
+
+/* stats typography polish Dec 17 late */
+#statTable{font-variant-numeric:tabular-nums}
+#statTable th{font-size:9.5px;letter-spacing:.5px}
+#statTable td{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+#statTable td b{font-size:12.5px;font-weight:600}
+#statTable td.avg b{font-size:12.5px;font-weight:600;color:var(--accent)}
+#statTable .nm{font-size:13px;font-weight:700;letter-spacing:-.1px}
+#statTable th,#statTable td{padding-top:7px;padding-bottom:7px}
+@media(max-width:560px){
+ #statTable th,#statTable td{padding-top:7px;padding-bottom:7px}
+ #statTable .nm{font-size:13px}
+ #statTable td.c-season-avg,#statTable th.c-season-avg{width:56px;min-width:56px;max-width:56px}
+ #statTable th.c-name,#statTable td.c-name{width:176px;min-width:176px;max-width:176px}
+}
 </style></head><body><div class="wrap">
 <div class="topwrap"><button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button><header class="top">
 <h1>Fasak IPL <span class="hl">HQ</span></h1>
@@ -821,7 +836,7 @@ function seasonPanel(name){
  if(bp&&bp.note)h+=`<div class="pnote">${esc(bp.note)}</div>`;
  return h;}
 
-const SORT_OPTS=[["season_avg","Season Avg"],["total","Total Pts"],["runs","Runs"],["wkts","Wickets"],
+const SORT_OPTS=[["season_avg","AVG"],["total","Total Pts"],["runs","Runs"],["wkts","Wickets"],
  ["sixes","Sixes"],["fours","Fours"],["ct","Catches"],["mom","MOM"],["games","Games"],["pick","Draft Pick"]];
 function sortLabel(){const o=SORT_OPTS.find(x=>x[0]===statSort.k);
  return (o?o[1]:(statSort.k==="rank"?"Rank":statSort.k)).toUpperCase()+" ⌄";}
