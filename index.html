@@ -426,6 +426,7 @@ td.avg b{color:var(--accent);font-size:15px}
 .pl-nm{font-weight:800;font-size:15.5px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl-sub{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .pl-tag{color:var(--accent);font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-left:7px;vertical-align:2px}
+.pl-trophy{display:inline-block;margin-left:6px;font-size:15px;line-height:1;vertical-align:-1px}
 .pl-num{font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .pl-num b{color:var(--ink);font-weight:800}
 .pl-chev{display:inline-block;margin-left:5px;color:var(--muted);font-size:11px;transition:transform .25s ease}
@@ -2305,6 +2306,16 @@ function renderSquads(){
 let pastYear="2026",pastOpen=null;
 const fmtN=(n,d=0)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
 function plKv(k,v){return `<div class="pl-kv"><span>${k}</span><b>${v}</b></div>`;}
+function plTrophy(manager,y,rank){
+ const playoffs=(y.playoffs||[]).filter(m=>typeof m==="object");
+ const fin=playoffs.find(m=>m.match==="Final"),q2=playoffs.find(m=>m.match==="Qualifier 2");
+ let emoji="",label="";
+ if(manager===y.champion){emoji="🏆";label="Champion";}
+ else if(fin&&manager===fin.loser){emoji="🥈";label="Runner-up";}
+ else if(q2&&manager===q2.loser){emoji="🥉";label="Third place";}
+ else if(!playoffs.length&&rank===2){emoji="🥈";label="Runner-up";}
+ else if(!playoffs.length&&rank===3){emoji="🥉";label="Third place";}
+ return emoji?`<span class="pl-trophy" role="img" aria-label="${label}" title="${label}">${emoji}</span>`:"";}
 function renderPast(){
  chips($("#pastYear"),["2026","2025","2024"],pastYear,v=>{pastYear=v;pastOpen=null;renderPast();});
  const y=(DATA.past||{})[pastYear]||{};
@@ -2313,8 +2324,7 @@ function renderPast(){
   const rows=y.standings.map(m=>{const d=byMgr[m.manager]||{};const open=pastOpen===m.manager;
    return `<div class="pl-row tap${open?" open":""}" data-mgr="${esc(m.manager)}" style="grid-template-columns:24px minmax(0,1fr) 78px">
     <div class="pl-rank">${m.rank}</div>
-    <div class="pl-main"><div class="pl-nm">${esc(m.manager)}${m.manager===y.champion?'<span class="pl-tag">Champion</span>':""}<span class="pl-chev">▾</span></div>
-    <div class="pl-sub">${d.top_scorer?`Top scorer ${esc(d.top_scorer.name)} ${d.top_scorer.points}`:""}${d.auction_spend?` · spent ${(d.auction_spend/100000).toFixed(1)}L`:""}</div></div>
+    <div class="pl-main"><div class="pl-nm">${esc(m.manager)}${plTrophy(m.manager,y,m.rank)}${m.manager===y.champion?'<span class="pl-tag">Champion</span>':""}<span class="pl-chev">▾</span></div></div>
     <div class="pl-num r"><b>${fmtN(m.points)}</b></div></div>`+
    (open?`<div class="pl-detail">
     ${plKv("Auction spend",`${(d.auction_spend/100000).toFixed(1)}L / 10L`)}
@@ -2340,7 +2350,7 @@ function renderPast(){
   const rows=st.map(x=>{const d=byMgr[x.manager];const open=pastOpen===x.manager;
    return `<div class="pl-row tap${x.rank<=4?" po":""}${open?" open":""}" data-mgr="${esc(x.manager)}">
     <div class="pl-rank">${x.rank}</div>
-    <div class="pl-main"><div class="pl-nm">${esc(x.manager)}${x.manager===y.champion?'<span class="pl-tag">Champion</span>':x.rank<=4?'<span class="pl-tag">Playoffs</span>':""}<span class="pl-chev">▾</span></div>
+    <div class="pl-main"><div class="pl-nm">${esc(x.manager)}${plTrophy(x.manager,y,x.rank)}${x.manager===y.champion?'<span class="pl-tag">Champion</span>':!plTrophy(x.manager,y,x.rank)&&x.rank<=4?'<span class="pl-tag">Playoffs</span>':""}<span class="pl-chev">▾</span></div>
     <div class="pl-sub">${esc(x.team)}</div></div>
     <div class="pl-num r">${x.w}-${x.l}-${x.tie}</div>
     <div class="pl-num r"><b>${x.league_pts}</b></div>
