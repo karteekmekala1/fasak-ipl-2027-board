@@ -40,23 +40,15 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"He
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 input,select{font:inherit;color:var(--ink)}
 .wrap{max-width:980px;margin:0 auto;padding:0 12px 90px}
-header.top{padding:20px 4px 8px;display:flex;align-items:flex-start;gap:10px}
 h1{font-size:clamp(26px,6vw,40px);margin:0;line-height:1.05;letter-spacing:-.5px}
 h1 .hl{background:linear-gradient(90deg,var(--rose),var(--peach),var(--butter),var(--mint),var(--sky),var(--lav));
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:640px}
-.topbtns{margin-left:auto;display:flex;gap:8px;flex-shrink:0}
 .iconbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;box-shadow:var(--shadow);font-weight:700;font-size:14px}
 .who{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;
   padding:6px 8px 6px 14px;box-shadow:var(--shadow);font-size:14px}
 .who b{white-space:nowrap}
 .who button{background:var(--chip);border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px}
-nav.tabs{position:sticky;top:0;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;
-  background:linear-gradient(180deg,var(--bg) 78%,transparent);scrollbar-width:none}
-nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs button{flex:1 0 auto;padding:11px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);
-  font-weight:800;font-size:14px;box-shadow:var(--shadow);white-space:nowrap}
-nav.tabs button.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 section.tab{display:none}
 section.tab.on{display:block;animation:fade .18s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
@@ -192,10 +184,6 @@ h2.sec{font-size:22px;margin:18px 2px 6px}
  --lav:#33245e;--lav-i:#c4a8ff;--butter:#4d3f10;--butter-i:#ffd968;--rose:#4d1f33;--rose-i:#ff9db4;
  --good:#2ee6a8;--bad:#ff5c7a}
 body{background:var(--bg)}
-nav.tabs{background:transparent;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:0;gap:2px}
-nav.tabs button{background:transparent;color:var(--muted);border:none;border-radius:0;padding:12px 10px 10px;
- font-size:12.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;box-shadow:inset 0 -3px 0 transparent}
-nav.tabs button.on{background:transparent;color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
 .chips{gap:7px}
 .chip{border-radius:999px;padding:8px 16px;background:var(--chip);color:var(--muted);
  font-weight:800;font-size:13px;letter-spacing:.4px;border:1.5px solid transparent}
@@ -281,10 +269,6 @@ td .sub2{color:var(--muted);font-size:12px;margin-top:1px}
  --lav:#33245e;--lav-i:#c4a8ff;--butter:#4d3f10;--butter-i:#ffd968;--rose:#4d1f33;--rose-i:#ff9db4;
  --good:#2ee6a8;--bad:#ff5c7a}
 body{background:var(--bg)}
-nav.tabs{background:transparent;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:0;gap:2px}
-nav.tabs button{background:transparent;color:var(--muted);border-radius:0;padding:12px 10px 10px;
- font-size:12.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;box-shadow:inset 0 -3px 0 transparent}
-nav.tabs button.on{background:transparent;color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
 .chips{gap:7px}
 .chip{border-radius:999px;padding:8px 16px;background:var(--chip);color:var(--muted);
  font-weight:800;font-size:13px;letter-spacing:.4px;border:1.5px solid transparent}
@@ -454,26 +438,9 @@ td.avg b{color:var(--accent);font-size:15px}
  .projbox{min-width:66px;padding:5px 9px 6px}.projbox b{font-size:17px}
 }
 
-header.top{position:relative;text-align:center;justify-content:center}
-header.top .sub{text-align:center}
-header.top .topbtns{position:absolute;right:0;top:4px}
-#menuBtn{position:absolute;left:0;top:4px;z-index:60;width:42px;height:42px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:20px;cursor:pointer}
-nav.tabs{display:none;position:absolute;left:0;top:52px;z-index:59;flex-direction:column;align-items:stretch;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 18px 44px rgba(0,0,0,.35);overflow:visible}
-nav.tabs.open{display:flex}
-nav.tabs button{text-align:left;padding:13px 14px;border-radius:10px;font-size:14px;letter-spacing:.4px;text-transform:none;box-shadow:none}
-nav.tabs button.on{background:var(--card2);color:var(--accent);box-shadow:none}
-.topwrap{position:relative}
 
 /* ===== mobile stats fixes Dec 17 ===== */
-.topwrap{position:sticky;top:0;z-index:70;background:var(--bg);border-bottom:1px solid var(--line);
- margin:0 -12px;padding:0 12px}
-header.top{display:flex;align-items:center;justify-content:center;position:relative;padding:10px 52px;min-height:58px}
-header.top h1{font-size:24px;text-align:center;color:var(--ink);white-space:nowrap}
 h1 .hl{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent)}
-#menuBtn{position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:71}
-header.top .topbtns{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
-header.top .iconbtn{padding:8px 11px;box-shadow:none}
-nav.tabs{top:calc(100% + 6px);left:12px;z-index:72}
 .statbar{margin:7px 0;gap:7px;flex-wrap:nowrap;align-items:center}
 .statbar .search{padding:9px 15px;font-size:15px;min-width:0}
 .statbar .chip{padding:6px 13px;font-size:12.5px}
@@ -502,16 +469,8 @@ nav.tabs{top:calc(100% + 6px);left:12px;z-index:72}
  .namecell{gap:7px}.statava{width:32px;height:32px}
  #statTable td.c-total,#statTable th.c-total{min-width:50px}
  #statTable td.c-season-avg,#statTable th.c-season-avg{min-width:66px}
- header.top h1{font-size:22px}
 }
 
-/* header tap targets + clean chrome */
-.topwrap{padding-top:env(safe-area-inset-top)}
-header.top{padding-left:56px;padding-right:56px}
-header.top h1{pointer-events:none}
-#menuBtn{width:44px;height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
-header.top .topbtns{pointer-events:auto}
-header.top .iconbtn{width:44px;height:44px;min-width:44px;padding:0;display:flex;align-items:center;justify-content:center}
 h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
 
 /* slim sticky player column */
@@ -607,11 +566,39 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
 .bubble-extra{margin-top:9px;color:var(--muted);font-size:12.5px;line-height:1.5}
 .bubble-extra b{color:var(--ink)}
 @media(max-width:560px){.bigava{width:64px;height:64px}.bighead{gap:11px}.bighead .bigname{font-size:18px}}
+
+/* ===== header clean rewrite Dec 17 (single rule set) ===== */
+.topwrap{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line);
+ margin:0 -12px;padding:env(safe-area-inset-top) 12px 0}
+header.top{position:static;display:flex;align-items:center;gap:10px;padding:10px 0;min-height:64px}
+header.top h1{flex:1 1 auto;min-width:0;margin:0;text-align:center;font-size:clamp(21px,6vw,26px);
+ line-height:1.1;letter-spacing:-.4px;color:var(--ink);white-space:nowrap;pointer-events:none}
+#menuBtn{position:static;flex:0 0 44px;width:44px;height:44px;min-width:44px;padding:0;
+ display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);
+ border:1px solid var(--line);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.topbtns{position:static;flex:0 0 44px;display:flex}
+header.top .iconbtn{position:static;width:44px;height:44px;min-width:44px;padding:0;
+ display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);
+ border:1px solid var(--line);box-shadow:none;font-size:17px;line-height:1;cursor:pointer;
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.whorow{display:none;justify-content:flex-end;padding:0 0 8px}
+.whorow.on{display:flex}
+nav.tabs{display:none;position:absolute;left:12px;top:calc(100% + 6px);z-index:101;
+ flex-direction:column;align-items:stretch;min-width:230px;max-width:calc(100vw - 24px);
+ background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;
+ box-shadow:0 18px 44px rgba(0,0,0,.35)}
+nav.tabs.open{display:flex}
+nav.tabs button{text-align:left;padding:13px 14px;border-radius:10px;background:transparent;border:none;
+ color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.2px;white-space:nowrap;cursor:pointer;
+ touch-action:manipulation}
+nav.tabs button.on{background:var(--card2);color:var(--accent)}
 </style></head><body><div class="wrap">
-<div class="topwrap"><button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button><header class="top">
+<div class="topwrap"><header class="top">
+<button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button>
 <h1>Fasak IPL <span class="hl">HQ</span></h1>
 <div class="topbtns"><button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">🌙</button></div></header>
-<div style="display:flex;justify-content:flex-end;margin:4px 0 2px">
+<div class="whorow" id="whoRow">
 <div class="who" id="whoBox" style="display:none"><span>👋 <b id="whoName"></b></span><button id="switchBtn">Switch</button></div></div>
 <nav class="tabs">
 <button data-tab="stats" class="on">Stats</button>
@@ -785,7 +772,7 @@ function showTab(t){document.querySelector(`nav.tabs button[data-tab="${t}"]`).c
 const ALIASES={"karthikvepuri":"Karthik V","karthik vepuri":"Karthik V","karthikv":"Karthik V","raja shekar reddy erri":"Raja","raja erri":"Raja","karteek mekala":"karteek"};
 function findMember(name){const n=name.trim().toLowerCase(); if(ALIASES[n])return DATA.members.find(m=>m.u===ALIASES[n]);
  return DATA.members.find(m=>m.u.toLowerCase()===n);}
-function setMe(m){me=m;$("#whoBox").style.display=m?"flex":"none";if(m)$("#whoName").textContent=m.u;
+function setMe(m){me=m;$("#whoBox").style.display=m?"flex":"none";$("#whoRow").classList.toggle("on",!!m);if(m)$("#whoName").textContent=m.u;
  $("#loginOverlay").classList.remove("on");}
 async function login(name){
  const m=findMember(name);
