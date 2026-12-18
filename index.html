@@ -576,6 +576,37 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
  #statTable td.c-games,#statTable th.c-games{width:38px;min-width:38px;max-width:38px}
  #statTable td.c-runs,#statTable th.c-runs,#statTable td.c-wkts,#statTable th.c-wkts,#statTable td.c-fours,#statTable th.c-fours,#statTable td.c-sixes,#statTable th.c-sixes,#statTable td.c-ct,#statTable th.c-ct,#statTable td.c-mom,#statTable th.c-mom,#statTable td.c-pick,#statTable th.c-pick{width:42px;min-width:42px;max-width:42px}
 }
+
+/* ===== expanded bubble redesign Dec 17 ===== */
+.bubble{position:sticky;left:12px;width:min(560px,calc(100vw - 56px));max-width:100%;box-sizing:border-box;text-align:left;color:var(--ink)}
+#statTable tr.pdetail td{background:var(--card2);padding:12px 10px;text-align:left}
+.sqdetail{padding:12px 14px}
+.brow .detail{padding:12px 6px 8px;font-size:12.5px;line-height:1.45}
+.bighead{display:flex;align-items:center;gap:12px;margin:0 0 12px;text-align:left}
+.bigava{width:64px;height:64px;font-size:20px;flex-shrink:0;border:1.5px solid var(--line)}
+.bighead .bigmain{min-width:0;flex:1}
+.bighead .bigname{font-size:18px;font-weight:850;color:var(--ink);line-height:1.2;letter-spacing:-.2px;white-space:normal;overflow-wrap:anywhere}
+.bighead .bigmeta{color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:3px}
+.bighead .bigmeta b{color:var(--ink);font-weight:700}
+.bighead .bigstyles{color:var(--muted);font-size:12px;line-height:1.4;margin-top:2px}
+.bighead .bigstyles b{color:var(--ink);font-weight:650}
+.bubble-years{display:flex;gap:6px;margin:0 0 10px}
+.bubble-years button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 13px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.bubble-years button.on{border-color:var(--accent);color:var(--accent);background:var(--card)}
+.bubble-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bubble-tile{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 10px;min-width:0}
+.bubble-tile.wide{grid-column:1/-1}
+.bubble-tile small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble-tile b{display:block;color:var(--ink);font-size:15px;font-weight:750;line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble-tile.wide b{white-space:normal;overflow-wrap:anywhere}
+.bubble-tile.accent b{color:var(--accent)}
+.bubble-empty{color:var(--muted);font-size:12.5px;padding:8px 2px}
+.bubble-board{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--muted)}
+.bubble-board b{color:var(--ink);font-weight:750;font-variant-numeric:tabular-nums}
+.bubble-note{margin-top:4px;color:var(--muted);font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bubble-extra{margin-top:9px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.bubble-extra b{color:var(--ink)}
+@media(max-width:560px){.bigava{width:64px;height:64px}.bighead{gap:11px}.bighead .bigname{font-size:18px}}
 </style></head><body><div class="wrap">
 <div class="topwrap"><button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button><header class="top">
 <h1>Fasak IPL <span class="hl">HQ</span></h1>
@@ -602,7 +633,7 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
 
 <section class="tab on" id="tab-stats">
 <div class="toolbar statbar"><div class="chips" id="statYear"></div>
-<button class="sortbtn" id="sortBtn" aria-haspopup="dialog">SEASON AVG ⌄</button></div>
+<button class="sortbtn" id="sortBtn" aria-haspopup="dialog">AVG ⌄</button></div>
 <div class="toolbar statbar"><input class="search" id="statSearch" placeholder="Search player or owner…"></div>
 <div class="toolbar statbar"><div class="chips" id="statChips"></div></div>
 <div class="tblwrap"><table id="statTable"></table></div>
@@ -695,11 +726,49 @@ function profBits(name){const pr=prof(name);if(!pr)return[];const bits=[];
  if(pr.bowl)bits.push("Bowl: <b>"+esc(pr.bowl)+"</b>");
  return bits;}
 
-function bigHead(name,team,sub){
- const bits=profBits(name);
- const line=[sub,bits.join(" · ")].filter(Boolean).join(" · ");
- return `<div class="bighead">${avatarHtml(name,team,"ava bigava")}<div class="bigmain"><div class="bigname">${esc(name)}</div>${line?`<div class="bigsub">${line}</div>`:""}</div></div>`;}
+function bigHead(name,team,meta){
+ const pr=prof(name)||{},ag=ageApr27(pr.dob);
+ const metaLine=[meta,ag!=null?"Age "+ag:"",pr.country?esc(pr.country):""].filter(Boolean).join(" · ");
+ const styles=[pr.role_desc?esc(pr.role_desc):"",pr.bat?"Bat: <b>"+esc(pr.bat)+"</b>":"",pr.bowl?"Bowl: <b>"+esc(pr.bowl)+"</b>":""].filter(Boolean).join(" · ");
+ return `<div class="bighead">${avatarHtml(name,team,"ava bigava")}<div class="bigmain"><div class="bigname">${esc(name)}</div>${metaLine?`<div class="bigmeta">${metaLine}</div>`:""}${styles?`<div class="bigstyles">${styles}</div>`:""}</div></div>`;}
 function profLine(name){const b=profBits(name);return b.length?`<div class="profline">${b.join(" · ")}</div>`:"";}
+const bubbleYear={};
+function bubbleTile(label,value,cls){return `<div class="bubble-tile${cls?" "+cls:""}"><small>${label}</small><b>${value}</b></div>`;}
+function boardBubbleLine(bp){
+ if(!bp)return "";
+ return `<div class="bubble-board"><b>2027 Draft Projections</b> · Rank <b>#${bp.rank}</b> · ${esc(bp.role)} rank <b>${bp.role_rank}</b> · Proj <b>${bp.proj}</b>${bp.note?`<div class="bubble-note">${esc(bp.note)}</div>`:""}</div>`;}
+function playerBubble(name,team,meta,opts){
+ opts=opts||{};
+ const yrs=(typeof statsByName!=="undefined"&&statsByName[name])||{};
+ const bp=opts.board!==undefined?opts.board:((typeof boardByName!=="undefined"&&boardByName[name])||null);
+ let yr=bubbleYear[name]||opts.defaultYear||(typeof statYear!=="undefined"?statYear:"2026");
+ if(!yrs[yr]&&!bubbleYear[name])yr=yrs["2026"]?"2026":(yrs["2025"]?"2025":yr);
+ const r=yrs[yr];
+ let h=`<div class="bubble">${bigHead(name,team,meta)}`;
+ if(yrs["2026"]||yrs["2025"]){
+  h+=`<div class="bubble-years">${["2026","2025"].map(y=>`<button type="button" data-byr="${y}" data-bname="${esc(name)}" class="${y===yr?"on":""}" aria-pressed="${y===yr}">${y}</button>`).join("")}</div>`;
+  if(r){
+   h+=`<div class="bubble-grid">`+
+    bubbleTile("Rank","#"+r.rank)+bubbleTile("Points",r.total)+bubbleTile("Avg",r.season_avg??"—","accent")+
+    bubbleTile("Games",r.games??"—")+bubbleTile("Runs / Balls",r.runs+" / "+r.balls)+
+    bubbleTile("SR",r.balls?Math.round(r.runs/r.balls*1000)/10:"—")+
+    bubbleTile("4s / 6s",r.fours+" / "+r.sixes)+bubbleTile("Overs / Wkts",r.overs+" / "+r.wkts)+
+    bubbleTile("Ct / St",r.ct+" / "+r.st)+bubbleTile("MOM",r.mom)+bubbleTile("Pick",r.pick??"—")+
+    bubbleTile("Owner",esc(r.owner||"—"),"wide")+"</div>";
+  }else h+=`<div class="bubble-empty">No ${yr} season stats.</div>`;
+ }
+ if(opts.extraTiles&&opts.extraTiles.length)h+=`<div class="bubble-grid" style="margin-top:8px">${opts.extraTiles.join("")}</div>`;
+ if(opts.extra)h+=`<div class="bubble-extra">${opts.extra}</div>`;
+ h+=boardBubbleLine(bp)+"</div>";
+ return h;}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-byr]"); if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ bubbleYear[b.dataset.bname]=b.dataset.byr;
+ if(b.closest("#statTable"))renderStats();
+ else if(b.closest("#squadGrid"))renderSquads();
+ else if(b.closest("#boardList"))renderBoard();
+},true);
 /* theme */
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("fasakipl-theme-v2",t)}catch(e){}$("#themeBtn").textContent=t==="dark"?"☀️":"🌙";}
 setTheme(document.documentElement.dataset.theme||"dark");
@@ -790,14 +859,13 @@ function renderBoard(){
     <div class="st"><small>Age</small><b>${p.age}</b></div>
     <div class="st"><small>${p.role} rank</small><b>${p.role_rank}</b></div>
    </div>
-   <div class="detail">${bigHead(p.name,p.team,esc(p.role+" · "+teamLabel))}<div class="dgrid2">
-    <span>Value over replacement <b>${p.vorp>0?"+":""}${p.vorp}</b></span>
-    <span>Round <b>${p.round}</b></span><span>XI <b>${p.xi}</b></span>
-    ${p.os?"<span>Overseas</span>":""}
-    ${Math.abs(p.prior_delta||0)>=60?`<span>Career prior <b>${p.prior_delta>0?"↑ +":"↓ "}${p.prior_delta}</b></span>`:""}
-    ${p.dual?"<span>Role TBC</span>":""}
-    ${draftPicks[p.name]?`<span>Drafted <b>${esc(draftPicks[p.name].join(" · "))}</b></span>`:""}
-   </div>${p.note?esc(p.note):""}</div>`;
+   <div class="detail">${playerBubble(p.name,p.team,esc(p.role+" · "+teamLabel),{board:p,extra:[
+    `Value over replacement <b>${p.vorp>0?"+":""}${p.vorp}</b>`,`Round <b>${p.round}</b>`,`XI <b>${p.xi}</b>`,
+    p.os?"Overseas":"",
+    Math.abs(p.prior_delta||0)>=60?`Career prior <b>${p.prior_delta>0?"↑ +":"↓ "}${p.prior_delta}</b>`:"",
+    p.dual?"Role TBC":"",
+    draftPicks[p.name]?`Drafted <b>${esc(draftPicks[p.name].join(" · "))}</b>`:""
+   ].filter(Boolean).join(" · ")})}</div>`;
   row.addEventListener("click",e=>{if(e.target.closest(".movebtns,.handle"))return;
    expandedId=expandedId===id?null:id;
    list.querySelectorAll(".brow").forEach(r=>r.classList.toggle("open",r.dataset.id===expandedId));});
@@ -832,24 +900,9 @@ function renderStatControls(){chips($("#statYear"),["2026","2025"],statYear,v=>{
  chips($("#statChips"),["ALL","WK","BAT","AR","BOWL"],statRole,v=>{statRole=v;renderStatControls();renderStats();});}
 function seasonPanel(name){
  const yrs=statsByName[name]||{},bp=boardByName[name];
- const kv=(l,v)=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`;
- const season=(y,r)=>`<div><h4>${y} season</h4>`+
-  kv("Season rank","#"+r.rank)+kv("Points",r.total)+kv("Games",r.games??"—")+kv("Season Avg",r.season_avg??"—")+
-  kv("Runs / Balls",r.runs+" / "+r.balls)+
-  kv("Strike rate",r.balls?Math.round(r.runs/r.balls*1000)/10:"—")+
-  kv("4s / 6s",r.fours+" / "+r.sixes)+kv("Overs / Wkts",r.overs+" / "+r.wkts)+
-  kv("Ct / St",r.ct+" / "+r.st)+kv("MOM",r.mom)+
-  kv("Pick",r.pick??"—")+kv("Owner",esc(r.owner||"—"))+kv("IPL team",esc(r.ipl))+"</div>";
  const cur=yrs[statYear]||yrs["2026"]||yrs["2025"]||{};
  const roleTeam=[bp?bp.role:cur.role,bp?(bp.team==="AUCTION"?"Auction pool":bp.team):cur.ipl].filter(Boolean).join(" · ");
- let h=bigHead(name,bp?bp.team:cur.ipl,esc(roleTeam))+'<div class="pgrid">';
- ["2026","2025"].forEach(y=>{if(yrs[y])h+=season(y,yrs[y]);});
- if(bp)h+="<div><h4>2027 Draft Projections</h4>"+kv("Board rank","#"+bp.rank)+kv("Projection",bp.proj)+
-  kv(bp.role+" rank",bp.role_rank)+kv("Team",bp.team==="AUCTION"?"Auction pool":bp.team)+
-  kv("Age",bp.age)+"</div>";
- h+="</div>";
- if(bp&&bp.note)h+=`<div class="pnote">${esc(bp.note)}</div>`;
- return h;}
+ return playerBubble(name,bp?bp.team:cur.ipl,esc(roleTeam),{board:bp||null,defaultYear:statYear});}
 
 const SORT_OPTS=[["season_avg","AVG"],["total","Total Pts"],["runs","Runs"],["wkts","Wickets"],
  ["sixes","Sixes"],["fours","Fours"],["ct","Catches"],["mom","MOM"],["games","Games"],["pick","Draft Pick"]];
@@ -872,7 +925,7 @@ function renderStats(){
  rows=rows.slice().sort((a,b)=>{const x=a[statSort.k],y=b[statSort.k];
    if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1;
    return (typeof x==="string"?String(x).localeCompare(String(y)):x-y)*statSort.dir;});
- const cols=[["rank","#"],["name","Player"],["total","Pts"],["season_avg","Season Avg"],["games","Games"],["runs","Runs"],["wkts","Wkts"],["fours","4s"],["sixes","6s"],["ct","Ct"],["mom","MOM"],["pick","Pick"],["owner","Owner"]];
+ const cols=[["rank","#"],["name","Player"],["total","Pts"],["season_avg","AVG"],["games","Games"],["runs","Runs"],["wkts","Wkts"],["fours","4s"],["sixes","6s"],["ct","Ct"],["mom","MOM"],["pick","Pick"],["owner","Owner"]];
  const ccls=k=>"c-"+k.replace("_","-");
  $("#statTable").innerHTML="<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}" class="${ccls(k)}${k==="name"||k==="owner"?" l":""}" style="cursor:pointer" title="Sort by ${l}">${l}${statSort.k===k?(statSort.dir<0?" ↓":" ↑"):""}</th>`).join("")+"</tr></thead><tbody>"+
  rows.map((r,i)=>`<tr class="prow" data-name="${esc(r.name)}"><td class="c-rank">${i+1}</td><td class="l c-name"><div class="namecell pname${statExpanded===r.name?" open":""}" data-name="${esc(r.name)}">${avatarHtml(r.name,r.ipl,"statava")}<div class="nametext"><span class="nm">${esc(r.name)}<span class="chev">▾</span></span>
@@ -935,23 +988,12 @@ function squadPlayers(code,s){
    os:pr&&pr.country?pr.country!=="India":!!(bp&&bp.os),
    rank:bp?bp.rank:null};});}
 function squadDetail(r){
- const kv=(l,v)=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`;
- const st=(statsByName[r.name]||{})["2026"];
- let h=bigHead(r.name,r.code,esc([r.role,TEAMNAMES[r.code]||r.code].filter(Boolean).join(" · ")))+'<div class="pgrid"><div>';
- h+=kv("Team",esc((TEAMNAMES[r.code]||r.code)+" ("+r.code+")"))+kv("Role",r.role||"—");
- if(r.pr&&r.pr.role_desc)h+=kv("Role description",esc(r.pr.role_desc));
- if(r.age!=null)h+=kv("Age",r.age);
- if(r.pr&&r.pr.country)h+=kv("Country",esc(r.pr.country));
- h+=kv("Overseas",r.os?"Yes":"No");
- if(r.pr&&r.pr.bat)h+=kv("Batting",esc(r.pr.bat));
- if(r.pr&&r.pr.bowl)h+=kv("Bowling",esc(r.pr.bowl));
- h+=kv("Auction",r.price!=null?"₹"+r.price+" cr":"Retained");
- h+="</div>";
- if(r.bp||st){h+="<div>";
-  if(r.bp)h+=kv("Board rank","#"+r.bp.rank)+kv("2027 projection",r.bp.proj)+kv(r.bp.role+" rank",r.bp.role_rank);
-  if(st)h+=kv("2026 points",st.total)+kv("2026 Season Avg",st.season_avg??"—")+kv("2026 games",st.games??"—");
-  h+="</div>";}
- return h+"</div>";}
+ return playerBubble(r.name,r.code,esc([r.role,TEAMNAMES[r.code]||r.code].filter(Boolean).join(" · ")),{
+  board:r.bp||null,
+  extraTiles:[bubbleTile("Auction",r.price!=null?"₹"+r.price+" cr":"Retained"),
+   bubbleTile("Overseas",r.os?"Yes":"No"),
+   bubbleTile("Team",esc(r.code))]});}
+
 function squadRows(code,s){
  const q=$("#squadSearch").value.trim().toLowerCase();
  let rows=squadPlayers(code,s).filter(r=>(squadRole==="ALL"||r.role===squadRole)&&(!q||r.name.toLowerCase().includes(q)));
