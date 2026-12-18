@@ -478,7 +478,7 @@ nav.tabs{top:calc(100% + 6px);left:12px;z-index:72}
 .statbar .search{padding:9px 15px;font-size:15px;min-width:0}
 .statbar .chip{padding:6px 13px;font-size:12.5px}
 .statbar .sortbtn{padding:6px 2px;font-size:12.5px;margin-left:auto;flex-shrink:0;white-space:nowrap}
-.statbar #statChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.statbar #statChips,.statbar #squadChips{flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .statnote{margin:2px 2px 8px;font-size:12.5px}
 #statTable{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
 #statTable th,#statTable td{background:var(--card)}
@@ -571,10 +571,10 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
 </section>
 
 <section class="tab on" id="tab-stats">
-<div class="toolbar statbar"><div class="chips" id="statYear"></div></div>
-<div class="toolbar statbar"><input class="search" id="statSearch" placeholder="Search player or owner…"></div>
-<div class="toolbar statbar"><div class="chips" id="statChips"></div>
+<div class="toolbar statbar"><div class="chips" id="statYear"></div>
 <button class="sortbtn" id="sortBtn" aria-haspopup="dialog">SEASON AVG ⌄</button></div>
+<div class="toolbar statbar"><input class="search" id="statSearch" placeholder="Search player or owner…"></div>
+<div class="toolbar statbar"><div class="chips" id="statChips"></div></div>
 <div class="tblwrap"><table id="statTable"></table></div>
 </section>
 
@@ -589,9 +589,9 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
 
 <section class="tab" id="tab-squads">
 <h2 class="sec">IPL squads</h2>
-<div class="toolbar statbar"><input class="search" id="squadSearch" placeholder="Search player…"></div>
-<div class="toolbar statbar"><div class="chips" id="squadChips"></div>
-<button class="sortbtn" id="squadSortBtn" aria-haspopup="dialog">TEAM ORDER ⌄</button></div>
+<div class="toolbar statbar"><input class="search" id="squadSearch" placeholder="Search player…">
+<button class="sortbtn" id="squadSortBtn" aria-haspopup="dialog">SORT BY TEAM ⌄</button></div>
+<div class="toolbar statbar"><div class="chips" id="squadChips"></div></div>
 <div class="kgrid" id="squadGrid"></div>
 <h2 class="sec">Biggest auction buys</h2><div class="card" id="auctionPool"></div>
 <h2 class="sec">Unavailable in 2027</h2><div class="card" id="unavail"></div>
@@ -882,7 +882,8 @@ $("#draftSearch").addEventListener("input",renderDraft);
 /* squads: membership/prices from our post-auction data only; profile info merged.
    Main row: photo, name, role, age. Everything else in tap bubble. */
 let squadRole="ALL",squadSort="team",squadOpen=null;
-const SQUAD_SORTS=[["team","Team order"],["role","Sort by role"],["teamaz","Sort by team"],["price","Price high to low"],["age","Age young to old"],["name","Name A to Z"]];
+const SQUAD_SORTS=[["team","Sort by team"],["role","Sort by role"],["price","Price"],["age","Age"],["name","Name"]];
+const TEAMNAMES={CSK:"Chennai Super Kings",DC:"Delhi Capitals",GT:"Gujarat Titans",KKR:"Kolkata Knight Riders",LSG:"Lucknow Super Giants",MI:"Mumbai Indians",PBKS:"Punjab Kings",RCB:"Royal Challengers Bengaluru",RR:"Rajasthan Royals",SRH:"Sunrisers Hyderabad"};
 const poolByName={};(DATA.pool_extra||[]).forEach(p=>poolByName[p.name]=p);
 function squadRoleOf(name,bp){
  if(bp&&bp.role)return bp.role;
@@ -906,8 +907,8 @@ function squadPlayers(code,s){
 function squadDetail(r){
  const kv=(l,v)=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`;
  const st=(statsByName[r.name]||{})["2026"];
- let h=bigHead(r.name,r.code,esc([r.role,r.code].filter(Boolean).join(" · ")))+'<div class="pgrid"><div>';
- h+=kv("Team",r.code)+kv("Role",r.role||"—");
+ let h=bigHead(r.name,r.code,esc([r.role,TEAMNAMES[r.code]||r.code].filter(Boolean).join(" · ")))+'<div class="pgrid"><div>';
+ h+=kv("Team",esc((TEAMNAMES[r.code]||r.code)+" ("+r.code+")"))+kv("Role",r.role||"—");
  if(r.pr&&r.pr.role_desc)h+=kv("Role description",esc(r.pr.role_desc));
  if(r.age!=null)h+=kv("Age",r.age);
  if(r.pr&&r.pr.country)h+=kv("Country",esc(r.pr.country));
@@ -945,15 +946,15 @@ function renderSquads(){
  const so=SQUAD_SORTS.find(x=>x[0]===squadSort);
  $("#squadSortBtn").textContent=(so?so[1]:squadSort).toUpperCase()+" ⌄";
  let any=false;
- const teamEntries=Object.entries(DATA.squads); if(squadSort==="teamaz")teamEntries.sort((a,b)=>a[0].localeCompare(b[0]));
+ const teamEntries=Object.entries(DATA.squads); if(squadSort==="team")teamEntries.sort((a,b)=>(TEAMNAMES[a[0]]||a[0]).localeCompare(TEAMNAMES[b[0]]||b[0]));
  $("#squadGrid").innerHTML=teamEntries.map(([code,s])=>{
   const rows=squadRows(code,s); if(!rows.length)return ""; any=true;
-  return `<div class="kcard"><h3><span class="dot2" style="background:${TEAMCOLORS[code]||"#ccc"}"></span>${code}</h3>
+  return `<div class="kcard"><h3><span class="dot2" style="background:${TEAMCOLORS[code]||"#ccc"}"></span>${esc(TEAMNAMES[code]||code)} <span style="color:var(--muted);font-size:12px;font-weight:700">${code}</span></h3>
   <div class="sqhead">Purse left <b>₹${s.purse_cr} cr</b> · Spent <b>₹${s.spent_cr} cr</b> · Squad <b>${s.retained_count}</b> · Overseas <b>${s.overseas_slots}</b> · Captain <b>${esc(s.captain||"TBC")}</b></div>
   <div class="sqgrid">${rows.map(r=>{const key=code+"|"+r.name,open=squadOpen===key;
    return `<div class="sqrow${open?" open":""}" data-key="${esc(key)}">${avatarHtml(r.name,code)}
    <div class="main"><div class="nm">${esc(r.name)}<span class="chev">▾</span></div>
-   <div class="meta">${r.role?`<span class="role role-${r.role}" style="font-weight:800">${r.role}</span>`:"—"}${r.age!=null?" · Age "+r.age:""}</div></div></div>`+
+   <div class="meta">${r.role?`<span class="role role-${r.role}" style="font-weight:800">${r.role}</span>`:"—"} · ${code}${r.age!=null?" · Age "+r.age:""}</div></div></div>`+
    (open?`<div class="sqdetail"><div class="panim">${squadDetail(r)}</div></div>`:"");}).join("")}</div>
   <details><summary>Released</summary><p class="note">${(s.released||[]).map(esc).join(" · ")}</p></details></div>`;}).join("")
   ||'<div class="empty">No players match.</div>';
