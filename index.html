@@ -374,6 +374,15 @@ td.avg b{color:var(--accent);font-size:15px}
 .statava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .namecell{display:flex;align-items:center;gap:9px;min-width:168px}
 .profline{color:var(--muted);font-size:13px;line-height:1.55}
+/* expanded bubble: big photo + full name */
+.bighead{display:flex;align-items:center;gap:14px;margin:2px 0 14px;text-align:left}
+.bigava{width:80px;height:80px;font-size:26px;flex-shrink:0;border:2px solid var(--line)}
+.bighead .bigmain{min-width:0;flex:1}
+.bighead .bigname{font-size:22px;font-weight:900;color:var(--ink);line-height:1.15;letter-spacing:-.3px;white-space:normal;overflow:visible}
+.bighead .bigsub{color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px}
+.bighead .bigsub b{color:var(--ink)}
+@media(max-width:560px){.bigava{width:72px;height:72px;font-size:23px}.bighead{gap:12px}.bighead .bigname{font-size:20px}}
+
 .profline b{color:var(--ink)}
 .ospill{display:inline-block;background:var(--chip);color:var(--muted);border:1px solid var(--line);border-radius:999px;
  font-size:9.5px;font-weight:900;letter-spacing:.8px;padding:1px 6px;margin-left:6px;vertical-align:2px}
@@ -627,6 +636,11 @@ function profBits(name){const pr=prof(name);if(!pr)return[];const bits=[];
  if(pr.bat)bits.push("Bat: <b>"+esc(pr.bat)+"</b>");
  if(pr.bowl)bits.push("Bowl: <b>"+esc(pr.bowl)+"</b>");
  return bits;}
+
+function bigHead(name,team,sub){
+ const bits=profBits(name);
+ const line=[sub,bits.join(" · ")].filter(Boolean).join(" · ");
+ return `<div class="bighead">${avatarHtml(name,team,"ava bigava")}<div class="bigmain"><div class="bigname">${esc(name)}</div>${line?`<div class="bigsub">${line}</div>`:""}</div></div>`;}
 function profLine(name){const b=profBits(name);return b.length?`<div class="profline">${b.join(" · ")}</div>`:"";}
 /* theme */
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("fasakipl-theme-v2",t)}catch(e){}$("#themeBtn").textContent=t==="dark"?"☀️":"🌙";}
@@ -718,14 +732,14 @@ function renderBoard(){
     <div class="st"><small>Age</small><b>${p.age}</b></div>
     <div class="st"><small>${p.role} rank</small><b>${p.role_rank}</b></div>
    </div>
-   <div class="detail"><div class="dgrid2">
+   <div class="detail">${bigHead(p.name,p.team,esc(p.role+" · "+teamLabel))}<div class="dgrid2">
     <span>Value over replacement <b>${p.vorp>0?"+":""}${p.vorp}</b></span>
     <span>Round <b>${p.round}</b></span><span>XI <b>${p.xi}</b></span>
     ${p.os?"<span>Overseas</span>":""}
     ${Math.abs(p.prior_delta||0)>=60?`<span>Career prior <b>${p.prior_delta>0?"↑ +":"↓ "}${p.prior_delta}</b></span>`:""}
     ${p.dual?"<span>Role TBC</span>":""}
     ${draftPicks[p.name]?`<span>Drafted <b>${esc(draftPicks[p.name].join(" · "))}</b></span>`:""}
-   </div>${profLine(p.name)}${p.note?esc(p.note):""}</div>`;
+   </div>${p.note?esc(p.note):""}</div>`;
   row.addEventListener("click",e=>{if(e.target.closest(".movebtns,.handle"))return;
    expandedId=expandedId===id?null:id;
    list.querySelectorAll(".brow").forEach(r=>r.classList.toggle("open",r.dataset.id===expandedId));});
@@ -768,7 +782,9 @@ function seasonPanel(name){
   kv("4s / 6s",r.fours+" / "+r.sixes)+kv("Overs / Wkts",r.overs+" / "+r.wkts)+
   kv("Ct / St",r.ct+" / "+r.st)+kv("MOM",r.mom)+
   kv("Pick",r.pick??"—")+kv("Owner",esc(r.owner||"—"))+kv("IPL team",esc(r.ipl))+"</div>";
- let h=profLine(name)+'<div class="pgrid">';
+ const cur=yrs[statYear]||yrs["2026"]||yrs["2025"]||{};
+ const roleTeam=[bp?bp.role:cur.role,bp?(bp.team==="AUCTION"?"Auction pool":bp.team):cur.ipl].filter(Boolean).join(" · ");
+ let h=bigHead(name,bp?bp.team:cur.ipl,esc(roleTeam))+'<div class="pgrid">';
  ["2026","2025"].forEach(y=>{if(yrs[y])h+=season(y,yrs[y]);});
  if(bp)h+="<div><h4>2027 Draft Projections</h4>"+kv("Board rank","#"+bp.rank)+kv("Projection",bp.proj)+
   kv(bp.role+" rank",bp.role_rank)+kv("Team",bp.team==="AUCTION"?"Auction pool":bp.team)+
