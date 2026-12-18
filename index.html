@@ -524,6 +524,28 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
  #statTable .sub{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #statTable .pname .chev{font-size:13px;margin-left:2px}
 }
+
+/* stats spacing/typography Dec 17 */
+#statTable td{font-size:13.5px}
+#statTable th{font-size:10px;letter-spacing:.6px}
+#statTable td.avg b{font-size:13.5px}
+.statbar #statChips{flex:1 1 auto;min-width:0}
+.statbar .sortbtn{flex:0 0 auto}
+@media(max-width:560px){
+ #statTable th,#statTable td{padding:8px 5px}
+ #statTable th.c-rank,#statTable td.c-rank{width:24px;min-width:24px;max-width:24px;font-size:12px;padding-left:2px;padding-right:2px}
+ #statTable th.c-name,#statTable td.c-name{left:24px;width:168px;min-width:168px;max-width:168px;padding-left:6px;padding-right:6px}
+ .namecell{gap:7px}
+ .statava{width:32px;height:32px;font-size:10px}
+ #statTable .nm{font-size:14px;font-weight:700}
+ #statTable .sub{font-size:11px!important}
+ #statTable td.c-total,#statTable th.c-total{width:52px;min-width:52px;max-width:52px}
+ #statTable td.c-season-avg,#statTable th.c-season-avg{width:64px;min-width:64px;max-width:64px}
+ #statTable td.c-games,#statTable th.c-games{width:44px;min-width:44px;max-width:44px}
+ #statTable td.c-runs,#statTable th.c-runs,#statTable td.c-wkts,#statTable th.c-wkts,#statTable td.c-fours,#statTable th.c-fours,#statTable td.c-sixes,#statTable th.c-sixes,#statTable td.c-ct,#statTable th.c-ct,#statTable td.c-mom,#statTable th.c-mom,#statTable td.c-pick,#statTable th.c-pick{width:48px;min-width:48px;max-width:48px}
+ .statbar .chip{padding:6px 8px;font-size:11.5px}
+ .statbar .sortbtn{font-size:12px;padding:6px 0 6px 6px}
+}
 </style></head><body><div class="wrap">
 <div class="topwrap"><button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button><header class="top">
 <h1>Fasak IPL <span class="hl">HQ</span></h1>
@@ -552,7 +574,7 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
 <div class="toolbar statbar"><div class="chips" id="statYear"></div></div>
 <div class="toolbar statbar"><input class="search" id="statSearch" placeholder="Search player or owner…"></div>
 <div class="toolbar statbar"><div class="chips" id="statChips"></div>
-<button class="sortbtn" id="sortBtn" aria-haspopup="dialog">2026 TOTAL PTS ⌄</button></div>
+<button class="sortbtn" id="sortBtn" aria-haspopup="dialog">SEASON AVG ⌄</button></div>
 <div class="tblwrap"><table id="statTable"></table></div>
 </section>
 
@@ -772,7 +794,7 @@ function startDrag(e,row){e.preventDefault();const list=$("#boardList");
 $("#boardSearch").addEventListener("input",renderBoard);
 $("#resetBtn").onclick=()=>{if(viewing)return;order=miloOrder.slice();renderBoard();onOrderChanged();};
 /* stats */
-let statYear="2026",statRole="ALL",statSort={k:"total",dir:-1},statExpanded=null;
+let statYear="2026",statRole="ALL",statSort={k:"season_avg",dir:-1},statExpanded=null;
 const statsByName={},boardByName={};
 ["2026","2025"].forEach(y=>(DATA.stats[y]||[]).forEach(r=>{(statsByName[r.name]=statsByName[r.name]||{})[y]=r;}));
 DATA.board.forEach(p=>boardByName[p.name]=p);
@@ -802,7 +824,7 @@ function seasonPanel(name){
 const SORT_OPTS=[["season_avg","Season Avg"],["total","Total Pts"],["runs","Runs"],["wkts","Wickets"],
  ["sixes","Sixes"],["fours","Fours"],["ct","Catches"],["mom","MOM"],["games","Games"],["pick","Draft Pick"]];
 function sortLabel(){const o=SORT_OPTS.find(x=>x[0]===statSort.k);
- return statYear+" "+(o?o[1]:(statSort.k==="rank"?"Rank":statSort.k)).toUpperCase()+" ⌄";}
+ return (o?o[1]:(statSort.k==="rank"?"Rank":statSort.k)).toUpperCase()+" ⌄";}
 function renderSortSheet(){
  const mk=(el,items,cur,cb)=>{el.innerHTML="";items.forEach(([v,l])=>{const b=document.createElement("button");
   b.className="opt"+(v===cur?" on":"");b.textContent=l;b.onclick=()=>cb(v);el.appendChild(b);});};
@@ -907,7 +929,7 @@ function squadRows(code,s){
  else if(squadSort==="name")rows.sort((a,b)=>a.name.localeCompare(b.name));
  else if(squadSort==="role"){const ro={WK:0,BAT:1,AR:2,BOWL:3};
   rows.sort((a,b)=>((ro[a.role]??9)-(ro[b.role]??9))||((a.rank??999)-(b.rank??999))||a.name.localeCompare(b.name));}
- else rows.sort((a,b)=>((a.rank??999)-(b.rank??999))||((b.price??-1)-(a.price??-1))||a.name.localeCompare(b.name));
+ else{const ro={WK:0,BAT:1,AR:2,BOWL:3};rows.sort((a,b)=>((ro[a.role]??9)-(ro[b.role]??9))||((a.rank??999)-(b.rank??999))||((b.price??-1)-(a.price??-1))||a.name.localeCompare(b.name));}
  return rows;}
 function renderSquadSortSheet(){
  const el=$("#squadSortOpts");el.innerHTML="";
