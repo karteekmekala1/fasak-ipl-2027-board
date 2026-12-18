@@ -767,6 +767,17 @@ section.tab>h2.sec:first-child{margin-top:2px}
 #boardTable tr.btier td{text-align:left;font-size:12.5px;font-weight:800;letter-spacing:.5px;
  text-transform:uppercase;padding:11px 12px;color:var(--ink)}
 #boardTable tr.btier td span{font-weight:600;text-transform:none;letter-spacing:0;opacity:.8}
+#boardTable tr.btier .btier-in{display:flex;align-items:center;gap:8px;min-width:0}
+#boardTable tr.btier .btier-name{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#boardTable tr.btier .btier-range{white-space:nowrap}
+#boardTable tr.btier .btier-ctl{margin-left:auto;display:flex;gap:5px;flex-shrink:0}
+#boardTable tr.btier .btier-ctl button{border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.28);
+ color:inherit;border-radius:7px;width:27px;height:27px;font-size:13px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+#boardTable tr.btier .btier-ctl button:active{transform:scale(.94)}
+#boardTable tr.btier .btier-ctl button:disabled{opacity:.35;cursor:default}
+#boardTable tr.btier .btier-edit{font:inherit;font-weight:800;letter-spacing:.3px;text-transform:none;
+ border:1px solid rgba(0,0,0,.35);border-radius:7px;padding:4px 8px;min-width:0;width:170px;
+ background:rgba(255,255,255,.75);color:#111}
 #boardTable tr.bdetail td{position:static;text-align:left;white-space:normal;overflow:visible;
  background:var(--card2);padding:14px 14px}
 #boardTable .cmove{width:54px;min-width:54px;max-width:54px}
@@ -874,6 +885,18 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 const byId={}; DATA.board.forEach(p=>byId[p.id]=p);
 const miloOrder=DATA.board.map(p=>p.id), miloRank={}; miloOrder.forEach((id,i)=>miloRank[id]=i+1);
 let me=null, order=miloOrder.slice(), viewing=null, boardRoles=new Set(), saveTimer=null, expandedId=null;
+/* editable tiers: [{start:0-based board index, name}]; defaults until user edits */
+function defaultTiers(){return DATA.tiers.map(t=>({start:parseInt(t.ranks)-1,name:t.name}));}
+function sanitizeTiers(arr){
+ if(!Array.isArray(arr)||!arr.length)return null;
+ const seen=new Set(),out=[];
+ arr.forEach(t=>{const st=Math.floor(+t?.start);
+  if(!Number.isFinite(st)||st<0||st>=miloOrder.length||seen.has(st))return;
+  seen.add(st);out.push({start:st,name:String(t.name||"Tier").trim().slice(0,40)||"Tier"});});
+ if(!out.length)return null;
+ out.sort((a,b)=>a.start-b.start);out[0].start=0;return out;}
+let myTiers=defaultTiers(), editingTier=null;
+function guestTiers(){try{return sanitizeTiers(JSON.parse(localStorage.getItem("fasakipl-tiers-guest")||"null"));}catch(e){return null;}}
 const draftPicks={}; ["2026","2025"].forEach(y=>(DATA.drafts[y]||[]).forEach(p=>{
  (draftPicks[p.name]=draftPicks[p.name]||[]).push(y+" pick "+p.pick+" ("+p.manager+")");}));
 const initials=n=>{const w=n.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean);
@@ -974,7 +997,7 @@ async function login(name){
  localStorage.setItem("fasakipl-user",m.u); setMe(m); await loadMyBoard();}
 $("#loginBtn").onclick=()=>login($("#loginInput").value);
 $("#loginInput").addEventListener("keydown",e=>{if(e.key==="Enter")login(e.target.value);});
-$("#guestBtn").onclick=()=>{localStorage.setItem("fasakipl-user","guest");setMe(null);$("#loginOverlay").classList.remove("on");renderBoard();};
+$("#guestBtn").onclick=()=>{localStorage.setItem("fasakipl-user","guest");setMe(null);myTiers=guestTiers()||defaultTiers();editingTier=null;$("#loginOverlay").classList.remove("on");renderBoard();};
 $("#switchBtn").onclick=()=>{$("#loginOverlay").classList.add("on");$("#loginInput").focus();};
 function sanitize(ids){const seen=new Set(),out=[];(ids||[]).forEach(id=>{if(byId[id]&&!seen.has(id)){seen.add(id);out.push(id);}});
  miloOrder.forEach(id=>{if(!seen.has(id))out.push(id);});return out;}
@@ -986,14 +1009,16 @@ async function loadMyBoard(){
  const best=rt>=lt?remote:local;
  if(best&&best.order){order=sanitize(best.order);setStatus("Your saved board"+(best.updated_at?" · "+timeLabel(best.updated_at):""));}
  else{order=miloOrder.slice();setStatus("Milo's board");}
+ myTiers=sanitizeTiers(best&&best.tiers)||defaultTiers();editingTier=null;
  viewing=null; renderBoard();}
 function timeLabel(iso){const d=new Date(iso);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}
 function setStatus(msg,err){const el=$("#saveStatus");el.textContent=msg;el.classList.toggle("err",!!err);}
 /* save */
 function onOrderChanged(){
- const payload={username:me?me.u:"guest",team:me?me.t:"Guest",order:order.slice(),updated_at:new Date().toISOString()};
+ const payload={username:me?me.u:"guest",team:me?me.t:"Guest",order:order.slice(),tiers:myTiers.map(t=>({...t})),updated_at:new Date().toISOString()};
  if(me)localStorage.setItem("fasakipl-board-"+slug(me.u),JSON.stringify(payload));
- if(!me){setStatus("Guest mode — board not saved");return;}
+ if(!me){try{localStorage.setItem("fasakipl-tiers-guest",JSON.stringify(myTiers));}catch(e){}
+  setStatus("Guest mode — tiers saved on this device, board order not saved");return;}
  setStatus("Saving…"); clearTimeout(saveTimer); saveTimer=setTimeout(()=>queueSave(payload),800);}
 async function queueSave(payload){
  try{const r=await fetch(API+"/boards/"+slug(me.u),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
@@ -1014,19 +1039,56 @@ function renderBoardChips(){roleChips($("#boardChips"),boardRoles,()=>{renderBoa
 function deltaHtml(id,rank){const d=miloRank[id]-rank;
  if(d>0)return `<span class="delta up">▲${d} vs Milo</span>`; if(d<0)return `<span class="delta down">▼${-d} vs Milo</span>`;
  return `<span class="delta flat">= Milo</span>`;}
-const tierStart={}; DATA.tiers.forEach(t=>{const a=parseInt(t.ranks);tierStart[a-1]=t;});
+function activeTiers(){return (viewing&&sanitizeTiers(viewing.tiers))||(viewing?defaultTiers():myTiers);}
+function onTiersChanged(){const y=window.scrollY;renderBoard();window.scrollTo(0,y);onOrderChanged();}
+function tierRange(tiers,idx){const end=(idx+1<tiers.length?tiers[idx+1].start:miloOrder.length);
+ return (tiers[idx].start+1)+"–"+end;}
+function moveTier(idx,dir){
+ if(idx<=0)return; /* first break is fixed at rank 1 */
+ const lo=myTiers[idx-1].start+1;
+ const hi=(idx+1<myTiers.length?myTiers[idx+1].start:miloOrder.length)-1;
+ const ns=myTiers[idx].start+dir;
+ if(ns<lo||ns>hi)return;
+ myTiers[idx].start=ns;onTiersChanged();}
+function addTier(idx){
+ const end=(idx+1<myTiers.length?myTiers[idx+1].start:miloOrder.length);
+ if(end-myTiers[idx].start<2)return;
+ const at=myTiers[idx].start+Math.ceil((end-myTiers[idx].start)/2);
+ myTiers.splice(idx+1,0,{start:at,name:"New tier"});
+ editingTier=idx+1;onTiersChanged();
+ const inp=document.querySelector(".btier-edit");if(inp){inp.focus();inp.select();}}
+function removeTier(idx){
+ if(myTiers.length<=1)return;
+ myTiers.splice(idx,1);myTiers[0].start=0;editingTier=null;onTiersChanged();}
+function renameTier(idx,name){
+ const n=String(name||"").trim().slice(0,40);
+ editingTier=null;
+ if(n&&n!==myTiers[idx].name){myTiers[idx].name=n;onTiersChanged();}
+ else renderBoard();}
 function renderBoard(){
  const src=viewing?viewing.order:order, readOnly=!!viewing;
  $("#viewBanner").innerHTML=viewing?`<div class="banner">👁️ Viewing ${esc(viewing.username)}'s board (read-only)
   <button class="btn small" id="backBtn">Back to mine</button></div>`:"";
  if(viewing)$("#backBtn").onclick=()=>{viewing=null;renderBoard();};
  const q=$("#boardSearch").value.trim().toLowerCase(), filtering=q||boardRoles.size;
+ const tiers=activeTiers(), tierAt={}; tiers.forEach((t,idx)=>tierAt[t.start]=idx);
  const list=$("#boardList"); let shown=0, rows="";
  src.forEach((id,i)=>{const p=byId[id]; if(!p)return;
   if(boardRoles.size&&!boardRoles.has(p.role))return;
   if(q&&!p.name.toLowerCase().includes(q))return;
-  if(!filtering&&tierStart[i]){const t=tierStart[i];
-   rows+=`<tr class="btier"><td colspan="9" style="background:var(--tier${t.tier})">Tier ${t.tier} · ${esc(t.name)} <span>${esc(t.ranks)}</span></td></tr>`;}
+  if(!filtering&&tierAt[i]!=null){const idx=tierAt[i],t=tiers[idx];
+   const end=(idx+1<tiers.length?tiers[idx+1].start:miloOrder.length);
+   const canUp=idx>0&&t.start>tiers[idx-1].start+1;
+   const canDown=idx>0&&t.start<end-1;
+   const label=(!readOnly&&editingTier===idx)
+    ?`<input class="btier-edit" data-tier="${idx}" value="${esc(t.name)}" maxlength="40" aria-label="Tier name">`
+    :`<span class="btier-name" data-tier="${idx}" ${readOnly?"":'title="Tap to rename"'}>Tier ${idx+1} · ${esc(t.name)}</span>`;
+   const ctl=readOnly?"":`<span class="btier-ctl">
+     <button data-tact="up" data-tier="${idx}" ${canUp?"":"disabled"} aria-label="Move tier break up">↑</button>
+     <button data-tact="down" data-tier="${idx}" ${canDown?"":"disabled"} aria-label="Move tier break down">↓</button>
+     <button data-tact="add" data-tier="${idx}" ${end-t.start>=2?"":"disabled"} aria-label="Add tier break">+</button>
+     <button data-tact="del" data-tier="${idx}" ${tiers.length>1?"":"disabled"} aria-label="Remove tier">×</button></span>`;
+   rows+=`<tr class="btier"><td colspan="9" style="background:var(--tier${(idx%10)+1})"><div class="btier-in">${label} <span class="btier-range">${tierRange(tiers,idx)}</span>${ctl}</div></td></tr>`;}
   shown++;
   const teamLabel=p.team==="AUCTION"?"Pool":p.team;
   const d=miloRank[id]-i-1, open=expandedId===id;
@@ -1053,11 +1115,30 @@ function renderBoard(){
   row.addEventListener("click",e=>{if(e.target.closest(".cmove"))return;
    if(!e.target.closest(".bava,.bnamecell .nm"))return;
    expandedId=expandedId===id?null:id;renderBoard();});
-  row.querySelectorAll(".cmove button").forEach(b=>b.onclick=()=>movePlayer(id,+b.dataset.m));});}
+  row.querySelectorAll(".cmove button").forEach(b=>b.onclick=()=>movePlayer(id,+b.dataset.m));});
+ if(!readOnly){
+  list.querySelectorAll(".btier-name").forEach(el=>el.onclick=()=>{
+   editingTier=+el.dataset.tier;renderBoard();
+   const inp=list.querySelector(".btier-edit");if(inp){inp.focus();inp.select();}});
+  list.querySelectorAll(".btier-ctl button").forEach(b=>b.onclick=()=>{
+   const idx=+b.dataset.tier;
+   if(b.dataset.tact==="up")moveTier(idx,-1);
+   else if(b.dataset.tact==="down")moveTier(idx,1);
+   else if(b.dataset.tact==="add")addTier(idx);
+   else if(b.dataset.tact==="del")removeTier(idx);});
+  const inp=list.querySelector(".btier-edit");
+  if(inp){let done=false;
+   const finish=save=>{if(done)return;done=true;
+    if(save)renameTier(+inp.dataset.tier,inp.value);
+    else{editingTier=null;renderBoard();}};
+   inp.addEventListener("keydown",e=>{if(e.key==="Enter")finish(true);
+    else if(e.key==="Escape")finish(false);e.stopPropagation();});
+   inp.addEventListener("blur",()=>finish(true));
+   inp.addEventListener("click",e=>e.stopPropagation());}}}
 function movePlayer(id,dir){const i=order.indexOf(id),j=i+dir;if(j<0||j>=order.length)return;
  [order[i],order[j]]=[order[j],order[i]];const y=window.scrollY;renderBoard();window.scrollTo(0,y);onOrderChanged();}
 $("#boardSearch").addEventListener("input",renderBoard);
-$("#resetBtn").onclick=()=>{if(viewing)return;order=miloOrder.slice();renderBoard();onOrderChanged();};
+$("#resetBtn").onclick=()=>{if(viewing)return;order=miloOrder.slice();myTiers=defaultTiers();editingTier=null;renderBoard();onOrderChanged();};
 /* stats */
 let statYear="2026",statRoles=new Set(),statSort={k:"season_avg",dir:-1},statExpanded=null,statOwner="ALL",statIpl="ALL";
 const statsByName={},boardByName={};
@@ -1377,6 +1458,6 @@ renderBoardChips();renderBoard();renderStatControls();renderStats();
 renderDraftControls();renderDraft();renderSquads();renderPast();
 const savedUser=localStorage.getItem("fasakipl-user");
 if(savedUser&&savedUser!=="guest"&&findMember(savedUser)){login(savedUser);}
-else if(savedUser==="guest"){setMe(null);}
+else if(savedUser==="guest"){setMe(null);myTiers=guestTiers()||defaultTiers();renderBoard();}
 else{$("#loginOverlay").classList.add("on");}
 </script></body></html>
