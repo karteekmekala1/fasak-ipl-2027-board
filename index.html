@@ -670,6 +670,14 @@ section.tab>.toolbar:first-child{margin-top:0}
 .brow.open .btop .main{display:none}
 .brow.open .btop .projbox{margin-left:auto}
 .sqrow.open{display:none}
+/* draft history: picture/name toggle bubble like stats */
+.dpick{flex-wrap:wrap}
+.dpick>.ava,.dpick .nm{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dpick .nm .chev{display:inline-block;margin-left:5px;color:var(--muted);font-size:11px;transition:transform .25s ease}
+.dpick.open>.ava,.dpick.open .dmain{display:none}
+.dpick.open .projbox{margin-left:auto}
+.ddetail{flex:1 1 100%;width:100%;padding:8px 2px 4px;animation:bubbleIn .28s cubic-bezier(.2,.9,.3,1.2);transform-origin:top left}
+.ddetail .bubble{position:static;width:100%}
 
 /* bottom sheet scroll fix */
 .sheet{display:flex;flex-direction:column;max-height:82dvh;overflow:hidden;padding:0}
@@ -902,6 +910,7 @@ document.addEventListener("click",e=>{
  if(th){e.preventDefault();e.stopPropagation();
   if(th.closest("#statTable")){statExpanded=null;renderStats();}
   else if(th.closest("#squadGrid")){squadOpen=null;renderSquads();}
+  else if(th.closest("#draftList")){draftExpanded=null;renderDraft();}
   else if(th.closest("#boardList")){expandedId=null;$$("#boardList .brow").forEach(r=>r.classList.remove("open"));}
   return;}
  const b=e.target.closest("[data-byr]"); if(!b)return;
@@ -909,6 +918,7 @@ document.addEventListener("click",e=>{
  bubbleYear[b.dataset.bname]=b.dataset.byr;
  if(b.closest("#statTable"))renderStats();
  else if(b.closest("#squadGrid"))renderSquads();
+ else if(b.closest("#draftList"))renderDraft();
  else if(b.closest("#boardList"))renderBoard();
 },true);
 /* theme */
@@ -1161,8 +1171,8 @@ function renderStats(){
    statExpanded=statExpanded===el.dataset.name?null:el.dataset.name;renderStats();});}
 $("#statSearch").addEventListener("input",renderStats);
 /* draft */
-let draftYear="2026";
-function renderDraftControls(){chips($("#draftYear"),["2026","2025"],draftYear,v=>{draftYear=v;renderDraftControls();renderDraft();});
+let draftYear="2026",draftExpanded=null;
+function renderDraftControls(){chips($("#draftYear"),["2026","2025"],draftYear,v=>{draftYear=v;draftExpanded=null;renderDraftControls();renderDraft();});
  const sel=$("#draftMgr");sel.innerHTML='<option value="">All managers</option>'+
   DATA.members.map(m=>`<option>${esc(m.u)}</option>`).join("");}
 function renderDraft(){
@@ -1171,14 +1181,24 @@ function renderDraft(){
  let html="";for(let rd=1;rd<=13;rd++){
   const rows=picks.filter(p=>p.round===rd&&(!mgr||p.manager===mgr)&&(!q||p.name.toLowerCase().includes(q)));
   if(!rows.length)continue;
-  html+=`<div class="round"><h3>Round ${rd}</h3><div class="dgrid">`+rows.map(p=>
-   `<div class="dpick"><div class="pk">${p.pick}</div>
+  html+=`<div class="round"><h3>Round ${rd}</h3><div class="dgrid">`+rows.map(p=>{
+   const key=draftYear+":"+p.pick,open=draftExpanded===key;
+   return `<div class="dpick${open?" open":""}" data-key="${key}" data-name="${esc(p.name)}"><div class="pk">${p.pick}</div>
     ${avatarHtml(p.name,p.ipl)}
-    <div style="flex:1;min-width:0"><div class="nm">${esc(p.name)}</div>
+    <div class="dmain" style="flex:1;min-width:0"><div class="nm">${esc(p.name)}<span class="chev">▾</span></div>
     <div class="by">${p.role?`<span class="rdot rdot-${p.role}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px"></span><span class="role role-${p.role}" style="font-weight:800">${p.role}</span> · `:""}${esc(p.ipl)} · ${esc(p.manager)}</div>
     <div class="by" style="text-transform:uppercase;letter-spacing:.8px;font-size:10.5px;margin-top:3px">Finished rank ${p.rank}</div></div>
-    <div class="projbox"><small>PTS</small><b>${p.total}</b></div></div>`).join("")+"</div></div>";}
- $("#draftList").innerHTML=html||'<div class="empty">No picks match.</div>';}
+    <div class="projbox"><small>PTS</small><b>${p.total}</b></div>`+
+    (open?`<div class="ddetail">${playerBubble(p.name,p.ipl,esc([p.role,p.ipl].filter(Boolean).join(" · ")),{defaultYear:draftYear})}</div>`:"")+
+    `</div>`;}).join("")+"</div></div>";}
+ $("#draftList").innerHTML=html||'<div class="empty">No picks match.</div>';
+ $$("#draftList .dpick").forEach(el=>el.onclick=e=>{
+   if(!e.target.closest(".ava,.nm")||e.target.closest(".ddetail"))return;
+   e.stopPropagation();
+   const opening=draftExpanded!==el.dataset.key;
+   draftExpanded=opening?el.dataset.key:null;
+   if(opening)bubbleYear[el.dataset.name]=draftYear;
+   renderDraft();});}
 $("#draftMgr").addEventListener("change",renderDraft);
 $("#draftSearch").addEventListener("input",renderDraft);
 /* squads: membership/prices from our post-auction data only; profile info merged.
