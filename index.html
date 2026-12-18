@@ -400,6 +400,14 @@ td.avg b{color:var(--accent);font-size:15px}
 .sqdetail .kv{display:flex;justify-content:space-between;gap:16px;padding:3px 0;font-size:13.5px;color:var(--muted)}
 .sqdetail .kv b{color:var(--ink);text-align:right}
 @media(max-width:760px){.sqgrid{grid-template-columns:1fr}}
+/* history: sleek segmented toggle, Past Leagues default */
+.hist-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:520px;margin:10px 0 4px;
+ padding:4px;background:var(--card2);border:1px solid var(--line);border-radius:999px}
+.hist-seg button{padding:10px 12px;border-radius:999px;color:var(--muted);font-weight:800;font-size:14px;
+ letter-spacing:-.1px;transition:background .18s ease,color .18s ease;white-space:nowrap}
+.hist-seg button.on{background:var(--accent);color:var(--accent-ink)}
+.hist-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:560px){.hist-seg{max-width:none}.hist-seg button{font-size:13.5px;padding:10px 6px}}
 /* past leagues: clean list */
 .pl-champ{padding:13px 4px 12px;border-bottom:1px solid var(--line)}
 .pl-champ .lab{color:var(--accent);font-size:10.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
@@ -1455,8 +1463,15 @@ header.top h1{text-align:center}
 <div id="mockFinal"></div>
 </section>
 
+<section class="tab" id="tab-history">
+<h2 class="sec">History</h2>
+<div class="hist-seg" role="tablist" aria-label="History view">
+<button type="button" role="tab" data-hist="past" class="on" aria-selected="true">Past Leagues</button>
+<button type="button" role="tab" data-hist="draft" aria-selected="false">Draft History</button>
+</div>
+</section>
+
 <section class="tab" id="tab-draft">
-<h2 class="sec">Draft history</h2>
 <div class="toolbar"><div class="chips" id="draftYear"></div>
 <select class="search" id="draftMgr" style="flex:0 1 220px"></select>
 <input class="search" id="draftSearch" placeholder="Search player…"></div>
@@ -1475,7 +1490,6 @@ header.top h1{text-align:center}
 </section>
 
 <section class="tab" id="tab-past">
-<h2 class="sec">Past leagues</h2>
 <div class="toolbar"><div class="chips" id="pastYear"></div></div>
 <div id="pastBody"></div>
 </section>
@@ -1698,9 +1712,12 @@ $("#refreshBtn").onclick=doRefresh;
  document.addEventListener("touchend",()=>{if(!tracking)return;const go=active&&pull>=64;if(go){ptr.classList.add("show","refreshing");ptr.classList.remove("ready");txt.textContent="Refreshing";ptr.style.transform="translate(-50%,0)";tracking=false;active=false;doRefresh();}else reset();},{passive:true});
  document.addEventListener("touchcancel",reset,{passive:true});
 })();
-/* tabs: top nav, always visible. History = Draft History + Past Leagues. */
+/* tabs: top nav, always visible. History = segmented toggle, Past Leagues default. */
 const TAB_SECTIONS={home:["home"],stats:["stats"],board:["board"],mock:["mock"],
- squads:["squads"],history:["draft","past"],news:["news"],chat:["chat"],draft:["history"],past:["history"]};
+ squads:["squads"],history:["history","past"],news:["news"],chat:["chat"],drafthist:["history","draft"],past:["history","past"]};
+let histView="past";
+function renderHistSeg(){$$("[data-hist]").forEach(b=>{const on=b.dataset.hist===histView;
+ b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");});}
 const NAV_GROUPS={league:[["stats","Stats"],["squads","Squads"],["history","History"]],
  draft:[["board","Board"],["mock","Mock"]]};
 let currentTab="home",openGroup=null;
@@ -1721,9 +1738,11 @@ function renderNav(){
 function showTab(t){
  if(typeof me!=="undefined"&&!me){if(typeof openLogin==="function")openLogin();return;}
  if(!TAB_SECTIONS[t])t="home";
- const nav=(t==="draft"||t==="past")?"history":t;
+ if(t==="past")histView="past";if(t==="drafthist")histView="draft";
+ const nav=(t==="drafthist"||t==="past")?"history":t;
  currentTab=nav;openGroup=groupOf(nav);
- const secs=TAB_SECTIONS[nav]||[nav];
+ const secs=nav==="history"?["history",histView]:(TAB_SECTIONS[nav]||[nav]);
+ renderHistSeg();
  $$("section.tab").forEach(s=>s.classList.toggle("on",secs.includes(s.id.replace("tab-",""))));
  renderNav();
  window.scrollTo(0,0);syncTopbar();if(window.__chatDockReady)updateChatDock();}
@@ -1732,6 +1751,7 @@ $$("nav.tabs button").forEach(b=>b.onclick=()=>{
  openGroup=openGroup===b.dataset.group?null:b.dataset.group;
  renderNav();syncTopbar();});
 renderNav();
+$$("[data-hist]").forEach(b=>b.onclick=()=>{histView=b.dataset.hist;showTab("history");});
 /* banner/title/logo clickable everywhere -> Home (native buttons: click, Enter, Space) */
 $$("[data-go-home]").forEach(b=>b.onclick=()=>showTab("home"));
 /* login */
@@ -2572,7 +2592,7 @@ function renderHome(){
   <button class="btn small" data-home-tab="mock">Start mock draft</button></div>
   <div class="home-card"><div class="lab">Defending champion</div><div class="big">${esc(y.champion||"Harsha")}</div>
   <div class="sub2">${fin?`Beat ${esc(fin.loser)} in 2026 final`:"2026 champion"}</div>
-  <button class="btn ghost small" data-home-tab="history">Past leagues</button></div>
+  <button class="btn ghost small" data-home-tab="past">Past leagues</button></div>
   <div class="home-card"><div class="lab">Your board</div><div class="big" id="homeWho">${me?esc(me.u):"Login"}</div>
   <div class="sub2">Saved order and tiers ready</div>
   <button class="btn ghost small" data-home-tab="board">Open board</button></div>
@@ -2588,7 +2608,7 @@ function renderHome(){
    <div class="home-card"><div class="home-h">League</div>
     <button class="home-row" data-home-tab="stats"><span class="nm">Player stats</span><span class="meta">2026 · 2025</span></button>
     <button class="home-row" data-home-tab="squads"><span class="nm">IPL squads</span><span class="meta">249 players</span></button>
-    <button class="home-row" data-home-tab="history"><span class="nm">Draft history</span><span class="meta">2024 to 2026</span></button>
+    <button class="home-row" data-home-tab="drafthist"><span class="nm">Draft history</span><span class="meta">2024 to 2026</span></button>
    </div>
   </div>
  </div>`;
