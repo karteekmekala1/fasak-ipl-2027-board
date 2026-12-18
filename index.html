@@ -1265,27 +1265,34 @@ body{overscroll-behavior-y:none}
 #ptr.refreshing .ptr-ico svg{animation:ptrspin .7s linear infinite}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
 
-/* ===== chat bubble overlay Dec 18 ===== */
-#chatDock{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:180;
- width:364px;max-width:calc(100vw - 24px);font-family:inherit}
+/* ===== chat bubble icon, right bottom corner ===== */
+#chatDock{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:180;font-family:inherit}
 body.locked #chatDock{display:none!important}
 #chatDock.hidden{display:none!important}
-.chat-dock-bar{width:100%;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;
- border:1px solid rgba(0,217,181,.45);background:linear-gradient(135deg,#0b3b4a,#0a6b5c);color:#fff;
- box-shadow:0 14px 36px rgba(0,0,0,.42);cursor:pointer;text-align:left;font-weight:850;font-size:14px}
-.chat-dock-bar .dock-sub{display:block;font-size:11px;font-weight:650;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
-.chat-dock-badge{margin-left:auto;flex:0 0 auto;min-width:24px;height:24px;padding:0 7px;border-radius:999px;
- background:#e11d48;color:#fff;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.chat-dock-iconwrap{position:relative;width:56px;height:56px}
+.chat-dock-icon{width:56px;height:56px;border-radius:50%;border:1px solid rgba(0,217,181,.5);
+ background:linear-gradient(135deg,#0b3b4a,#0a6b5c);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.42);
+ cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.chat-dock-icon svg{width:27px;height:27px}
+.chat-dock-icon:active{transform:scale(.96)}
+.chat-dock-x{position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;z-index:2;
+ border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:14px;line-height:1;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.chat-dock-badge{position:absolute;top:-6px;right:-6px;z-index:2;min-width:24px;height:24px;padding:0 7px;border-radius:999px;
+ background:#e11d48;color:#fff;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:900;
+ border:2px solid var(--bg)}
 .chat-dock-badge.on{display:flex}
-.chat-dock-panel{display:none;flex-direction:column;height:min(540px,calc(100dvh - 130px));overflow:hidden;
+.chat-dock-panel{display:none;flex-direction:column;width:364px;max-width:calc(100vw - 24px);
+ height:min(540px,calc(100dvh - 130px));overflow:hidden;
  background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 54px rgba(0,0,0,.46)}
 #chatDock.open .chat-dock-panel{display:flex}
-#chatDock.open .chat-dock-bar{display:none}
-.chat-dock-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card2)}
+#chatDock.open .chat-dock-iconwrap{display:none}
+.chat-dock-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card2)}
 .chat-dock-head b{font-size:15px}
 .chat-dock-head .muted{color:var(--muted);font-size:11.5px}
-.chat-dock-min{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
- background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;flex:0 0 auto}
+.chat-dock-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+ background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;flex:0 0 auto;padding:0}
+.chat-dock-btn.min{margin-left:auto}
 .chat-dock-feed{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 8px 4px}
 .chat-dock-feed .chat-msg{padding:6px}
 .chat-dock-feed .chat-av{width:30px;height:30px;flex-basis:30px}
@@ -1293,12 +1300,12 @@ body.locked #chatDock{display:none!important}
 .chat-dock-composer{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--card)}
 .chat-dock-composer .chat-input{padding:11px 14px}
 .chat-dock-composer .chat-send{padding:11px 16px}
+#chatBubbleShow{display:none;margin-left:auto}
+#chatBubbleShow.on{display:inline-flex}
 @media(max-width:760px){
- #chatDock{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-width:none}
- .chat-dock-panel{height:min(72dvh,560px);border-radius:18px}
- .chat-dock-bar{padding:12px 16px}
- .chat-dock-bar .dock-sub{max-width:62vw}
- body.chat-dock-on{padding-bottom:82px}
+ #chatDock{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
+ #chatDock.open{left:10px;right:10px}
+ .chat-dock-panel{width:auto;max-width:none;height:min(72dvh,560px);border-radius:18px}
 }
 </style></head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
 <div class="topwrap"><header class="top">
@@ -1390,7 +1397,7 @@ body.locked #chatDock{display:none!important}
 
 <section class="tab" id="tab-chat">
 <div class="chat-head"><div class="home-logo">F</div><div><h2>League Chat</h2>
-<div class="muted">Fasak IPL 27 · 10 managers</div></div></div>
+<div class="muted">Fasak IPL 27 · 10 managers</div></div><button type="button" class="btn ghost small" id="chatBubbleShow">Show chat bubble</button></div>
 <div class="chat-note">Shared league chat. Messages sync across devices.</div>
 <div class="chat-admin" id="chatAdmin"><b>Commissioner</b><span>Reset PIN:</span><select id="resetMember"></select><button class="btn small" id="resetPinBtn">Reset PIN</button><span id="resetStatus"></span></div>
 <div class="chat-status" id="chatStatus">Loading shared chat…</div>
@@ -1402,14 +1409,17 @@ body.locked #chatDock{display:none!important}
 
 <footer id="foot"></footer>
 <div id="chatDock" class="hidden" aria-label="League chat">
- <button type="button" class="chat-dock-bar" id="chatDockBar" aria-label="Open league chat">
-  <span><span>League Chat</span><span class="dock-sub" id="chatDockSub">Tap to open</span></span>
+ <div class="chat-dock-iconwrap">
+  <button type="button" class="chat-dock-icon" id="chatDockBar" aria-label="Open league chat">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </button>
+  <button type="button" class="chat-dock-x" id="chatDockHide" aria-label="Hide chat bubble">×</button>
   <span class="chat-dock-badge" id="chatDockBadge">0</span>
- </button>
+ </div>
  <div class="chat-dock-panel" role="dialog" aria-label="League chat panel">
   <div class="chat-dock-head"><div><b>League Chat</b><div class="muted">Fasak IPL 27 · shared</div></div>
-  <span class="chat-dock-badge" id="chatDockBadge2">0</span>
-  <button type="button" class="chat-dock-min" id="chatDockMin" aria-label="Minimize chat">–</button></div>
+  <button type="button" class="chat-dock-btn min" id="chatDockMin" aria-label="Minimize chat">–</button>
+  <button type="button" class="chat-dock-btn" id="chatDockClose" aria-label="Close chat bubble">×</button></div>
   <div class="chat-dock-feed" id="chatDockFeed"></div>
   <div class="chat-dock-composer"><input class="chat-input" id="chatDockInput" placeholder="Message league…" autocomplete="off" maxlength="500">
   <button class="chat-send" id="chatDockSend">Send</button></div>
@@ -2549,9 +2559,10 @@ function chatTime(ts){const d=new Date(ts);if(isNaN(d))return "";
  const today=new Date().toDateString()===d.toDateString();
  return (today?"":d.toLocaleDateString([],{month:"short",day:"numeric"})+" ")+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}
 
-/* chat bubble overlay: desktop panel lower right, mobile minimized bar */
-let chatDockOpen=(()=>{const v=localStorage.getItem("fasakipl-chat-dock");
- return v?v==="open":window.innerWidth>760;})();
+/* chat bubble icon: right bottom corner, click opens panel, X hides, reopen from Chat tab */
+let chatDockState=(()=>{const v=localStorage.getItem("fasakipl-chat-bubble");
+ return ["icon","open","hidden"].includes(v)?v:"icon";})();
+let chatDockOpen=chatDockState==="open";
 let chatLastSeen=localStorage.getItem("fasakipl-chat-seen")||"";
 function chatFeedHtml(isComm){
  return '<div class="chat-day">League chat</div>'+(chatMsgs.length?chatMsgs.map(m=>{
@@ -2568,25 +2579,25 @@ function markChatSeen(){const last=chatMsgs[chatMsgs.length-1];
  if(last){chatLastSeen=String(last.ts);localStorage.setItem("fasakipl-chat-seen",chatLastSeen);}}
 function updateChatDock(){
  const dock=$("#chatDock");if(!dock)return;
- const show=!!me&&currentTab!=="chat";
+ chatDockOpen=chatDockState==="open";
+ const show=!!me&&currentTab!=="chat"&&chatDockState!=="hidden";
  dock.classList.toggle("hidden",!show);
- document.body.classList.toggle("chat-dock-on",show);
  dock.classList.toggle("open",chatDockOpen);
- if(show&&(chatDockOpen||currentTab==="chat"))markChatSeen();
- const n=chatUnread();
- ["#chatDockBadge","#chatDockBadge2"].forEach(sel=>{const b=$(sel);
-  if(b){b.textContent=n>99?"99+":String(n);b.classList.toggle("on",n>0);}});
- const last=chatMsgs[chatMsgs.length-1],sub=$("#chatDockSub");
- if(sub)sub.textContent=last?(last.u+": "+last.text):"Tap to open";
+ const showBtn=$("#chatBubbleShow");
+ if(showBtn)showBtn.classList.toggle("on",!!me&&chatDockState==="hidden");
+ if(me&&(chatDockOpen||currentTab==="chat"))markChatSeen();
+ const n=chatUnread(),b=$("#chatDockBadge");
+ if(b){b.textContent=n>99?"99+":String(n);b.classList.toggle("on",n>0&&!chatDockOpen);}
  const di=$("#chatDockInput"),ds=$("#chatDockSend");
  if(di){di.placeholder=me?`Message as ${me.u}…`:"Login required";di.disabled=!me;}
  if(ds)ds.disabled=!me||chatSending;}
-function setChatDock(open){chatDockOpen=open;
- localStorage.setItem("fasakipl-chat-dock",open?"open":"min");
+function setChatDockState(state){chatDockState=state;
+ localStorage.setItem("fasakipl-chat-bubble",state);
  updateChatDock();
- if(open){markChatSeen();updateChatDock();
+ if(state==="open"){markChatSeen();updateChatDock();
   const f=$("#chatDockFeed");if(f)f.scrollTop=f.scrollHeight;
   const i=$("#chatDockInput");if(i&&window.innerWidth>760)i.focus({preventScroll:true});}}
+function setChatDock(open){setChatDockState(open?"open":"icon");}
 window.__chatDockReady=true;
 function renderChat(){
  const feed=$("#chatFeed");if(!feed)return;
@@ -2645,6 +2656,9 @@ $("#chatSend").onclick=sendChat;
 $("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 $("#chatDockBar").onclick=()=>setChatDock(true);
 $("#chatDockMin").onclick=()=>setChatDock(false);
+$("#chatDockHide").onclick=()=>setChatDockState("hidden");
+$("#chatDockClose").onclick=()=>setChatDockState("hidden");
+$("#chatBubbleShow").onclick=()=>setChatDockState("icon");
 $("#chatDockSend").onclick=()=>sendChat($("#chatDockInput"));
 $("#chatDockInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat(e.target);});
 const resetBtn=$("#resetPinBtn");
