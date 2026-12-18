@@ -685,11 +685,43 @@ section.tab>.toolbar:first-child{margin-top:0}
 .sheet .clearall{margin:0 0 8px;padding:10px;font-size:12px;border-radius:11px}
 body.sheet-open{overflow:hidden}
 
+
+/* sheet X close */
+.sheethead{position:relative}
+.sheetx{position:absolute;top:8px;right:12px;width:36px;height:36px;min-width:36px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:3}
+.sheetx:active{transform:scale(.96)}
+.sheethead h3{padding-right:44px}
+
 /* smaller sheet cards */
 .sheet .opts{gap:6px;grid-template-columns:1fr 1fr}
 .sheet .opt{padding:7px 8px;font-size:12.5px;border-radius:10px;line-height:1.2}
 .sheet .opt small{font-size:10.5px;margin-top:1px}
 .sheet .seclabel{margin:11px 0 6px}
+
+/* stats header cleanup */
+#statTable{table-layout:fixed}
+#statTable th,#statTable td{text-align:center;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#statTable th.l,#statTable td.l{text-align:left}
+#statTable thead th{font-size:9.5px;letter-spacing:.45px;font-weight:800;padding:9px 3px;line-height:1}
+#statTable td{padding:7px 3px}
+#statTable th .sarrow{display:inline-block;margin-left:3px;color:var(--accent);font-size:9px;vertical-align:1px}
+#statTable td.c-total,#statTable th.c-total{width:48px;min-width:48px;max-width:48px}
+#statTable td.c-season-avg,#statTable th.c-season-avg{width:52px;min-width:52px;max-width:52px}
+#statTable td.c-games,#statTable th.c-games{width:44px;min-width:44px;max-width:44px}
+#statTable td.c-runs,#statTable th.c-runs,#statTable td.c-wkts,#statTable th.c-wkts{width:48px;min-width:48px;max-width:48px}
+#statTable td.c-fours,#statTable th.c-fours,#statTable td.c-sixes,#statTable th.c-sixes,#statTable td.c-ct,#statTable th.c-ct{width:40px;min-width:40px;max-width:40px}
+#statTable td.c-mom,#statTable th.c-mom,#statTable td.c-pick,#statTable th.c-pick{width:44px;min-width:44px;max-width:44px}
+#statTable td.c-owner,#statTable th.c-owner{width:150px;min-width:150px;max-width:150px;padding-left:8px;padding-right:8px}
+@media(max-width:560px){
+ #statTable thead th{padding:9px 2px;letter-spacing:.35px}
+ #statTable td{padding:7px 2px}
+ #statTable td.c-total,#statTable th.c-total{width:46px;min-width:46px;max-width:46px}
+ #statTable td.c-season-avg,#statTable th.c-season-avg{width:50px;min-width:50px;max-width:50px}
+ #statTable td.c-games,#statTable th.c-games{width:42px;min-width:42px;max-width:42px}
+ #statTable td.c-runs,#statTable th.c-runs,#statTable td.c-wkts,#statTable th.c-wkts{width:46px;min-width:46px;max-width:46px}
+ #statTable td.c-fours,#statTable th.c-fours,#statTable td.c-sixes,#statTable th.c-sixes,#statTable td.c-ct,#statTable th.c-ct{width:38px;min-width:38px;max-width:38px}
+ #statTable td.c-mom,#statTable th.c-mom,#statTable td.c-pick,#statTable th.c-pick{width:42px;min-width:42px;max-width:42px}
+}
 </style></head><body><div class="wrap">
 <div class="topwrap"><header class="top">
 <button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button>
@@ -770,19 +802,19 @@ body.sheet-open{overflow:hidden}
 <button class="guest" id="guestBtn">Continue as guest (view only)</button>
 <p class="note">Managers: karteek, Harsha, Vishal, Anirudh, Sai, Sid, vishwa, Ravi, Raja, Karthik V</p>
 </div></div>
-<div class="sheetwrap" id="sortSheetWrap"><div class="sheet" role="dialog" aria-label="Player grid settings"><div class="sheethead"><div class="grab"></div><h3>Player Grid Settings</h3></div><div class="sheetbody">
+<div class="sheetwrap" id="sortSheetWrap"><div class="sheet" role="dialog" aria-label="Player grid settings"><div class="sheethead"><div class="grab"></div><h3>Player Grid Settings</h3><button class="sheetx" aria-label="Close">×</button></div><div class="sheetbody">
 <div class="seclabel">Sort by</div><div class="opts" id="sortOpts"></div>
 <div class="seclabel">Season</div><div class="opts" id="seasonOpts"></div>
 <div class="seclabel">Order</div><div class="opts" id="orderOpts"></div>
 </div><div class="sheetfoot"><button class="done" id="sortDone">DONE</button>
 </div></div></div>
-<div class="sheetwrap" id="filterSheetWrap"><div class="sheet" role="dialog" aria-label="Filter players"><div class="sheethead"><div class="grab"></div><h3>Filter players</h3></div><div class="sheetbody">
+<div class="sheetwrap" id="filterSheetWrap"><div class="sheet" role="dialog" aria-label="Filter players"><div class="sheethead"><div class="grab"></div><h3>Filter players</h3><button class="sheetx" aria-label="Close">×</button></div><div class="sheetbody">
 <div class="seclabel">Owner</div><div class="opts owners" id="ownerOpts"></div>
 <div class="seclabel">IPL team</div><div class="opts" id="iplOpts"></div>
 </div><div class="sheetfoot"><button class="clearall" id="filterClear">CLEAR ALL</button>
 <button class="done" id="filterDone">DONE</button>
 </div></div></div>
-<div class="sheetwrap" id="squadSortWrap"><div class="sheet" role="dialog" aria-label="Squad sort settings"><div class="sheethead"><div class="grab"></div><h3>Squad Sort</h3></div><div class="sheetbody">
+<div class="sheetwrap" id="squadSortWrap"><div class="sheet" role="dialog" aria-label="Squad sort settings"><div class="sheethead"><div class="grab"></div><h3>Squad Sort</h3><button class="sheetx" aria-label="Close">×</button></div><div class="sheetbody">
 <div class="seclabel">Sort by</div><div class="opts" id="squadSortOpts"></div>
 </div><div class="sheetfoot"><button class="done" id="squadSortDone">DONE</button>
 </div></div></div>
@@ -1052,6 +1084,7 @@ function initSheetDrag(wrap){
   .observe(wrap,{attributes:true,attributeFilter:["class"]});
 }
 $$(".sheetwrap").forEach(initSheetDrag);
+$$(".sheetwrap").forEach(w=>{const x=w.querySelector(".sheetx");if(x)x.onclick=e=>{e.stopPropagation();w.classList.remove("on");};});
 
 const OWNER_MGR={"Poya.. Mosam":"karteek","Bava kosam...":"Harsha","OrangeArmy":"Vishal",
  "Appula Apparao Army":"Anirudh","Super Kings":"Sai","Goku":"Sid","RCB":"vishwa","Sanivaman":"Ravi",
@@ -1094,9 +1127,9 @@ function renderStats(){
  rows=rows.slice().sort((a,b)=>{const x=a[statSort.k],y=b[statSort.k];
    if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1;
    return (typeof x==="string"?String(x).localeCompare(String(y)):x-y)*statSort.dir;});
- const cols=[["rank","#"],["name","Player"],["total","Pts"],["season_avg","AVG"],["games","Games"],["runs","Runs"],["wkts","Wkts"],["fours","4s"],["sixes","6s"],["ct","Ct"],["mom","MOM"],["pick","Pick"],["owner","Owner"]];
+ const cols=[["rank","#"],["name","PLAYER"],["total","PTS"],["season_avg","AVG"],["games","GMS"],["runs","RUNS"],["wkts","WKTS"],["fours","4S"],["sixes","6S"],["ct","CT"],["mom","MOM"],["pick","PICK"],["owner","OWNER"]];
  const ccls=k=>"c-"+k.replace("_","-");
- $("#statTable").innerHTML="<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}" class="${ccls(k)}${k==="name"||k==="owner"?" l":""}" style="cursor:pointer" title="Sort by ${l}">${l}${statSort.k===k?(statSort.dir<0?" ↓":" ↑"):""}</th>`).join("")+"</tr></thead><tbody>"+
+ $("#statTable").innerHTML="<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}" class="${ccls(k)}${k==="name"||k==="owner"?" l":""}" style="cursor:pointer" title="Sort by ${l}">${l}${statSort.k===k?`<span class="sarrow">${statSort.dir<0?"↓":"↑"}</span>`:""}</th>`).join("")+"</tr></thead><tbody>"+
  rows.map((r,i)=>`<tr class="prow${statExpanded===r.name?" open":""}" data-name="${esc(r.name)}"><td class="c-rank">${i+1}</td><td class="l c-name"><div class="namecell pname${statExpanded===r.name?" open":""}" data-name="${esc(r.name)}">${avatarHtml(r.name,r.ipl,"statava")}<div class="nametext"><span class="nm">${esc(r.name)}<span class="chev">▾</span></span>
   <div class="sub" style="color:var(--muted);font-size:12px">${r.role?`<span class="rdot rdot-${r.role}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px"></span><span class="role role-${r.role}" style="font-weight:800">${r.role}</span> · `:""}${esc(r.ipl)}</div></div></div></td>
   <td class="c-total"><b>${r.total}</b></td><td class="avg c-season-avg"><b>${r.season_avg??"—"}</b></td><td class="c-games">${r.games??"—"}</td>
