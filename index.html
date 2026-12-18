@@ -398,6 +398,11 @@ td.avg b{color:var(--accent);font-size:15px}
 #squadGrid{grid-template-columns:1fr}
 .sqhead{color:var(--muted);font-size:12.5px;margin:2px 0 4px}
 .sqhead b{color:var(--ink)}
+.sqteamhead{display:flex;align-items:flex-start;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:10px}
+.sqteamhead .sqteammain{flex:1;min-width:0}
+.sqteamhead .sqteamchev{flex-shrink:0;color:var(--muted);font-size:15px;line-height:1;padding:5px 2px 0;transition:transform .25s ease}
+.sqteamhead.open .sqteamchev{transform:rotate(180deg);color:var(--accent)}
+.sqteamhead:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sqgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
 .sqrow{display:flex;gap:11px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);min-width:0;cursor:pointer}
 .sqrow .ava{width:40px;height:40px;font-size:12px;flex-shrink:0}
@@ -1167,6 +1172,9 @@ $("#draftSearch").addEventListener("input",renderDraft);
 /* squads: membership/prices from our post-auction data only; profile info merged.
    Main row: photo, name, role, age. Everything else in tap bubble. */
 let squadRole="ALL",squadSort="team",squadOpen=null;
+let squadExpanded=new Set();try{squadExpanded=new Set(JSON.parse(sessionStorage.getItem("fasakipl-squad-expanded")||"[]"))}catch(e){}
+const squadFilterClosed=new Set();
+function saveSquadExpanded(){try{sessionStorage.setItem("fasakipl-squad-expanded",JSON.stringify([...squadExpanded]))}catch(e){}}
 const SQUAD_SORTS=[["team","Sort by team"],["role","Sort by role"],["price","Price"],["age","Age"],["name","Name"]];
 const TEAMNAMES={CSK:"Chennai Super Kings",DC:"Delhi Capitals",GT:"Gujarat Titans",KKR:"Kolkata Knight Riders",LSG:"Lucknow Super Giants",MI:"Mumbai Indians",PBKS:"Punjab Kings",RCB:"Royal Challengers Bengaluru",RR:"Rajasthan Royals",SRH:"Sunrisers Hyderabad"};
 const poolByName={};(DATA.pool_extra||[]).forEach(p=>poolByName[p.name]=p);
@@ -1214,24 +1222,34 @@ function renderSquadSortSheet(){
 $("#squadSortBtn").onclick=()=>{renderSquadSortSheet();$("#squadSortWrap").classList.add("on");};
 $("#squadSortDone").onclick=()=>$("#squadSortWrap").classList.remove("on");
 $("#squadSortWrap").addEventListener("click",e=>{if(e.target.id==="squadSortWrap")e.target.classList.remove("on");});
-$("#squadSearch").addEventListener("input",renderSquads);
+$("#squadSearch").addEventListener("input",()=>{squadFilterClosed.clear();renderSquads();});
 function renderSquads(){
- chips($("#squadChips"),["ALL","WK","BAT","AR","BOWL"],squadRole,v=>{squadRole=v;renderSquads();});
+ chips($("#squadChips"),["ALL","WK","BAT","AR","BOWL"],squadRole,v=>{squadRole=v;squadFilterClosed.clear();renderSquads();});
  const so=SQUAD_SORTS.find(x=>x[0]===squadSort);
  $("#squadSortBtn").textContent=(so?so[1]:squadSort).toUpperCase()+" ⌄";
  let any=false;
+ const filtering=!!$("#squadSearch").value.trim()||squadRole!=="ALL";
+ if(!filtering)squadFilterClosed.clear();
  const teamEntries=Object.entries(DATA.squads); if(squadSort==="team")teamEntries.sort((a,b)=>(TEAMNAMES[a[0]]||a[0]).localeCompare(TEAMNAMES[b[0]]||b[0]));
  $("#squadGrid").innerHTML=teamEntries.map(([code,s])=>{
   const rows=squadRows(code,s); if(!rows.length)return ""; any=true;
-  return `<div class="kcard"><h3><span class="dot2" style="background:${TEAMCOLORS[code]||"#ccc"}"></span>${esc(TEAMNAMES[code]||code)} <span style="color:var(--muted);font-size:12px;font-weight:700">${code}</span></h3>
-  <div class="sqhead">Purse left <b>₹${s.purse_cr} cr</b> · Spent <b>₹${s.spent_cr} cr</b> · Squad <b>${s.retained_count}</b> · Overseas <b>${s.overseas_slots}</b> · Captain <b>${esc(s.captain||"TBC")}</b></div>
-  <div class="sqgrid">${rows.map(r=>{const key=code+"|"+r.name,open=squadOpen===key;
+  const teamOpen=filtering?!squadFilterClosed.has(code):squadExpanded.has(code);
+  return `<div class="kcard"><div class="sqteamhead${teamOpen?" open":""}" data-team="${code}" role="button" tabindex="0" aria-expanded="${teamOpen}" aria-label="${esc(TEAMNAMES[code]||code)} roster"><div class="sqteammain"><h3><span class="dot2" style="background:${TEAMCOLORS[code]||"#ccc"}"></span>${esc(TEAMNAMES[code]||code)} <span style="color:var(--muted);font-size:12px;font-weight:700">${code}</span></h3>
+  <div class="sqhead">Purse left <b>₹${s.purse_cr} cr</b> · Spent <b>₹${s.spent_cr} cr</b> · Squad <b>${s.retained_count}</b> · Overseas <b>${s.overseas_slots}</b> · Captain <b>${esc(s.captain||"TBC")}</b>${filtering?` · <b>${rows.length}</b> matching`:""}</div></div><span class="sqteamchev">▾</span></div>`+
+  (teamOpen?`<div class="sqgrid">${rows.map(r=>{const key=code+"|"+r.name,open=squadOpen===key;
    return `<div class="sqrow${open?" open":""}" data-key="${esc(key)}">${avatarHtml(r.name,code)}
    <div class="main"><div class="nm">${esc(r.name)}<span class="chev">▾</span></div>
    <div class="meta">${r.role?`<span class="role role-${r.role}" style="font-weight:800">${r.role}</span>`:"—"} · ${code}${r.age!=null?" · Age "+r.age:""}</div></div></div>`+
    (open?`<div class="sqdetail"><div class="panim">${squadDetail(r)}</div></div>`:"");}).join("")}</div>
-  <details><summary>Released</summary><p class="note">${(s.released||[]).map(esc).join(" · ")}</p></details></div>`;}).join("")
+  <details><summary>Released</summary><p class="note">${(s.released||[]).map(esc).join(" · ")}</p></details>`:"")+"</div>";}).join("")
   ||'<div class="empty">No players match.</div>';
+ $$("#squadGrid .sqteamhead").forEach(el=>{
+  const toggle=()=>{const code=el.dataset.team;
+   if(filtering){squadFilterClosed.has(code)?squadFilterClosed.delete(code):squadFilterClosed.add(code);}
+   else{squadExpanded.has(code)?squadExpanded.delete(code):squadExpanded.add(code);saveSquadExpanded();}
+   renderSquads();};
+  el.onclick=toggle;
+  el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}};});
  $$("#squadGrid .sqrow").forEach(el=>el.onclick=e=>{
   if(!e.target.closest(".ava,.nm"))return;
   squadOpen=squadOpen===el.dataset.key?null:el.dataset.key;renderSquads();});
