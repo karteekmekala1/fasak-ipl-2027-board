@@ -889,61 +889,59 @@ body.board-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 }
 body.pmodal-open{overflow:hidden}
 
-/* ===== Mock draft (Sleeper-style) ===== */
-#tab-mock{width:min(1480px,calc(100vw - 16px));position:relative;left:50%;transform:translateX(-50%)}
-.mock-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 2px 10px}
-.mock-head h2{margin:0;font-size:24px}.mock-sub{color:var(--muted);font-size:13px;margin-top:3px}
-.mock-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.mock-controls select{padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-weight:800}
-.mock-setup{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
-.mock-setup h3{margin:0 0 4px;font-size:17px}.spotrow{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-.spotbtn{min-width:46px;padding:11px 13px;border-radius:12px;background:var(--chip);color:var(--muted);font-weight:900;border:1.5px solid transparent}
-.spotbtn.on{background:var(--card2);color:var(--ink);border-color:var(--accent)}
-.mock-clock{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:10px 0;font-weight:800}
-.mock-clock .big{font-size:17px}.mock-clock .muted{color:var(--muted);font-weight:700;font-size:13px}
-.mock-clock .timer{margin-left:auto;font-size:20px;font-weight:900;color:var(--accent)}
-.first4{display:flex;gap:6px;flex-wrap:wrap}.first4 span{padding:4px 9px;border-radius:999px;background:var(--chip);color:var(--muted);font-size:11px;font-weight:900}
-.first4 span.done{background:var(--mint);color:var(--mint-i)}
-.mock-boardwrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);max-height:54vh}
-.mock-board{display:grid;grid-template-columns:repeat(10,minmax(118px,1fr));min-width:1180px}
-.mock-mgr{position:sticky;top:0;z-index:3;background:var(--card2);border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 6px;text-align:center;font-weight:900;font-size:13px}
-.mock-mgr .ava{width:34px;height:34px;margin:0 auto 4px;font-size:11px}
-.mock-mgr.me{color:var(--accent)}.mock-mgr.onclock{box-shadow:inset 0 -3px 0 var(--accent)}
-.mock-cell{min-height:58px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;position:relative;background:var(--card)}
-.mock-cell.empty{color:var(--muted);font-size:11px;font-weight:800}
-.mock-cell.next{outline:2px solid var(--accent);outline-offset:-2px}
-.mock-pick{border-radius:9px;padding:5px 6px;min-height:46px;display:flex;gap:6px;align-items:center;color:#101828}
-.mock-pick .ava{width:30px;height:30px;font-size:9px;flex-shrink:0}
-.mock-pick .pn{font-weight:900;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
-.mock-pick .pm{font-size:10px;font-weight:800;opacity:.75;margin-top:2px}
-.mock-pick .pkno{position:absolute;top:5px;right:7px;font-size:10px;font-weight:900;opacity:.65}
-.role-WK{background:#ffd9a8}.role-BAT{background:#a8d8f8}.role-AR{background:#d3b8f8}.role-BOWL{background:#a8e6c8}
-[data-theme=dark] .role-WK{background:#7a4a1e;color:#fff}[data-theme=dark] .role-BAT{background:#1e4a70;color:#fff}
-[data-theme=dark] .role-AR{background:#4a2e7a;color:#fff}[data-theme=dark] .role-BOWL{background:#1e5c42;color:#fff}
-.mock-lower{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr);gap:12px;margin-top:12px;align-items:start}
-.mock-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.mock-pooltools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
-.mock-pooltools .search{flex:1 1 180px;padding:10px 14px}
-.mock-tablewrap{overflow:auto;max-height:620px}
-.mock-table{min-width:760px}.mock-table td{padding:7px 9px}.mock-table .ava{width:34px;height:34px;font-size:10px}
-.mock-player{display:flex;gap:9px;align-items:center}.mock-player .nm{font-weight:900}
-.mock-player .meta{color:var(--muted);font-size:11px;margin-top:2px}
-.mock-table tr.blocked{opacity:.42}.mock-table tr.drafted{display:none}
-.starbtn{font-size:19px;color:var(--muted);padding:4px 7px}.starbtn.on{color:#f5b301}
-.draftbtn{padding:8px 13px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:900}
-.draftbtn:disabled{background:var(--chip);color:var(--muted);cursor:not-allowed}
-.mock-sidetabs{display:flex;border-bottom:1px solid var(--line)}
-.mock-sidetabs button{flex:1;padding:13px;font-weight:900;color:var(--muted);letter-spacing:.5px}
-.mock-sidetabs button.on{color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
-.mock-side{padding:12px;max-height:620px;overflow:auto}
-.mock-qrow,.mock-rrow{display:flex;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
-.mock-qrow .ava,.mock-rrow .ava{width:32px;height:32px;font-size:10px}
-.mock-qrow .main,.mock-rrow .main{flex:1;min-width:0}.mock-qrow .nm,.mock-rrow .nm{font-weight:900;font-size:13px}
-.mock-qrow .meta,.mock-rrow .meta{color:var(--muted);font-size:11px}
-.mock-empty{text-align:center;color:var(--muted);padding:34px 10px;font-weight:700;line-height:1.5}
-.mock-final{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
-.mock-final .mock-panel{padding:14px}.mock-final h3{margin:0}.mock-final .total{color:var(--accent);font-weight:900;margin:3px 0 8px}
-@media(max-width:900px){.mock-lower{grid-template-columns:1fr}.mock-board{min-width:1080px}.mock-tablewrap{max-height:520px}}
+/* ===== Mock draft: muted Sleeper-style ===== */
+#tab-mock{--mock-bg:#0a1226;--mock-panel:#0e1933;--mock-panel2:#111f3d;--mock-line:#1c2c4f;--mock-muted:#91a4c4;width:min(1480px,calc(100vw - 24px));position:relative;left:50%;transform:translateX(-50%);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
+[data-theme=light] #tab-mock{--mock-bg:#f5f7fb;--mock-panel:#fff;--mock-panel2:#f2f5fa;--mock-line:#dfe7f2;--mock-muted:#687992}
+.mock-head{position:sticky;top:calc(var(--topbar-h,64px) + 8px);z-index:40;display:flex;gap:16px;align-items:center;justify-content:space-between;margin:12px 0 10px;padding:12px 14px;background:color-mix(in srgb,var(--mock-panel) 92%,transparent);border:1px solid var(--mock-line);border-radius:14px;backdrop-filter:blur(14px)}
+.mock-head h2{margin:0;font-size:21px;font-weight:750;letter-spacing:-.03em}.mock-sub{color:var(--mock-muted);font-size:12.5px;font-weight:550;margin-top:3px;white-space:normal}
+.mock-controls{display:flex;gap:7px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.mock-controls::-webkit-scrollbar{display:none}
+.mock-controls .btn,.mock-controls select{white-space:nowrap;border-radius:9px!important;padding:8px 11px!important;font-size:12.5px!important;font-weight:650!important;box-shadow:none!important}
+.mock-controls select{border:1px solid var(--mock-line);background:var(--mock-panel2);color:var(--ink)}
+.mock-setup,.mock-clock{background:var(--mock-panel);border:1px solid var(--mock-line);border-radius:14px;padding:15px;margin:10px 0}
+.mock-setup h3{margin:0 0 4px;font-size:16px;font-weight:720}.spotrow{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.spotbtn{min-width:44px;padding:10px 12px;border-radius:10px;background:var(--mock-panel2);color:var(--mock-muted);font-weight:700;border:1px solid var(--mock-line)}
+.spotbtn.on{color:var(--ink);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mock-clock{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:11px 14px;font-weight:650}
+.mock-clock .big{font-size:15px;font-weight:750}.mock-clock .muted{color:var(--mock-muted);font-weight:550;font-size:12.5px}.mock-clock .timer{margin-left:auto;font-size:18px;font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums}
+.first4{display:flex;gap:5px;flex-wrap:wrap}.first4 span{padding:3px 8px;border-radius:999px;background:var(--mock-panel2);color:var(--mock-muted);font-size:10.5px;font-weight:700}.first4 span.done{background:rgba(0,217,181,.14);color:var(--accent)}
+.mock-boardwrap{overflow:auto;border:1px solid var(--mock-line);border-radius:14px;background:var(--mock-bg);max-height:56vh;scrollbar-color:#2a3d66 transparent}
+.mock-board{display:grid;grid-template-columns:repeat(10,minmax(122px,1fr));min-width:1220px}
+.mock-mgr{position:sticky;top:0;z-index:3;background:var(--mock-panel2);border-bottom:1px solid var(--mock-line);border-right:1px solid var(--mock-line);padding:8px 6px 7px;text-align:center;font-weight:700;font-size:12.5px;min-width:0}
+.mock-mgr .ava{width:28px;height:28px;margin:0 auto 3px;font-size:10px}.mock-mgr .mname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mock-mgr .note{font-size:10.5px;font-weight:550}
+.mock-mgr.me{color:var(--accent)}.mock-mgr.onclock{box-shadow:inset 0 -2px 0 var(--accent)}
+.mock-cell{min-height:54px;border-right:1px solid var(--mock-line);border-bottom:1px solid var(--mock-line);padding:4px;position:relative;background:var(--mock-bg)}
+.mock-cell.empty{color:#5f7296;font-size:10.5px;font-weight:600;padding:7px}.mock-cell.next{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.mock-pick{--role:#8fa3c8;border:1px solid color-mix(in srgb,var(--role) 34%,transparent);background:color-mix(in srgb,var(--role) 13%,var(--mock-panel));border-left:3px solid var(--role);border-radius:8px;padding:5px 22px 5px 6px;min-height:45px;display:flex;gap:6px;align-items:center;color:var(--ink)}
+.mock-pick.role-WK{--role:#d99a4e}.mock-pick.role-BAT{--role:#5b9bd5}.mock-pick.role-AR{--role:#9a7fd4}.mock-pick.role-BOWL{--role:#3fae87}
+.mock-pick .ava{width:27px;height:27px;font-size:8.5px;flex-shrink:0}.mock-pick .pinfo{min-width:0;flex:1}
+.mock-pick .pn{font-weight:680;font-size:11.8px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-pick .pm{font-size:9.8px;font-weight:600;color:var(--mock-muted);margin-top:2px;white-space:nowrap}.mock-pick .pm b{color:var(--role);font-weight:750}
+.mock-pick .pkno{position:absolute;top:6px;right:6px;font-size:9.5px;font-weight:650;color:var(--mock-muted);font-variant-numeric:tabular-nums}
+.mock-lower{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.8fr);gap:12px;margin-top:12px;align-items:start}
+.mock-panel{background:var(--mock-panel);border:1px solid var(--mock-line);border-radius:14px;overflow:hidden}
+.mock-pooltools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--mock-line)}
+.mock-pooltools .search{flex:1 1 170px;padding:9px 13px;font-size:14px}.mock-pooltools .chip{padding:7px 12px;font-size:12px}
+.mock-complete{padding:9px 12px;background:rgba(0,217,181,.1);color:var(--accent);font-size:12.5px;font-weight:700;border-bottom:1px solid var(--mock-line)}
+.mock-tablewrap{overflow:auto;max-height:600px}.mock-table{min-width:720px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:transparent}
+.mock-table th{position:sticky;top:0;z-index:2;background:var(--mock-panel2);color:var(--mock-muted);font-size:10px;font-weight:750;letter-spacing:.08em;text-align:right;padding:8px 9px;border-bottom:1px solid var(--mock-line)}
+.mock-table th.l{text-align:left}.mock-table td{padding:6px 9px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--mock-line) 65%,transparent);font-size:12.8px;font-weight:560;white-space:nowrap}
+.mock-table td.l{text-align:left}.mock-table .ava{width:31px;height:31px;font-size:9.5px}
+.mock-player{display:flex;gap:8px;align-items:center;min-width:0}.mock-player .nm{font-weight:680;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.mock-player .meta{color:var(--mock-muted);font-size:10.8px;font-weight:550;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.mock-table tr.blocked{opacity:.46}.mock-table tr:hover td{background:rgba(127,160,220,.045)}
+.starbtn{font-size:17px;color:var(--mock-muted);padding:3px 6px}.starbtn.on{color:#e8b84b}.starbtn:disabled{opacity:.35;cursor:not-allowed}
+.draftbtn{padding:6px 11px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:720;font-size:12px}.draftbtn:disabled{background:var(--mock-panel2);color:var(--mock-muted);cursor:not-allowed}
+.mock-sidetabs{display:flex;border-bottom:1px solid var(--mock-line)}.mock-sidetabs button{flex:1;padding:11px;font-weight:750;font-size:11.5px;letter-spacing:.08em;color:var(--mock-muted)}
+.mock-sidetabs button.on{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.mock-side{padding:10px 12px;max-height:600px;overflow:auto}
+.mock-qrow,.mock-rrow{display:flex;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid color-mix(in srgb,var(--mock-line) 65%,transparent)}
+.mock-qrow .ava,.mock-rrow .ava{width:29px;height:29px;font-size:9px}.mock-qrow .main,.mock-rrow .main{flex:1;min-width:0}
+.mock-qrow .nm,.mock-rrow .nm{font-weight:670;font-size:12.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mock-qrow .meta,.mock-rrow .meta{color:var(--mock-muted);font-size:10.8px;font-weight:550}
+.mock-needs{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}.mock-needs span{padding:3px 7px;border:1px solid var(--mock-line);border-radius:999px;color:var(--mock-muted);font-size:10.5px;font-weight:680}.mock-needs span.ok{color:var(--accent);border-color:rgba(0,217,181,.4)}.mock-needs span.warn{color:#e8b84b;border-color:rgba(232,184,75,.45)}
+.mock-empty{text-align:center;color:var(--mock-muted);padding:32px 10px;font-weight:600;line-height:1.5}
+.mock-final{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.mock-final .mock-panel{padding:13px}
+.mock-final h3{margin:0;font-size:15px;font-weight:740}.mock-final .total{color:var(--accent);font-weight:720;font-size:12.5px;margin:3px 0 7px}.mock-final .bench{opacity:.62}.mock-final .xihead{color:var(--mock-muted);font-size:10px;font-weight:800;letter-spacing:.09em;margin:9px 0 2px}
+@media(max-width:900px){#tab-mock{width:calc(100vw - 14px)}.mock-head{align-items:flex-start;flex-direction:column;gap:9px}.mock-controls{width:100%}.mock-lower{grid-template-columns:1fr}.mock-board{min-width:1280px}.mock-tablewrap{max-height:520px}.mock-player .nm{max-width:170px}.mock-player .meta{max-width:190px}}
 </style></head><body><div class="wrap">
 <div class="topwrap"><header class="top">
 <button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button>
@@ -1772,8 +1770,8 @@ function mockRoleCounts(mi){const c={WK:0,BAT:0,AR:0,BOWL:0};mockRoster(mi).forE
 function mockFirst4Roles(mi){return mockPicks.filter(x=>x.mgr===mi&&x.round<=4).map(x=>mockByName[x.name].role);}
 function mockLegal(p,mi,round){
  if(mockDrafted().has(p.name))return "Drafted";
- const counts=mockRoleCounts(mi),caps={WK:3,BAT:7,AR:5,BOWL:7};
- if(counts[p.role]>=caps[p.role])return "Role full";
+ const counts=mockRoleCounts(mi),caps={WK:2,BAT:6,AR:4,BOWL:6};
+ if(counts[p.role]>=caps[p.role])return p.role+" cap reached for a legal XI";
  if(round<=4&&mockFirst4Roles(mi).includes(p.role))return "Role already taken in first 4 rounds";
  const picksLeft=13-mockRoster(mi).length;
  const after={...counts};after[p.role]++;
@@ -1819,8 +1817,10 @@ function mockBotChoice(mi){
  const scored=legal.map(p=>{
   let score=p.proj+Math.random()*170;
   if(round<=4&&!mockFirst4Roles(mi).includes(p.role))score+=120;
-  if(counts[p.role]===0)score+=70;
-  if(p.role==="WK"&&counts.WK>=2)score-=160;
+  const mins={WK:1,BAT:2,AR:1,BOWL:2},ideal={WK:1,BAT:4,AR:2,BOWL:4};
+  if(counts[p.role]<mins[p.role])score+=110;
+  if(counts[p.role]>=ideal[p.role])score-=(counts[p.role]-ideal[p.role]+1)*95;
+  if(round>9&&counts[p.role]>=ideal[p.role])score-=120;
   return {p,score};}).sort((a,b)=>b.score-a.score);
  return scored[0]&&scored[0].p;}
 function mockAdvance(){
@@ -1851,14 +1851,14 @@ function mockRenderClock(){
  $("#mockUndoBtn").disabled=!mockPicks.some(x=>x.mgr===mockSpot);}
 function mockRenderBoard(){
  const cur=mockPicks.length;
- let h=mockManagers.map((m,i)=>`<div class="mock-mgr${i===mockSpot?" me":""}${mockCurrentMgr()===i?" onclock":""}">${avatarHtml(m,"", "ava")}<div>${esc(m)}${i===mockSpot?" (you)":""}</div><div class="note">Spot ${i+1}</div></div>`).join("");
+ let h=mockManagers.map((m,i)=>`<div class="mock-mgr${i===mockSpot?" me":""}${mockCurrentMgr()===i?" onclock":""}">${avatarHtml(m,"", "ava")}<div class="mname">${esc(m)}${i===mockSpot?" (you)":""}</div><div class="note">Spot ${i+1}</div></div>`).join("");
  for(let r=1;r<=13;r++)for(let c=0;c<10;c++){
   const pickIdx=(r-1)*10+(r%2===1?c:9-c);
   const pick=mockPicks[pickIdx];
   if(!pick){h+=`<div class="mock-cell empty${pickIdx===cur?" next":""}">${r}.${(pickIdx%10)+1}</div>`;continue;}
   const p=mockByName[pick.name];
   h+=`<div class="mock-cell"><div class="mock-pick role-${p.role}">${avatarHtml(p.name,p.team,"ava")}
-   <div><div class="pn">${esc(mockShort(p.name))}</div><div class="pm">${p.role} · ${esc(p.team)}</div></div>
+   <div class="pinfo"><div class="pn">${esc(mockShort(p.name))}</div><div class="pm"><b>${p.role}</b> · ${esc(p.team)}</div></div>
    <span class="pkno">${r}.${(pickIdx%10)+1}</span></div></div>`;}
  $("#mockBoard").innerHTML=h;
  const bw=$("#mockBoardWrap"),col=mockCurrentMgr()??mockSpot;
@@ -1867,18 +1867,39 @@ function mockRenderPool(){
  const q=($("#mockSearch").value||"").toLowerCase(),drafted=mockDrafted(),round=mockRound(Math.min(mockPicks.length,129));
  const rows=mockPool.filter(p=>!drafted.has(p.name)&&(mockRole==="ALL"||p.role===mockRole)&&
    (!q||p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q))).slice(0,220);
- $("#mockPool").innerHTML=`<tr><th>RK</th><th class="l">PLAYER</th><th>PROJ</th><th>AVG</th><th>GMS</th><th>2026</th><th></th><th></th></tr>`+
-  rows.map(p=>{const why=mockStarted?mockLegal(p,mockSpot,round):"";
+ const complete=mockPicks.length>=130;
+ $("#mockPool").innerHTML=(complete?`<tr><td colspan="8" class="l mock-complete">Draft complete. Pool locked, final rosters below.</td></tr>`:"")+`<tr><th>RK</th><th class="l">PLAYER</th><th>PROJ</th><th>AVG</th><th>GMS</th><th>2026</th><th></th><th></th></tr>`+
+  rows.map(p=>{const why=mockStarted&&mockPicks.length<130?mockLegal(p,mockSpot,round):"";
    const can=mockIsUserTurn()&&!mockPaused&&!why;
    return `<tr class="${why?"blocked":""}"><td>${p.rank}</td>
    <td class="l"><div class="mock-player">${avatarHtml(p.name,p.team,"ava")}<div><div class="nm">${esc(p.name)}</div>
    <div class="meta"><span class="pos ${p.role}">${p.role}</span> ${esc(p.team)}${p.tier?" · "+esc(p.tier):""}${why?" · "+esc(why):""}</div></div></div></td>
    <td><b>${p.proj}</b></td><td>${p.avg??"—"}</td><td>${p.games??"—"}</td><td>${p.pts26??"—"}</td>
-   <td><button class="starbtn${mockQueue.includes(p.name)?" on":""}" data-q="${esc(p.name)}" aria-label="Queue ${esc(p.name)}">★</button></td>
-   <td><button class="draftbtn" data-draft="${esc(p.name)}" ${can?"":"disabled"} title="${esc(why||(mockIsUserTurn()?"":"Not your pick"))}">Draft</button></td></tr>`;}).join("");
+   <td><button class="starbtn${mockQueue.includes(p.name)?" on":""}" data-q="${esc(p.name)}" ${complete?"disabled":""} aria-label="Queue ${esc(p.name)}">★</button></td>
+   <td><button class="draftbtn" data-draft="${esc(p.name)}" ${can?"":"disabled"} title="${esc(complete?"Draft complete":why||(mockIsUserTurn()?"":"Not your pick"))}">${complete?"Done":"Draft"}</button></td></tr>`;}).join("");
  $$("#mockPool [data-q]").forEach(b=>b.onclick=()=>{const n=b.dataset.q;
   mockQueue=mockQueue.includes(n)?mockQueue.filter(x=>x!==n):[...mockQueue,n];mockRenderPool();mockRenderSide();});
  $$("#mockPool [data-draft]").forEach(b=>b.onclick=()=>{if(mockIsUserTurn())mockMakePick(mockByName[b.dataset.draft],mockSpot);});}
+
+function mockBestXI(roster){
+ let best=null;
+ const idx=roster.map((_,i)=>i);
+ function choose(start,picked){
+  if(picked.length===11){
+   const c={WK:0,BAT:0,AR:0,BOWL:0};picked.forEach(i=>c[roster[i].role]++);
+   if(c.WK>=1&&c.WK<=2&&c.BAT>=2&&c.BAT<=6&&c.AR>=1&&c.AR<=4&&c.BOWL>=2&&c.BOWL<=6){
+    const total=picked.reduce((a,i)=>a+roster[i].proj,0);
+    if(!best||total>best.total)best={picked:new Set(picked),total,counts:c};}
+   return;}
+  if(start>=idx.length||picked.length+(idx.length-start)<11)return;
+  choose(start+1,[...picked,start]);choose(start+1,picked);}
+ if(roster.length>=11)choose(0,[]);
+ return best;}
+function mockNeedsHtml(mi){
+ const c=mockRoleCounts(mi),ranges={WK:[1,2],BAT:[2,6],AR:[1,4],BOWL:[2,6]};
+ return `<div class="mock-needs">`+MOCK_ROLES.map(r=>{
+  const [lo,hi]=ranges[r],cls=c[r]>=lo?"ok":"warn";
+  return `<span class="${cls}">${r} ${c[r]} · XI ${lo}–${hi}</span>`;}).join("")+"</div>";}
 function mockRenderSide(){
  $$(".mock-sidetabs button").forEach(b=>b.classList.toggle("on",b.dataset.side===mockSide));
  const el=$("#mockSide");
@@ -1893,18 +1914,25 @@ function mockRenderSide(){
   $$("#mockSide [data-qdraft]").forEach(b=>b.onclick=()=>mockMakePick(mockByName[b.dataset.qdraft],mockSpot));
  }else{
   const roster=mockRoster(mockSpot),counts=mockRoleCounts(mockSpot);
-  el.innerHTML=`<div class="note" style="margin-bottom:8px">Spot ${mockSpot+1} · ${roster.length}/13 · WK ${counts.WK} BAT ${counts.BAT} AR ${counts.AR} BOWL ${counts.BOWL} · Proj ${roster.reduce((a,p)=>a+p.proj,0)}</div>`+
+  const best=mockBestXI(roster);
+  el.innerHTML=mockNeedsHtml(mockSpot)+`<div class="note" style="margin-bottom:8px">Spot ${mockSpot+1} · ${roster.length}/13 · Squad proj ${roster.reduce((a,p)=>a+p.proj,0)}${best?" · Best XI proj "+best.total:""}</div>`+
    (roster.length?roster.map(p=>`<div class="mock-rrow">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${esc(p.name)}</div>
     <div class="meta">${p.role} · ${esc(p.team)}</div></div><b>${p.proj}</b></div>`).join("")
     :`<div class="mock-empty">No picks yet</div>`);}}
 function mockRenderFinal(){
  if(mockPicks.length<130){$("#mockFinal").innerHTML="";return;}
- const teams=mockManagers.map((m,i)=>{const r=mockRoster(i);return {m,i,r,total:r.reduce((a,p)=>a+p.proj,0)};})
-  .sort((a,b)=>b.total-a.total);
- $("#mockFinal").innerHTML=`<h2 class="sec">Final rosters</h2><div class="mock-final">`+teams.map(t=>
-  `<div class="mock-panel"><h3>${esc(t.m)}${t.i===mockSpot?" (you)":""}</h3><div class="total">Proj ${t.total} · Spot ${t.i+1}</div>`+
-  t.r.map(p=>`<div class="mock-rrow">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${esc(p.name)}</div>
-   <div class="meta">${p.role} · ${esc(p.team)}</div></div><b>${p.proj}</b></div>`).join("")+"</div>").join("")+"</div>";}
+ const teams=mockManagers.map((m,i)=>{const r=mockRoster(i),best=mockBestXI(r);
+  return {m,i,r,best,total:r.reduce((a,p)=>a+p.proj,0)};})
+  .sort((a,b)=>(b.best?b.best.total:b.total)-(a.best?a.best.total:a.total));
+ const row=(p,bench=false)=>`<div class="mock-rrow${bench?" bench":""}">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${esc(p.name)}</div><div class="meta">${p.role} · ${esc(p.team)}</div></div><b>${p.proj}</b></div>`;
+ $("#mockFinal").innerHTML=`<h2 class="sec">Final rosters</h2><div class="mock-final">`+teams.map(t=>{
+  const xi=t.best?t.r.filter((_,j)=>t.best.picked.has(j)):[];
+  const bench=t.best?t.r.filter((_,j)=>!t.best.picked.has(j)):[];
+  const c=mockRoleCounts(t.i);
+  return `<div class="mock-panel"><h3>${esc(t.m)}${t.i===mockSpot?" (you)":""}</h3>
+  <div class="total">Best XI proj ${t.best?t.best.total:"—"} · Squad ${t.total} · Spot ${t.i+1}</div>
+  ${mockNeedsHtml(t.i)}<div class="xihead">STARTING XI</div>${xi.map(p=>row(p)).join("")}
+  <div class="xihead">BENCH</div>${bench.map(p=>row(p,true)).join("")}</div>`;}).join("")+"</div>";}
 function mockRenderAll(){mockRenderClock();mockRenderBoard();mockRenderPool();mockRenderSide();mockRenderFinal();}
 $("#mockChips").innerHTML=["ALL",...MOCK_ROLES].map(r=>`<button class="chip${r===mockRole?" on":""}" data-role="${r}">${r}</button>`).join("");
 $$("#mockChips .chip").forEach(b=>b.onclick=()=>{mockRole=b.dataset.role;
