@@ -611,14 +611,16 @@ section.tab>.toolbar:first-child{margin-top:0}
 .brow .detail{padding:10px 2px 4px}
 /* name + photo exactly once when expanded: bubble header carries full name */
 .brow.open .btop>.ava,.brow.open .btop .main .nm{display:none}
-#statTable tr.prow.open .c-name .statava,#statTable tr.prow.open .c-name .nm{display:none}
+#statTable tr.prow.open .c-name .statava,#statTable tr.prow.open .c-name .nm{display:none!important}
 .sqrow.open>.ava,.sqrow.open .main .nm{display:none}
 #statTable tr.prow.open .c-name .sub::after,.sqrow.open .main .meta::after{content:" ▾";color:var(--accent);font-weight:900}
 .bighead{gap:10px;margin:0 0 9px}
 .bigava{width:52px;height:52px;font-size:16px}
 .bighead .bigname{font-size:16px}
 .bighead .bigmeta{font-size:12px;margin-top:2px}
-.bighead .bigstyles{font-size:11.5px}
+.bighead .bigstyles{font-size:11.5px;display:block;white-space:normal;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+.bighead,.bighead .bigmain,.bubble{max-width:100%;box-sizing:border-box;overflow:hidden}
+.bighead .bigmeta{white-space:normal;overflow-wrap:anywhere}
 .bubble-years{margin:0 0 8px}
 .bubble-years button{padding:4px 11px;font-size:11.5px}
 .bubble-grid{gap:6px}
@@ -750,10 +752,11 @@ function profBits(name){const pr=prof(name);if(!pr)return[];const bits=[];
  if(pr.bowl)bits.push("Bowl: <b>"+esc(pr.bowl)+"</b>");
  return bits;}
 
+const abbrevStyle=s=>String(s||"").replace(/Slow left-arm orthodox/gi,"SLA orthodox").replace(/Right-hand bat/g,"RHB").replace(/Left-hand bat/g,"LHB").replace(/Right-arm/g,"RA").replace(/Left-arm/g,"LA");
 function bigHead(name,team,meta){
  const pr=prof(name)||{},ag=ageApr27(pr.dob);
  const metaLine=[meta,ag!=null?"Age "+ag:"",pr.country?esc(pr.country):""].filter(Boolean).join(" · ");
- const styles=[pr.role_desc?esc(pr.role_desc):"",pr.bat?"Bat: <b>"+esc(pr.bat)+"</b>":"",pr.bowl?"Bowl: <b>"+esc(pr.bowl)+"</b>":""].filter(Boolean).join(" · ");
+ const styles=[pr.role_desc?esc(pr.role_desc):"",pr.bat?"<b>"+esc(abbrevStyle(pr.bat))+"</b>":"",pr.bowl?"<b>"+esc(abbrevStyle(pr.bowl))+"</b>":""].filter(Boolean).join(" · ");
  return `<div class="bighead">${avatarHtml(name,team,"ava bigava")}<div class="bigmain"><div class="bigname">${esc(name)}</div>${metaLine?`<div class="bigmeta">${metaLine}</div>`:""}${styles?`<div class="bigstyles">${styles}</div>`:""}</div></div>`;}
 function profLine(name){const b=profBits(name);return b.length?`<div class="profline">${b.join(" · ")}</div>`:"";}
 const bubbleYear={};
