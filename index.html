@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070d1f">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("fasakipl-theme-v2")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -452,10 +453,72 @@ nav.tabs.open{display:flex}
 nav.tabs button{text-align:left;padding:13px 14px;border-radius:10px;font-size:14px;letter-spacing:.4px;text-transform:none;box-shadow:none}
 nav.tabs button.on{background:var(--card2);color:var(--accent);box-shadow:none}
 .topwrap{position:relative}
+
+/* ===== mobile stats fixes Dec 17 ===== */
+.topwrap{position:sticky;top:0;z-index:70;background:var(--bg);border-bottom:1px solid var(--line);
+ margin:0 -12px;padding:0 12px}
+header.top{display:flex;align-items:center;justify-content:center;position:relative;padding:10px 52px;min-height:58px}
+header.top h1{font-size:24px;text-align:center;color:var(--ink);white-space:nowrap}
+h1 .hl{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--accent)}
+#menuBtn{position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:71}
+header.top .topbtns{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+header.top .iconbtn{padding:8px 11px;box-shadow:none}
+nav.tabs{top:calc(100% + 6px);left:12px;z-index:72}
+.statbar{margin:7px 0;gap:7px;flex-wrap:nowrap;align-items:center}
+.statbar .search{padding:9px 15px;font-size:15px;min-width:0}
+.statbar .chip{padding:6px 13px;font-size:12.5px}
+.statbar .sortbtn{padding:6px 2px;font-size:12.5px}
+.statnote{margin:2px 2px 8px;font-size:12.5px}
+#statTable{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+#statTable th,#statTable td{background:var(--card)}
+#statTable thead th{position:sticky;top:0;z-index:5;background:var(--card2)}
+#statTable th.c-rank,#statTable td.c-rank{position:sticky;left:0;z-index:3;width:34px;min-width:34px;max-width:34px;
+ text-align:center;padding-left:4px;padding-right:4px;background:var(--card);transform:translateZ(0);-webkit-backface-visibility:hidden}
+#statTable th.c-name,#statTable td.c-name{position:sticky;left:34px;z-index:3;width:176px;min-width:176px;max-width:176px;
+ background:var(--card);border-right:1px solid var(--line);transform:translateZ(0);-webkit-backface-visibility:hidden}
+#statTable thead th.c-rank,#statTable thead th.c-name{z-index:6;background:var(--card2)}
+#statTable tr.pdetail td{position:static}
+#statTable td.c-owner,#statTable th.c-owner{min-width:150px;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+#statTable .namecell{min-width:0;cursor:pointer;padding:4px 0}
+#statTable .nametext{min-width:0;flex:1}
+#statTable .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#statTable .pname .chev{font-size:16px;margin-left:4px;vertical-align:-2px}
+#statTable .pname.open .chev{transform:rotate(180deg);color:var(--accent)}
+@media(max-width:560px){
+ #statTable th.c-role,#statTable td.c-role,#statTable th.c-ipl,#statTable td.c-ipl{display:none}
+ #statTable th:nth-child(10),#statTable td:nth-child(10),#statTable th:nth-child(11),#statTable td:nth-child(11),
+ #statTable th:nth-child(12),#statTable td:nth-child(12),#statTable th:nth-child(13),#statTable td:nth-child(13){display:table-cell}
+ #statTable th,#statTable td{padding:9px 6px}
+ #statTable th.c-rank,#statTable td.c-rank{width:30px;min-width:30px;max-width:30px}
+ #statTable th.c-name,#statTable td.c-name{left:30px;width:152px;min-width:152px;max-width:152px}
+ .namecell{gap:7px}.statava{width:32px;height:32px}
+ #statTable td.c-total,#statTable th.c-total{min-width:50px}
+ #statTable td.c-season-avg,#statTable th.c-season-avg{min-width:66px}
+ header.top h1{font-size:22px}
+}
+
+/* header tap targets + clean chrome */
+.topwrap{padding-top:env(safe-area-inset-top)}
+header.top{padding-left:56px;padding-right:56px}
+header.top h1{pointer-events:none}
+#menuBtn{width:44px;height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+header.top .topbtns{pointer-events:auto}
+header.top .iconbtn{width:44px;height:44px;min-width:44px;padding:0;display:flex;align-items:center;justify-content:center}
+h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
+
+/* slim sticky player column */
+@media(max-width:560px){
+ #statTable th.c-rank,#statTable td.c-rank{width:26px;min-width:26px;max-width:26px;font-size:12.5px}
+ #statTable th.c-name,#statTable td.c-name{left:26px;width:124px;min-width:124px;max-width:124px;padding-left:5px;padding-right:5px}
+ .namecell{gap:6px}
+ .statava{width:28px;height:28px;font-size:9.5px}
+ #statTable .nm{font-size:13px}
+ #statTable .sub{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #statTable .pname .chev{font-size:13px;margin-left:2px}
+}
 </style></head><body><div class="wrap">
-<div class="topwrap"><button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button><header class="top"><div>
+<div class="topwrap"><button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button><header class="top">
 <h1>Fasak IPL <span class="hl">HQ</span></h1>
-<p class="sub"><b>Post-auction board · Dec 16</b> — final squads after the Goa auction. Drag the board into your order, it saves for the whole league to see.</p></div>
 <div class="topbtns"><button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">🌙</button></div></header>
 <div style="display:flex;justify-content:flex-end;margin:4px 0 2px">
 <div class="who" id="whoBox" style="display:none"><span>👋 <b id="whoName"></b></span><button id="switchBtn">Switch</button></div></div>
@@ -474,17 +537,14 @@ nav.tabs button.on{background:var(--card2);color:var(--accent);box-shadow:none}
 <div class="chips" id="boardChips"></div>
 <button class="btn ghost small" id="resetBtn">Reset to Milo's order</button>
 <span class="status" id="saveStatus"></span></div>
-<p class="note">Tap a player for detail. Drag the ⠿ handle or use ↑ ↓ — your order autosaves under your name.</p>
 <div id="boardList"></div>
 </section>
 
 <section class="tab on" id="tab-stats">
-<h2 class="sec">Season stats <span class="note">(final CricBattle totals, Fasak scoring)</span></h2>
-<div class="toolbar"><div class="chips" id="statYear"></div>
+<div class="toolbar statbar"><div class="chips" id="statYear"></div>
 <button class="sortbtn" id="sortBtn" aria-haspopup="dialog">2026 TOTAL PTS ⌄</button></div>
-<div class="toolbar"><input class="search" id="statSearch" placeholder="Search player or owner…">
-<div class="chips" id="statChips"></div></div>
-<p class="note">Tap a column header to sort, tap a player for expanded stats. Season Avg = points per game. Pick = draft pick that season, Owner = final fantasy owner.</p>
+<div class="toolbar statbar"><input class="search" id="statSearch" placeholder="Search player or owner…"></div>
+<div class="toolbar statbar"><div class="chips" id="statChips"></div></div>
 <div class="tblwrap"><table id="statTable"></table></div>
 </section>
 
@@ -498,7 +558,7 @@ nav.tabs button.on{background:var(--card2);color:var(--accent);box-shadow:none}
 </section>
 
 <section class="tab" id="tab-squads">
-<h2 class="sec">IPL squads <span class="note">(final, post-auction Dec 16)</span></h2>
+<h2 class="sec">IPL squads</h2>
 <p class="note" id="auctionLine"></p>
 <div class="kgrid" id="squadGrid"></div>
 <h2 class="sec">Biggest auction buys</h2><div class="card" id="auctionPool"></div>
@@ -513,13 +573,12 @@ nav.tabs button.on{background:var(--card2);color:var(--accent);box-shadow:none}
 
 <section class="tab" id="tab-god">
 <h2 class="sec">God Mode 👁️</h2>
-<p class="note">Every manager's saved board, live consensus, and the biggest fights. Honor system: login is name only, no password.</p>
 <div class="toolbar"><button class="btn small" id="godRefresh">↻ Refresh boards</button>
 <label class="switch"><input type="checkbox" id="inclMilo" checked> Include Milo's board in consensus</label>
 <span class="status" id="godStatus"></span></div>
 <div class="ggrid" id="godGrid"></div>
 <h2 class="sec">Consensus board</h2><div id="consensus"></div>
-<h2 class="sec">Biggest disagreements</h2><p class="note">Widest rank spread across saved boards.</p><div id="disagree"></div>
+<h2 class="sec">Biggest disagreements</h2><div id="disagree"></div>
 </section>
 
 <footer id="foot"></footer>
@@ -570,8 +629,8 @@ function profBits(name){const pr=prof(name);if(!pr)return[];const bits=[];
  return bits;}
 function profLine(name){const b=profBits(name);return b.length?`<div class="profline">${b.join(" · ")}</div>`:"";}
 /* theme */
-function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem("fasakipl-theme",t);$("#themeBtn").textContent=t==="dark"?"☀️":"🌙";}
-setTheme(localStorage.getItem("fasakipl-theme")||"light");
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("fasakipl-theme-v2",t)}catch(e){}$("#themeBtn").textContent=t==="dark"?"☀️":"🌙";}
+setTheme(document.documentElement.dataset.theme||"dark");
 $("#themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 /* tabs */
 const menuBtn=$("#menuBtn"),navTabs=document.querySelector("nav.tabs");
@@ -703,7 +762,7 @@ function seasonPanel(name){
  const yrs=statsByName[name]||{},bp=boardByName[name];
  const kv=(l,v)=>`<div class="kv"><span>${l}</span><b>${v}</b></div>`;
  const season=(y,r)=>`<div><h4>${y} season</h4>`+
-  kv("Points",r.total)+kv("Games",r.games??"—")+kv("Season Avg",r.season_avg??"—")+
+  kv("Season rank","#"+r.rank)+kv("Points",r.total)+kv("Games",r.games??"—")+kv("Season Avg",r.season_avg??"—")+
   kv("Runs / Balls",r.runs+" / "+r.balls)+
   kv("Strike rate",r.balls?Math.round(r.runs/r.balls*1000)/10:"—")+
   kv("4s / 6s",r.fours+" / "+r.sixes)+kv("Overs / Wkts",r.overs+" / "+r.wkts)+
@@ -740,13 +799,14 @@ function renderStats(){
    if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1;
    return (typeof x==="string"?String(x).localeCompare(String(y)):x-y)*statSort.dir;});
  const cols=[["rank","#"],["name","Player"],["role","Role"],["ipl","IPL"],["total","Pts"],["season_avg","Season Avg"],["games","Games"],["runs","Runs"],["wkts","Wkts"],["fours","4s"],["sixes","6s"],["ct","Ct"],["mom","MOM"],["pick","Pick"],["owner","Owner"]];
- $("#statTable").innerHTML="<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}" class="${k==="name"||k==="owner"?"l":""}" style="cursor:pointer" title="Sort by ${l}">${l}${statSort.k===k?(statSort.dir<0?" ↓":" ↑"):""}</th>`).join("")+"</tr></thead><tbody>"+
- rows.map(r=>`<tr class="prow" data-name="${esc(r.name)}"><td>${r.rank}</td><td class="l"><div class="namecell">${avatarHtml(r.name,r.ipl,"statava")}<div><span class="nm pname${statExpanded===r.name?" open":""}" data-name="${esc(r.name)}">${esc(r.name)}<span class="chev">▾</span></span>
+ const ccls=k=>"c-"+k.replace("_","-");
+ $("#statTable").innerHTML="<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}" class="${ccls(k)}${k==="name"||k==="owner"?" l":""}" style="cursor:pointer" title="Sort by ${l}">${l}${statSort.k===k?(statSort.dir<0?" ↓":" ↑"):""}</th>`).join("")+"</tr></thead><tbody>"+
+ rows.map((r,i)=>`<tr class="prow" data-name="${esc(r.name)}"><td class="c-rank">${i+1}</td><td class="l c-name"><div class="namecell pname${statExpanded===r.name?" open":""}" data-name="${esc(r.name)}">${avatarHtml(r.name,r.ipl,"statava")}<div class="nametext"><span class="nm">${esc(r.name)}<span class="chev">▾</span></span>
   <div class="sub" style="color:var(--muted);font-size:12px">${r.role?`<span class="rdot rdot-${r.role}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px"></span><span class="role role-${r.role}" style="font-weight:800">${r.role}</span> · `:""}${esc(r.ipl)}</div></div></div></td>
-  <td>${r.role?`<span class="pos ${r.role}">${r.role}</span>`:""}</td><td>${esc(r.ipl)}</td>
-  <td><b>${r.total}</b></td><td class="avg"><b>${r.season_avg??"—"}</b></td><td>${r.games??"—"}</td>
-  <td>${r.runs}</td><td>${r.wkts}</td><td>${r.fours}</td><td>${r.sixes}</td>
-  <td>${r.ct}</td><td>${r.mom}</td><td>${r.pick??"—"}</td><td class="l">${esc(r.owner||"—")}</td></tr>`+
+  <td class="c-role">${r.role?`<span class="pos ${r.role}">${r.role}</span>`:""}</td><td class="c-ipl">${esc(r.ipl)}</td>
+  <td class="c-total"><b>${r.total}</b></td><td class="avg c-season-avg"><b>${r.season_avg??"—"}</b></td><td class="c-games">${r.games??"—"}</td>
+  <td class="c-runs">${r.runs}</td><td class="c-wkts">${r.wkts}</td><td class="c-fours">${r.fours}</td><td class="c-sixes">${r.sixes}</td>
+  <td class="c-ct">${r.ct}</td><td class="c-mom">${r.mom}</td><td class="c-pick">${r.pick??"—"}</td><td class="l c-owner">${esc(r.owner||"—")}</td></tr>`+
   (statExpanded===r.name?`<tr class="pdetail"><td colspan="${cols.length}"><div class="panim">${seasonPanel(r.name)}</div></td></tr>`:"")).join("")+"</tbody>";
  $$("#statTable th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;
    if(statSort.k===k)statSort.dir*=-1;else statSort={k,dir:k==="name"||k==="owner"||k==="role"||k==="ipl"?1:-1};renderStats();});
@@ -792,7 +852,7 @@ function squadRows(code,s){
   </div>`;}).join("");}
 function renderSquads(){
  const af=DATA.auction_facts;
- $("#auctionLine").textContent=af.auction_result+". Sorted by board rank, then auction price. OS = overseas.";
+ 
  $("#squadGrid").innerHTML=Object.entries(DATA.squads).map(([code,s])=>`
   <div class="kcard"><h3><span class="dot2" style="background:${TEAMCOLORS[code]||"#ccc"}"></span>${code}</h3>
   <div class="sqhead">
