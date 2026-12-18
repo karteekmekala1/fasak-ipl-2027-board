@@ -391,39 +391,47 @@ td.avg b{color:var(--accent);font-size:15px}
 .sqrow .price b{color:var(--accent);font-size:14px}
 .sqrow .price small{display:block;color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
 @media(max-width:760px){.sqgrid{grid-template-columns:1fr}}
-/* past leagues infographic */
-.champ{background:linear-gradient(135deg,var(--card2),var(--card));border:1.5px solid var(--accent);border-radius:16px;
- padding:20px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center}
-.champ .trophy{width:52px;height:52px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);
- display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;letter-spacing:.5px;flex-shrink:0}
-.champ .who{font-size:34px;font-weight:900;letter-spacing:-.6px;line-height:1}
-.champ .lab{color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
-.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
-.rung{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.rung .pos{font-size:20px;font-weight:900;color:var(--muted)}
-.rung.known{border-color:var(--accent)} .rung.known .pos{color:var(--accent)}
-.rung .who{font-weight:800;font-size:13px;margin-top:2px}
-.rung .sub{color:var(--muted);font-size:11px}
-.bracket{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.match{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.match.final{border-color:var(--accent);grid-column:span 2}
-.match .lab{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
-.match .side{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--muted);font-size:14px}
-.match .side.win{color:var(--ink);font-weight:900}
-.match .side.win b{color:var(--accent)}
-.rung .pts2{font-weight:900;color:var(--accent);font-size:13px;margin-top:3px}
-@media(max-width:760px){.bracket{grid-template-columns:1fr}.match.final{grid-column:span 1}}
-.mgrgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.mgrcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.mgrcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.mgrcard .who{font-weight:900;font-size:17px}
-.mgrcard .pts{font-size:24px;font-weight:900;color:var(--accent);letter-spacing:-.4px}
-.mgrcard .lab{color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-.bar{height:8px;background:var(--chip);border-radius:99px;margin:9px 0 11px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
-.mgrcard .kv2{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);padding:2.5px 0}
-.mgrcard .kv2 b{color:var(--ink);text-align:right}
-@media(max-width:760px){.mgrgrid{grid-template-columns:1fr}.ladder{grid-template-columns:repeat(2,1fr)}}
+/* past leagues: clean list */
+.pl-champ{padding:13px 4px 12px;border-bottom:1px solid var(--line)}
+.pl-champ .lab{color:var(--accent);font-size:10.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+.pl-champ .line{font-size:16px;font-weight:800;margin-top:3px;letter-spacing:-.2px}
+.pl-champ .line span{color:var(--muted);font-weight:600;font-size:13.5px}
+.pl-h{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin:22px 0 2px;padding:0 4px}
+.pl-head,.pl-row{display:grid;grid-template-columns:24px minmax(0,1fr) 54px 36px 78px;gap:8px;align-items:center;padding:0 4px}
+.pl-head{color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;padding-top:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.pl-head .r,.pl-row .r{text-align:right}
+.pl-row{padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+.pl-row.po{border-left-color:var(--accent)}
+.pl-row.tap{cursor:pointer}
+.pl-rank{font-weight:800;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.pl-row.po .pl-rank{color:var(--accent)}
+.pl-main{min-width:0}
+.pl-nm{font-weight:800;font-size:15.5px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-sub{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.pl-tag{color:var(--accent);font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-left:7px;vertical-align:2px}
+.pl-num{font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.pl-num b{color:var(--ink);font-weight:800}
+.pl-chev{display:inline-block;margin-left:5px;color:var(--muted);font-size:11px;transition:transform .25s ease}
+.pl-row.open .pl-chev{transform:rotate(180deg);color:var(--accent)}
+.pl-detail{padding:2px 4px 13px 35px;border-bottom:1px solid var(--line);animation:bubbleIn .28s cubic-bezier(.2,.9,.3,1.2);transform-origin:top left}
+.pl-kv{display:flex;justify-content:space-between;gap:16px;padding:3px 0;font-size:13px;color:var(--muted)}
+.pl-kv b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.pl-match{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:flex-start}
+.pl-match .when{width:88px;flex-shrink:0}
+.pl-match .when .m{font-weight:800;font-size:13.5px}
+.pl-match .when .d{color:var(--muted);font-size:11.5px;margin-top:1px}
+.pl-match.final .when .m{color:var(--accent)}
+.pl-sides{flex:1;min-width:0}
+.pl-side{display:flex;justify-content:space-between;gap:14px;padding:2px 0;font-size:14px;color:var(--muted)}
+.pl-side.win{color:var(--ink);font-weight:800}
+.pl-side .sc{font-variant-numeric:tabular-nums}
+.pl-side.win .sc{color:var(--accent)}
+.pl-buy{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.pl-buy .main{flex:1;min-width:0}
+.pl-buy .price{color:var(--accent);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.pl-note{color:var(--muted);font-size:12px;padding:9px 4px 0}
+@media(max-width:560px){.pl-head,.pl-row{grid-template-columns:22px minmax(0,1fr) 50px 32px 72px;gap:6px}
+ .pl-match .when{width:78px}.pl-detail{padding-left:28px}}
 
 .dpick .nm{font-size:15px}
 .round h3{letter-spacing:.8px;text-transform:uppercase;font-size:12.5px;color:var(--muted)}
@@ -787,73 +795,77 @@ function renderSquads(){
  $("#auctionPool").innerHTML=buys.map(b=>{const p=DATA.board.find(x=>x.name===b.name);
    return `<div class="keep">${avatarHtml(b.name,b.team,"statava")}<span class="nm">${esc(b.name)}</span><span class="note">${b.team}</span><span class="pill proj">₹${b.price_cr} cr</span>${p?`<span class="note">board #${p.rank}</span>`:""}</div>`;}).join("");
  $("#unavail").innerHTML=DATA.unavailable.map(u=>`<div class="keep"><span class="nm">${esc(u.name)}</span><span class="note">${esc(u.reason)}</span></div>`).join("");}
-/* past leagues: infographic only. CricBattle standings/playoffs; draft pts = sum of drafted
-   players' final totals (draft quality, trades/captain not included). */
-let pastYear="2026";
+/* past leagues: clean list. CricBattle standings/playoffs; draft pts = sum of drafted
+   players' final totals (draft quality, trades/captain not included). Tap a manager
+   row to expand detail. */
+let pastYear="2026",pastOpen=null;
+const fmtN=(n,d=0)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+function plKv(k,v){return `<div class="pl-kv"><span>${k}</span><b>${v}</b></div>`;}
 function renderPast(){
- chips($("#pastYear"),["2026","2025","2024"],pastYear,v=>{pastYear=v;renderPast();});
+ chips($("#pastYear"),["2026","2025","2024"],pastYear,v=>{pastYear=v;pastOpen=null;renderPast();});
  const y=(DATA.past||{})[pastYear]||{};
  if(pastYear==="2024"&&y.standings){
-  const maxP=Math.max(...y.standings.map(m=>m.points));
-  const ladder=y.standings.map(m=>`<div class="rung known"><div class="pos">${m.rank}</div>
-   <div class="who">${esc(m.manager)}</div><div class="sub">${m.points.toLocaleString()} pts</div></div>`).join("");
-  const cards=y.managers.map(m=>`<div class="mgrcard">
-   <div class="top"><span class="who">#${m.rank} ${esc(m.manager)}${m.manager===y.champion?' <span class="ospill">CHAMPION</span>':""}</span>
-   <span style="text-align:right"><span class="pts">${m.points.toLocaleString()}</span><br><span class="lab">Season pts</span></span></div>
-   <div class="bar"><i style="width:${Math.round(m.points/maxP*100)}%"></i></div>
-   <div class="kv2"><span>Auction spend</span><b>${(m.auction_spend/100000).toFixed(1)}L / 10L</b></div>
-   <div class="kv2"><span>Top scorer</span><b>${esc(m.top_scorer.name)} · ${m.top_scorer.points}</b></div>
-   <div class="kv2"><span>Biggest buy</span><b>${esc(m.most_expensive.name)} · ${(m.most_expensive.price/1000)}k</b></div>
-   <div class="kv2"><span>Best value</span><b>${esc(m.best_value.name)} · ${m.best_value.points} pts / ${(m.best_value.price/1000)}k</b></div>
-  </div>`).join("");
-  const buys=y.biggest_buys.map((b,i)=>`<div class="rung known"><div class="pos">${(b.price/1000)}k</div>
-   <div class="who">${esc(b.name)}</div><div class="sub">${esc(b.manager)}</div></div>`).join("");
+  const byMgr={};(y.managers||[]).forEach(m=>byMgr[m.manager]=m);
+  const rows=y.standings.map(m=>{const d=byMgr[m.manager]||{};const open=pastOpen===m.manager;
+   return `<div class="pl-row tap${open?" open":""}" data-mgr="${esc(m.manager)}" style="grid-template-columns:24px minmax(0,1fr) 78px">
+    <div class="pl-rank">${m.rank}</div>
+    <div class="pl-main"><div class="pl-nm">${esc(m.manager)}${m.manager===y.champion?'<span class="pl-tag">Champion</span>':""}<span class="pl-chev">▾</span></div>
+    <div class="pl-sub">${d.top_scorer?`Top scorer ${esc(d.top_scorer.name)} ${d.top_scorer.points}`:""}${d.auction_spend?` · spent ${(d.auction_spend/100000).toFixed(1)}L`:""}</div></div>
+    <div class="pl-num r"><b>${fmtN(m.points)}</b></div></div>`+
+   (open?`<div class="pl-detail">
+    ${plKv("Auction spend",`${(d.auction_spend/100000).toFixed(1)}L / 10L`)}
+    ${plKv("Top scorer",`${esc(d.top_scorer.name)} · ${d.top_scorer.points} pts`)}
+    ${plKv("Biggest buy",`${esc(d.most_expensive.name)} · ${d.most_expensive.price/1000}k`)}
+    ${plKv("Best value",`${esc(d.best_value.name)} · ${d.best_value.points} pts / ${d.best_value.price/1000}k`)}
+   </div>`:"");}).join("");
+  const buys=(y.biggest_buys||[]).map(b=>`<div class="pl-buy"><div class="main">
+   <div class="pl-nm">${esc(b.name)}</div><div class="pl-sub">${esc(b.manager)}</div></div>
+   <div class="price">${b.price/1000}k</div></div>`).join("");
   $("#pastBody").innerHTML=`
-   <div class="champ"><div class="trophy">WINNER</div>
-    <div><div class="lab">Fasak IPL 2024 champion · auction year · 8 teams</div><div class="who">${esc(y.champion)}</div></div>
-    <div><div class="lab">Points</div><b>7,854 · 70 games</b></div>
-    <div><div class="lab">Margin</div><b>+685 over RCT</b></div></div>
-   <h3 class="sec">Final points table</h3><div class="ladder">${ladder}</div>
-   <h3 class="sec">Teams <span class="note">(auction spend, top scorer, best value)</span></h3>
-   <div class="mgrgrid">${cards}</div>
-   <h3 class="sec">Biggest auction buys</h3><div class="ladder">${buys}</div>`;
-  return;}
- const finish=y.finish||{},notes=y.notes||{};
- const st=y.standings||[],byMgr={};st.forEach(x=>byMgr[x.manager]=x);
- const ladder=st.length?st.map(x=>`<div class="rung ${x.rank<=4?"known":""}"><div class="pos">${x.rank}</div>
-   <div class="who">${esc(x.manager)}</div><div class="sub">${esc(x.team)}</div>
-   <div class="sub">${x.w}-${x.l}-${x.tie} · ${x.league_pts} league pts</div>
-   <div class="pts2">${x.overall_pts.toLocaleString(undefined,{minimumFractionDigits:2})} overall</div>
-   <div class="sub">${x.manager===y.champion?"Champion":x.rank<=4?"Playoffs":""}</div></div>`).join("")
-  :Array.from({length:10},(_,i)=>i+1).map(pos=>`<div class="rung"><div class="pos">${pos}</div><div class="who">—</div></div>`).join("");
- const bracket=(y.playoffs||[]).filter(m=>typeof m==="object").map(m=>`<div class="match ${m.match==="Final"?"final":""}">
-   <div class="lab">${esc(m.match)} · ${esc(m.date)}</div>
-   <div class="side win"><span>${esc(m.winner)}</span><b>${m.winner_score.toLocaleString(undefined,{minimumFractionDigits:2})}</b></div>
-   <div class="side"><span>${esc(m.loser)}</span><span>${m.loser_score.toLocaleString(undefined,{minimumFractionDigits:2})}</span></div></div>`).join("");
- const fin=(y.playoffs||[]).find(m=>typeof m==="object"&&m.match==="Final");
- const mgrs=y.managers||[];const max=mgrs.length?mgrs[0].draft_pts:1;
- const cards=mgrs.map((m,i)=>{const x=byMgr[m.manager];return `<div class="mgrcard">
-   <div class="top"><span class="who">${esc(m.manager)}${m.manager===y.champion?' <span class="ospill">CHAMPION</span>':""}</span>
-   <span style="text-align:right"><span class="pts">${Math.round(m.draft_pts).toLocaleString()}</span><br><span class="lab">Draft pts · #${i+1}</span></span></div>
-   <div class="bar"><i style="width:${Math.round(m.draft_pts/max*100)}%"></i></div>
-   ${x?`<div class="kv2"><span>Season</span><b>#${x.rank} ${esc(x.team)} · ${x.w}-${x.l}-${x.tie}</b></div>
-   <div class="kv2"><span>Overall pts</span><b>${x.overall_pts.toLocaleString(undefined,{minimumFractionDigits:2})}</b></div>`:""}
-   <div class="kv2"><span>Top scorer</span><b>${esc(m.top_scorer.name)} · ${m.top_scorer.pts}</b></div>
-   <div class="kv2"><span>Steal</span><b>${esc(m.steal.name)} · pick ${m.steal.pick} → rank ${m.steal.rank}</b></div>
-   <div class="kv2"><span>Bust</span><b>${esc(m.bust.name)} · pick ${m.bust.pick} → rank ${m.bust.rank}</b></div>
-   <div class="kv2"><span>First pick</span><b>${esc(m.first_pick.name)} · #${m.first_pick.pick}</b></div>
-  </div>`;}).join("");
- $("#pastBody").innerHTML=`
-  <div class="champ"><div class="trophy">WINNER</div>
-   <div><div class="lab">Fasak IPL ${pastYear} champion</div><div class="who">${esc(y.champion||"—")}</div></div>
-   ${fin?`<div><div class="lab">Final · ${esc(fin.date)}</div><b>${fin.winner_score.toLocaleString(undefined,{minimumFractionDigits:2})} – ${fin.loser_score.toLocaleString(undefined,{minimumFractionDigits:2})} vs ${esc(fin.loser)}</b></div>`:""}
-   ${notes.karteek?`<div><div class="lab">karteek</div><b>${esc(notes.karteek)}</b></div>`:""}
-  </div>
-  <h3 class="sec">Regular season standings</h3>
-  <div class="ladder">${ladder}</div>
-  ${bracket?`<h3 class="sec">Playoffs <span class="note">(top 4)</span></h3><div class="bracket">${bracket}</div>`:""}
-  <h3 class="sec">Draft quality <span class="note">(drafted squad points, not final standings)</span></h3>
-  <div class="mgrgrid">${cards}</div>`;}
+   <div class="pl-champ"><div class="lab">${pastYear} Champion · auction year · 8 teams</div>
+   <div class="line">${esc(y.champion)} <span>7,854 pts · +685 over RCT · no playoffs</span></div></div>
+   <div class="pl-h">Final points table</div>
+   <div class="pl-head" style="grid-template-columns:24px minmax(0,1fr) 78px"><span>#</span><span>Manager</span><span class="r">Points</span></div>
+   ${rows}
+   <div class="pl-h">Biggest auction buys</div>${buys}
+   <div class="pl-note">RCT and Harish left the league after 2024. Anirudh and Harish split 3rd.</div>`;
+ } else {
+  const st=y.standings||[],mgrs=y.managers||[],byMgr={};
+  mgrs.forEach((m,i)=>byMgr[m.manager]={...m,draft_rank:i+1});
+  const fin=(y.playoffs||[]).find(m=>typeof m==="object"&&m.match==="Final");
+  const rows=st.map(x=>{const d=byMgr[x.manager];const open=pastOpen===x.manager;
+   return `<div class="pl-row tap${x.rank<=4?" po":""}${open?" open":""}" data-mgr="${esc(x.manager)}">
+    <div class="pl-rank">${x.rank}</div>
+    <div class="pl-main"><div class="pl-nm">${esc(x.manager)}${x.manager===y.champion?'<span class="pl-tag">Champion</span>':x.rank<=4?'<span class="pl-tag">Playoffs</span>':""}<span class="pl-chev">▾</span></div>
+    <div class="pl-sub">${esc(x.team)}</div></div>
+    <div class="pl-num r">${x.w}-${x.l}-${x.tie}</div>
+    <div class="pl-num r"><b>${x.league_pts}</b></div>
+    <div class="pl-num r">${fmtN(x.overall_pts,2)}</div></div>`+
+   (open&&d?`<div class="pl-detail">
+    ${plKv("Draft quality",`#${d.draft_rank} · ${fmtN(Math.round(d.draft_pts))} draft pts`)}
+    ${plKv("Top scorer",`${esc(d.top_scorer.name)} · ${d.top_scorer.pts} pts`)}
+    ${plKv("Steal",`${esc(d.steal.name)} · pick ${d.steal.pick} → rank ${d.steal.rank}`)}
+    ${plKv("Bust",`${esc(d.bust.name)} · pick ${d.bust.pick} → rank ${d.bust.rank}`)}
+    ${plKv("First pick",`${esc(d.first_pick.name)} · #${d.first_pick.pick}`)}
+   </div>`:"");}).join("");
+  const matches=(y.playoffs||[]).filter(m=>typeof m==="object").map(m=>`
+   <div class="pl-match${m.match==="Final"?" final":""}">
+    <div class="when"><div class="m">${esc(m.match)}</div><div class="d">${esc(m.date)}</div></div>
+    <div class="pl-sides">
+     <div class="pl-side win"><span>${esc(m.winner)}</span><span class="sc">${fmtN(m.winner_score,2)}</span></div>
+     <div class="pl-side"><span>${esc(m.loser)}</span><span class="sc">${fmtN(m.loser_score,2)}</span></div>
+    </div></div>`).join("");
+  $("#pastBody").innerHTML=`
+   <div class="pl-champ"><div class="lab">${pastYear} Champion</div>
+   <div class="line">${esc(y.champion||"—")}${fin?` <span>beat ${esc(fin.loser)} ${fmtN(fin.winner_score,2)}–${fmtN(fin.loser_score,2)} · ${esc(fin.date)}</span>`:""}</div></div>
+   <div class="pl-h">Standings</div>
+   <div class="pl-head"><span>#</span><span>Manager</span><span class="r">W-L-T</span><span class="r">Pts</span><span class="r">Overall</span></div>
+   ${rows}
+   ${matches?`<div class="pl-h">Playoffs</div>${matches}`:""}
+   <div class="pl-note">Tap a manager for draft quality. Draft pts = drafted squad points, not final standings.</div>`;
+ }
+ $$("#pastBody .pl-row.tap").forEach(r=>r.onclick=()=>{
+  pastOpen=pastOpen===r.dataset.mgr?null:r.dataset.mgr;renderPast();});}
 /* god mode */
 let godBoards={};
 async function loadGod(){
