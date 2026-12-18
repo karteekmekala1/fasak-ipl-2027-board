@@ -399,6 +399,7 @@ td.avg b{color:var(--accent);font-size:15px}
 .sqrow .meta{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sqrow .price{flex-shrink:0;text-align:right}
 .sqrow .price b{color:var(--accent);font-size:14px}
+.sqrow .price.retained b{color:var(--muted);font-size:12px;font-weight:700}
 .sqrow .price small{display:block;color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
 @media(max-width:760px){.sqgrid{grid-template-columns:1fr}}
 /* past leagues: clean list */
@@ -859,7 +860,7 @@ function squadRows(code,s){
   return `<div class="sqrow">${avatarHtml(r.name,code)}
    <div class="main"><div class="nm">${esc(r.name)}${r.os?'<span class="ospill">OS</span>':""}</div>
    <div class="meta">${r.role?`<span class="role role-${r.role}" style="font-weight:800">${r.role}</span> · `:""}${esc(meta)}</div></div>
-   ${r.price!=null?`<div class="price"><small>Auction</small><b>₹${r.price} cr</b></div>`:(r.rank?`<div class="price"><small>Board</small><b>#${r.rank}</b></div>`:"")}
+   ${r.price!=null?`<div class="price"><small>Auction</small><b>₹${r.price} cr</b></div>`:`<div class="price retained"><b>Retained</b></div>`}
   </div>`;}).join("");}
 function renderSquads(){
  const af=DATA.auction_facts;
@@ -878,7 +879,7 @@ function renderSquads(){
  const buys=Object.entries(DATA.squads).flatMap(([code,s])=>(s.bought||[]).map(b=>({...b,team:code})))
    .sort((a,b)=>b.price_cr-a.price_cr).slice(0,15);
  $("#auctionPool").innerHTML=buys.map(b=>{const p=DATA.board.find(x=>x.name===b.name);
-   return `<div class="keep">${avatarHtml(b.name,b.team,"statava")}<span class="nm">${esc(b.name)}</span><span class="note">${b.team}</span><span class="pill proj">₹${b.price_cr} cr</span>${p?`<span class="note">board #${p.rank}</span>`:""}</div>`;}).join("");
+   return `<div class="keep">${avatarHtml(b.name,b.team,"statava")}<span class="nm">${esc(b.name)}</span><span class="note">${b.team}</span><span class="pill proj">₹${b.price_cr} cr</span></div>`;}).join("");
  $("#unavail").innerHTML=DATA.unavailable.map(u=>`<div class="keep"><span class="nm">${esc(u.name)}</span><span class="note">${esc(u.reason)}</span></div>`).join("");}
 /* past leagues: clean list. CricBattle standings/playoffs; draft pts = sum of drafted
    players' final totals (draft quality, trades/captain not included). Tap a manager
