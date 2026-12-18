@@ -449,8 +449,6 @@ td.avg b{color:var(--accent);font-size:15px}
  .statstrip,.brow .detail{padding-left:4px}
  .brow .ava{width:40px;height:40px;font-size:13px}
  .projbox{min-width:66px;padding:5px 9px 6px}.projbox b{font-size:17px}
- #statTable th:nth-child(10),#statTable td:nth-child(10),#statTable th:nth-child(11),#statTable td:nth-child(11),
- #statTable th:nth-child(12),#statTable td:nth-child(12),#statTable th:nth-child(13),#statTable td:nth-child(13){display:none}
 }
 
 header.top{position:relative;text-align:center;justify-content:center}
@@ -476,7 +474,8 @@ nav.tabs{top:calc(100% + 6px);left:12px;z-index:72}
 .statbar{margin:7px 0;gap:7px;flex-wrap:nowrap;align-items:center}
 .statbar .search{padding:9px 15px;font-size:15px;min-width:0}
 .statbar .chip{padding:6px 13px;font-size:12.5px}
-.statbar .sortbtn{padding:6px 2px;font-size:12.5px}
+.statbar .sortbtn{padding:6px 2px;font-size:12.5px;margin-left:auto;flex-shrink:0;white-space:nowrap}
+.statbar #statChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .statnote{margin:2px 2px 8px;font-size:12.5px}
 #statTable{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
 #statTable th,#statTable td{background:var(--card)}
@@ -494,9 +493,6 @@ nav.tabs{top:calc(100% + 6px);left:12px;z-index:72}
 #statTable .pname .chev{font-size:16px;margin-left:4px;vertical-align:-2px}
 #statTable .pname.open .chev{transform:rotate(180deg);color:var(--accent)}
 @media(max-width:560px){
- #statTable th.c-role,#statTable td.c-role,#statTable th.c-ipl,#statTable td.c-ipl{display:none}
- #statTable th:nth-child(10),#statTable td:nth-child(10),#statTable th:nth-child(11),#statTable td:nth-child(11),
- #statTable th:nth-child(12),#statTable td:nth-child(12),#statTable th:nth-child(13),#statTable td:nth-child(13){display:table-cell}
  #statTable th,#statTable td{padding:9px 6px}
  #statTable th.c-rank,#statTable td.c-rank{width:30px;min-width:30px;max-width:30px}
  #statTable th.c-name,#statTable td.c-name{left:30px;width:152px;min-width:152px;max-width:152px}
@@ -550,10 +546,10 @@ h2.sec{font-size:19px;margin:16px 2px 8px;letter-spacing:-.2px}
 </section>
 
 <section class="tab on" id="tab-stats">
-<div class="toolbar statbar"><div class="chips" id="statYear"></div>
-<button class="sortbtn" id="sortBtn" aria-haspopup="dialog">2026 TOTAL PTS ⌄</button></div>
+<div class="toolbar statbar"><div class="chips" id="statYear"></div></div>
 <div class="toolbar statbar"><input class="search" id="statSearch" placeholder="Search player or owner…"></div>
-<div class="toolbar statbar"><div class="chips" id="statChips"></div></div>
+<div class="toolbar statbar"><div class="chips" id="statChips"></div>
+<button class="sortbtn" id="sortBtn" aria-haspopup="dialog">2026 TOTAL PTS ⌄</button></div>
 <div class="tblwrap"><table id="statTable"></table></div>
 </section>
 
@@ -814,18 +810,17 @@ function renderStats(){
  rows=rows.slice().sort((a,b)=>{const x=a[statSort.k],y=b[statSort.k];
    if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1;
    return (typeof x==="string"?String(x).localeCompare(String(y)):x-y)*statSort.dir;});
- const cols=[["rank","#"],["name","Player"],["role","Role"],["ipl","IPL"],["total","Pts"],["season_avg","Season Avg"],["games","Games"],["runs","Runs"],["wkts","Wkts"],["fours","4s"],["sixes","6s"],["ct","Ct"],["mom","MOM"],["pick","Pick"],["owner","Owner"]];
+ const cols=[["rank","#"],["name","Player"],["total","Pts"],["season_avg","Season Avg"],["games","Games"],["runs","Runs"],["wkts","Wkts"],["fours","4s"],["sixes","6s"],["ct","Ct"],["mom","MOM"],["pick","Pick"],["owner","Owner"]];
  const ccls=k=>"c-"+k.replace("_","-");
  $("#statTable").innerHTML="<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}" class="${ccls(k)}${k==="name"||k==="owner"?" l":""}" style="cursor:pointer" title="Sort by ${l}">${l}${statSort.k===k?(statSort.dir<0?" ↓":" ↑"):""}</th>`).join("")+"</tr></thead><tbody>"+
  rows.map((r,i)=>`<tr class="prow" data-name="${esc(r.name)}"><td class="c-rank">${i+1}</td><td class="l c-name"><div class="namecell pname${statExpanded===r.name?" open":""}" data-name="${esc(r.name)}">${avatarHtml(r.name,r.ipl,"statava")}<div class="nametext"><span class="nm">${esc(r.name)}<span class="chev">▾</span></span>
   <div class="sub" style="color:var(--muted);font-size:12px">${r.role?`<span class="rdot rdot-${r.role}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px"></span><span class="role role-${r.role}" style="font-weight:800">${r.role}</span> · `:""}${esc(r.ipl)}</div></div></div></td>
-  <td class="c-role">${r.role?`<span class="pos ${r.role}">${r.role}</span>`:""}</td><td class="c-ipl">${esc(r.ipl)}</td>
   <td class="c-total"><b>${r.total}</b></td><td class="avg c-season-avg"><b>${r.season_avg??"—"}</b></td><td class="c-games">${r.games??"—"}</td>
   <td class="c-runs">${r.runs}</td><td class="c-wkts">${r.wkts}</td><td class="c-fours">${r.fours}</td><td class="c-sixes">${r.sixes}</td>
   <td class="c-ct">${r.ct}</td><td class="c-mom">${r.mom}</td><td class="c-pick">${r.pick??"—"}</td><td class="l c-owner">${esc(r.owner||"—")}</td></tr>`+
   (statExpanded===r.name?`<tr class="pdetail"><td colspan="${cols.length}"><div class="panim">${seasonPanel(r.name)}</div></td></tr>`:"")).join("")+"</tbody>";
  $$("#statTable th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;
-   if(statSort.k===k)statSort.dir*=-1;else statSort={k,dir:k==="name"||k==="owner"||k==="role"||k==="ipl"?1:-1};renderStats();});
+   if(statSort.k===k)statSort.dir*=-1;else statSort={k,dir:k==="name"||k==="owner"?1:-1};renderStats();});
  $$("#statTable .pname").forEach(el=>el.onclick=e=>{e.stopPropagation();
    statExpanded=statExpanded===el.dataset.name?null:el.dataset.name;renderStats();});}
 $("#statSearch").addEventListener("input",renderStats);
