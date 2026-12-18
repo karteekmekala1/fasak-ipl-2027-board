@@ -656,6 +656,19 @@ section.tab>.toolbar:first-child{margin-top:0}
 .bubble-extra{margin-top:7px;font-size:12px}
 .sqdetail{padding:10px 12px}
 @media(max-width:560px){.bigava{width:52px;height:52px}.bighead{gap:10px}.bighead .bigname{font-size:16px}}
+/* picture/name toggle: row avatar+name expand, bubble avatar+name collapse */
+.brow .btop>.ava,.brow .btop .nm,.sqrow>.ava,.sqrow .nm,.bighead .bigava,.bighead .bigname{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brow .nm .chev{display:inline-block;margin-left:5px;color:var(--muted);font-size:11px;transition:transform .25s ease}
+.bighead .bigname .chev{display:inline-block;margin-left:6px;color:var(--accent);font-size:13px;transform:rotate(180deg);transition:transform .25s ease}
+/* expanded row cleanup: bubble replaces row, no leftover role/team remnant */
+#statTable tr.prow.open .c-name .namecell{display:none!important}
+#statTable tr.prow.open td{padding-top:5px;padding-bottom:5px;border-bottom:none}
+#statTable tr.prow.open td:not(.c-rank){opacity:.55;font-size:11.5px}
+#statTable tr.prow.open .c-rank{color:var(--accent);font-weight:800}
+#statTable tr.pdetail td{border-top:none;padding-top:8px}
+.brow.open .btop .main{display:none}
+.brow.open .btop .projbox{margin-left:auto}
+.sqrow.open{display:none}
 </style></head><body><div class="wrap">
 <div class="topwrap"><header class="top">
 <button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button>
@@ -789,7 +802,7 @@ function bigHead(name,team,meta){
  const pr=prof(name)||{},ag=ageApr27(pr.dob);
  const metaLine=[meta,ag!=null?"Age "+ag:"",pr.country?esc(pr.country):""].filter(Boolean).join(" · ");
  const styles=[pr.role_desc?esc(pr.role_desc):"",pr.bat?"<b>"+esc(abbrevStyle(pr.bat))+"</b>":"",pr.bowl?"<b>"+esc(abbrevStyle(pr.bowl))+"</b>":""].filter(Boolean).join(" · ");
- return `<div class="bighead">${avatarHtml(name,team,"ava bigava")}<div class="bigmain"><div class="bigname">${esc(name)}</div>${metaLine?`<div class="bigmeta">${metaLine}</div>`:""}${styles?`<div class="bigstyles">${styles}</div>`:""}</div></div>`;}
+ return `<div class="bighead">${avatarHtml(name,team,"ava bigava")}<div class="bigmain"><div class="bigname">${esc(name)}<span class="chev">▾</span></div>${metaLine?`<div class="bigmeta">${metaLine}</div>`:""}${styles?`<div class="bigstyles">${styles}</div>`:""}</div></div>`;}
 function profLine(name){const b=profBits(name);return b.length?`<div class="profline">${b.join(" · ")}</div>`:"";}
 const bubbleYear={};
 const OWNER_FULL={"Bava kosam...":"Bava kosam antha"};
@@ -823,6 +836,12 @@ function playerBubble(name,team,meta,opts){
  h+=boardBubbleLine(bp)+"</div>";
  return h;}
 document.addEventListener("click",e=>{
+ const th=e.target.closest(".bighead .bigava,.bighead .bigname");
+ if(th){e.preventDefault();e.stopPropagation();
+  if(th.closest("#statTable")){statExpanded=null;renderStats();}
+  else if(th.closest("#squadGrid")){squadOpen=null;renderSquads();}
+  else if(th.closest("#boardList")){expandedId=null;$$("#boardList .brow").forEach(r=>r.classList.remove("open"));}
+  return;}
  const b=e.target.closest("[data-byr]"); if(!b)return;
  e.preventDefault();e.stopPropagation();
  bubbleYear[b.dataset.bname]=b.dataset.byr;
@@ -908,7 +927,7 @@ function renderBoard(){
   const d=miloRank[id]-i-1;
   row.innerHTML=`<div class="btop"><div class="rk">${i+1}</div>
    ${avatarHtml(p.name,p.team)}
-   <div class="main"><div class="nm">${esc(p.name)}</div>
+   <div class="main"><div class="nm">${esc(p.name)}<span class="chev">▾</span></div>
    <div class="sub"><span class="rdot rdot-${p.role}"></span><span class="role role-${p.role}">${p.role}</span> · ${teamLabel}${d!==0?` · ${deltaHtml(id,i+1)}`:""}</div></div>
    <div class="projbox"><small>PROJ</small><b>${p.proj}</b></div>
    ${readOnly?"":`<div class="movebtns"><button data-m="-1" aria-label="Move up">↑</button><button data-m="1" aria-label="Move down">↓</button></div>
@@ -926,6 +945,7 @@ function renderBoard(){
     draftPicks[p.name]?`Drafted <b>${esc(draftPicks[p.name].join(" · "))}</b>`:""
    ].filter(Boolean).join(" · ")})}</div>`;
   row.addEventListener("click",e=>{if(e.target.closest(".movebtns,.handle"))return;
+   if(!e.target.closest(".btop>.ava,.btop .nm"))return;
    expandedId=expandedId===id?null:id;
    list.querySelectorAll(".brow").forEach(r=>r.classList.toggle("open",r.dataset.id===expandedId));});
   if(!readOnly){row.querySelectorAll(".movebtns button").forEach(b=>b.onclick=()=>movePlayer(id,+b.dataset.m));
@@ -1068,6 +1088,7 @@ function renderStats(){
  $$("#statTable th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;
    if(statSort.k===k)statSort.dir*=-1;else statSort={k,dir:k==="name"||k==="owner"?1:-1};renderStats();});
  $$("#statTable .pname").forEach(el=>el.onclick=e=>{e.stopPropagation();
+   if(!e.target.closest(".statava,.nm"))return;
    statExpanded=statExpanded===el.dataset.name?null:el.dataset.name;renderStats();});}
 $("#statSearch").addEventListener("input",renderStats);
 /* draft */
@@ -1161,7 +1182,8 @@ function renderSquads(){
    (open?`<div class="sqdetail"><div class="panim">${squadDetail(r)}</div></div>`:"");}).join("")}</div>
   <details><summary>Released</summary><p class="note">${(s.released||[]).map(esc).join(" · ")}</p></details></div>`;}).join("")
   ||'<div class="empty">No players match.</div>';
- $$("#squadGrid .sqrow").forEach(el=>el.onclick=()=>{
+ $$("#squadGrid .sqrow").forEach(el=>el.onclick=e=>{
+  if(!e.target.closest(".ava,.nm"))return;
   squadOpen=squadOpen===el.dataset.key?null:el.dataset.key;renderSquads();});
  const buys=Object.entries(DATA.squads).flatMap(([code,s])=>(s.bought||[]).map(b=>({...b,team:code})))
    .sort((a,b)=>b.price_cr-a.price_cr).slice(0,15);
