@@ -593,6 +593,43 @@ nav.tabs button{text-align:left;padding:13px 14px;border-radius:10px;background:
  color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.2px;white-space:nowrap;cursor:pointer;
  touch-action:manipulation}
 nav.tabs button.on{background:var(--card2);color:var(--accent)}
+
+/* ===== board expanded polish Dec 17 ===== */
+html{scroll-padding-top:104px}
+section.tab{padding-top:14px;scroll-margin-top:104px}
+section.tab>.toolbar:first-child{margin-top:0}
+.toolbar{margin:10px 0;gap:6px}
+.toolbar .search{padding:10px 14px;font-size:15px}
+.whorow{padding:0 0 6px}
+.who{gap:6px;padding:3px 4px 3px 10px;font-size:12px;box-shadow:none}
+.who button{padding:3px 8px;font-size:11.5px}
+.tierdiv{margin:14px 0 0;padding:6px 10px;font-size:11.5px}
+.tierdiv span{font-size:11px}
+.btn.small{padding:6px 11px;font-size:12px}
+.status{font-size:12px}
+.brow.open .statstrip{display:none}
+.brow .detail{padding:10px 2px 4px}
+/* name + photo exactly once when expanded: bubble header carries full name */
+.brow.open .btop>.ava,.brow.open .btop .main .nm{display:none}
+#statTable tr.prow.open .c-name .statava,#statTable tr.prow.open .c-name .nm{display:none}
+.sqrow.open>.ava,.sqrow.open .main .nm{display:none}
+#statTable tr.prow.open .c-name .sub::after,.sqrow.open .main .meta::after{content:" ▾";color:var(--accent);font-weight:900}
+.bighead{gap:10px;margin:0 0 9px}
+.bigava{width:52px;height:52px;font-size:16px}
+.bighead .bigname{font-size:16px}
+.bighead .bigmeta{font-size:12px;margin-top:2px}
+.bighead .bigstyles{font-size:11.5px}
+.bubble-years{margin:0 0 8px}
+.bubble-years button{padding:4px 11px;font-size:11.5px}
+.bubble-grid{gap:6px}
+.bubble-tile{border-radius:9px;padding:6px 8px}
+.bubble-tile small{font-size:9.5px}
+.bubble-tile b{font-size:14px;line-height:1.25;margin-top:1px}
+.bubble-tile.wide b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.bubble-board{margin-top:9px;padding-top:8px;font-size:12px}
+.bubble-extra{margin-top:7px;font-size:12px}
+.sqdetail{padding:10px 12px}
+@media(max-width:560px){.bigava{width:52px;height:52px}.bighead{gap:10px}.bighead .bigname{font-size:16px}}
 </style></head><body><div class="wrap">
 <div class="topwrap"><header class="top">
 <button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button>
@@ -613,7 +650,7 @@ nav.tabs button.on{background:var(--card2);color:var(--accent)}
 <div id="viewBanner"></div>
 <div class="toolbar"><input class="search" id="boardSearch" placeholder="Search player…">
 <div class="chips" id="boardChips"></div>
-<button class="btn ghost small" id="resetBtn">Reset to Milo's order</button>
+<button class="btn ghost small" id="resetBtn">Reset order</button>
 <span class="status" id="saveStatus"></span></div>
 <div id="boardList"></div>
 </section>
@@ -720,6 +757,8 @@ function bigHead(name,team,meta){
  return `<div class="bighead">${avatarHtml(name,team,"ava bigava")}<div class="bigmain"><div class="bigname">${esc(name)}</div>${metaLine?`<div class="bigmeta">${metaLine}</div>`:""}${styles?`<div class="bigstyles">${styles}</div>`:""}</div></div>`;}
 function profLine(name){const b=profBits(name);return b.length?`<div class="profline">${b.join(" · ")}</div>`:"";}
 const bubbleYear={};
+const OWNER_FULL={"Bava kosam...":"Bava kosam antha"};
+const ownerFull=o=>OWNER_FULL[o]||o||"—";
 function bubbleTile(label,value,cls){return `<div class="bubble-tile${cls?" "+cls:""}"><small>${label}</small><b>${value}</b></div>`;}
 function boardBubbleLine(bp){
  if(!bp)return "";
@@ -741,7 +780,7 @@ function playerBubble(name,team,meta,opts){
     bubbleTile("SR",r.balls?Math.round(r.runs/r.balls*1000)/10:"—")+
     bubbleTile("4s / 6s",r.fours+" / "+r.sixes)+bubbleTile("Overs / Wkts",r.overs+" / "+r.wkts)+
     bubbleTile("Ct / St",r.ct+" / "+r.st)+bubbleTile("MOM",r.mom)+bubbleTile("Pick",r.pick??"—")+
-    bubbleTile("Owner",esc(r.owner||"—"),"wide")+"</div>";
+    bubbleTile("Owner",esc(ownerFull(r.owner)),"wide")+"</div>";
   }else h+=`<div class="bubble-empty">No ${yr} season stats.</div>`;
  }
  if(opts.extraTiles&&opts.extraTiles.length)h+=`<div class="bubble-grid" style="margin-top:8px">${opts.extraTiles.join("")}</div>`;
@@ -790,8 +829,8 @@ async function loadMyBoard(){
  try{const r=await fetch(API+"/boards/"+slug(me.u)); if(r.ok)remote=await r.json();}catch(e){}
  const lt=local?Date.parse(local.updated_at||0):0, rt=remote?Date.parse(remote.updated_at||0):0;
  const best=rt>=lt?remote:local;
- if(best&&best.order){order=sanitize(best.order);setStatus("Loaded your saved board"+(best.updated_at?" · "+timeLabel(best.updated_at):""));}
- else{order=miloOrder.slice();setStatus("Milo's board — drag to make it yours");}
+ if(best&&best.order){order=sanitize(best.order);setStatus("Your saved board"+(best.updated_at?" · "+timeLabel(best.updated_at):""));}
+ else{order=miloOrder.slice();setStatus("Milo's board");}
  viewing=null; renderBoard();}
 function timeLabel(iso){const d=new Date(iso);return d.toLocaleDateString([],{month:"short",day:"numeric"})+" "+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}
 function setStatus(msg,err){const el=$("#saveStatus");el.textContent=msg;el.classList.toggle("err",!!err);}
@@ -847,9 +886,7 @@ function renderBoard(){
     <div class="st"><small>${p.role} rank</small><b>${p.role_rank}</b></div>
    </div>
    <div class="detail">${playerBubble(p.name,p.team,esc(p.role+" · "+teamLabel),{board:p,extra:[
-    `Value over replacement <b>${p.vorp>0?"+":""}${p.vorp}</b>`,`Round <b>${p.round}</b>`,`XI <b>${p.xi}</b>`,
     p.os?"Overseas":"",
-    Math.abs(p.prior_delta||0)>=60?`Career prior <b>${p.prior_delta>0?"↑ +":"↓ "}${p.prior_delta}</b>`:"",
     p.dual?"Role TBC":"",
     draftPicks[p.name]?`Drafted <b>${esc(draftPicks[p.name].join(" · "))}</b>`:""
    ].filter(Boolean).join(" · ")})}</div>`;
@@ -915,11 +952,11 @@ function renderStats(){
  const cols=[["rank","#"],["name","Player"],["total","Pts"],["season_avg","AVG"],["games","Games"],["runs","Runs"],["wkts","Wkts"],["fours","4s"],["sixes","6s"],["ct","Ct"],["mom","MOM"],["pick","Pick"],["owner","Owner"]];
  const ccls=k=>"c-"+k.replace("_","-");
  $("#statTable").innerHTML="<thead><tr>"+cols.map(([k,l])=>`<th data-k="${k}" class="${ccls(k)}${k==="name"||k==="owner"?" l":""}" style="cursor:pointer" title="Sort by ${l}">${l}${statSort.k===k?(statSort.dir<0?" ↓":" ↑"):""}</th>`).join("")+"</tr></thead><tbody>"+
- rows.map((r,i)=>`<tr class="prow" data-name="${esc(r.name)}"><td class="c-rank">${i+1}</td><td class="l c-name"><div class="namecell pname${statExpanded===r.name?" open":""}" data-name="${esc(r.name)}">${avatarHtml(r.name,r.ipl,"statava")}<div class="nametext"><span class="nm">${esc(r.name)}<span class="chev">▾</span></span>
+ rows.map((r,i)=>`<tr class="prow${statExpanded===r.name?" open":""}" data-name="${esc(r.name)}"><td class="c-rank">${i+1}</td><td class="l c-name"><div class="namecell pname${statExpanded===r.name?" open":""}" data-name="${esc(r.name)}">${avatarHtml(r.name,r.ipl,"statava")}<div class="nametext"><span class="nm">${esc(r.name)}<span class="chev">▾</span></span>
   <div class="sub" style="color:var(--muted);font-size:12px">${r.role?`<span class="rdot rdot-${r.role}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px"></span><span class="role role-${r.role}" style="font-weight:800">${r.role}</span> · `:""}${esc(r.ipl)}</div></div></div></td>
   <td class="c-total"><b>${r.total}</b></td><td class="avg c-season-avg"><b>${r.season_avg??"—"}</b></td><td class="c-games">${r.games??"—"}</td>
   <td class="c-runs">${r.runs}</td><td class="c-wkts">${r.wkts}</td><td class="c-fours">${r.fours}</td><td class="c-sixes">${r.sixes}</td>
-  <td class="c-ct">${r.ct}</td><td class="c-mom">${r.mom}</td><td class="c-pick">${r.pick??"—"}</td><td class="l c-owner">${esc(r.owner||"—")}</td></tr>`+
+  <td class="c-ct">${r.ct}</td><td class="c-mom">${r.mom}</td><td class="c-pick">${r.pick??"—"}</td><td class="l c-owner">${esc(ownerFull(r.owner))}</td></tr>`+
   (statExpanded===r.name?`<tr class="pdetail"><td colspan="${cols.length}"><div class="panim">${seasonPanel(r.name)}</div></td></tr>`:"")).join("")+"</tbody>";
  $$("#statTable th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;
    if(statSort.k===k)statSort.dir*=-1;else statSort={k,dir:k==="name"||k==="owner"?1:-1};renderStats();});
