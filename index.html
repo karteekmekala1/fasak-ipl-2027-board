@@ -794,6 +794,16 @@ section.tab>h2.sec:first-child{margin-top:2px}
  #boardTable th.c-bname,#boardTable td.c-bname{width:176px;min-width:176px;max-width:176px}
  #boardTable th,#boardTable td{padding:10px 4px}
 }
+
+/* squads sticky controls Dec 18 */
+.squadsticky{position:sticky;top:var(--topbar-h,64px);z-index:90;background:var(--bg);
+ margin:0 -12px;padding:8px 12px;border-bottom:1px solid var(--line);
+ box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.squadsticky .toolbar{margin:0}
+.squadsticky .toolbar+.toolbar{margin-top:7px}
+.squadsticky .search{padding:9px 15px}
+.squadsticky .chip{padding:6px 13px}
+#squadGrid{margin-top:12px}
 </style></head><body><div class="wrap">
 <div class="topwrap"><header class="top">
 <button id="menuBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false">☰</button>
@@ -837,10 +847,11 @@ section.tab>h2.sec:first-child{margin-top:2px}
 
 <section class="tab" id="tab-squads">
 <h2 class="sec">IPL squads</h2>
+<div class="squadzone"><div class="squadsticky" id="squadSticky">
 <div class="toolbar statbar"><input class="search" id="squadSearch" placeholder="Search player…">
 <button class="sortbtn" id="squadSortBtn" aria-haspopup="dialog">SORT BY TEAM ⌄</button></div>
-<div class="toolbar statbar"><div class="chips" id="squadChips"></div></div>
-<div class="kgrid" id="squadGrid"></div>
+<div class="toolbar statbar"><div class="chips" id="squadChips"></div></div></div>
+<div class="kgrid" id="squadGrid"></div></div>
 <h2 class="sec">Biggest auction buys</h2><div class="card" id="auctionPool"></div>
 <h2 class="sec">Unavailable in 2027</h2><div class="card" id="unavail"></div>
 </section>
@@ -989,8 +1000,10 @@ function showTab(t){document.querySelector(`nav.tabs button[data-tab="${t}"]`).c
 const ALIASES={"karthikvepuri":"Karthik V","karthik vepuri":"Karthik V","karthikv":"Karthik V","raja shekar reddy erri":"Raja","raja erri":"Raja","karteek mekala":"karteek"};
 function findMember(name){const n=name.trim().toLowerCase(); if(ALIASES[n])return DATA.members.find(m=>m.u===ALIASES[n]);
  return DATA.members.find(m=>m.u.toLowerCase()===n);}
+function syncTopbar(){const t=document.querySelector(".topwrap");if(t)document.documentElement.style.setProperty("--topbar-h",t.offsetHeight+"px");}
+window.addEventListener("resize",syncTopbar);
 function setMe(m){me=m;$("#whoBox").style.display=m?"flex":"none";$("#whoRow").classList.toggle("on",!!m);if(m)$("#whoName").textContent=m.u;
- $("#loginOverlay").classList.remove("on");}
+ $("#loginOverlay").classList.remove("on");syncTopbar();}
 async function login(name){
  const m=findMember(name);
  if(!m){$("#loginErr").textContent="That name isn't in the league. Check spelling, or continue as guest.";return;}
@@ -1035,7 +1048,7 @@ function roleChips(el,set,cb){el.innerHTML="";["ALL","WK","BAT","AR","BOWL"].for
  b.setAttribute("aria-pressed",it==="ALL"?!set.size:set.has(it));
  b.onclick=()=>{if(it==="ALL")set.clear();else set.has(it)?set.delete(it):set.add(it);cb();};
  el.appendChild(b);});}
-function renderBoardChips(){roleChips($("#boardChips"),boardRoles,()=>{renderBoardChips();renderBoard();});}
+function renderBoardChips(){roleChips($("#boardChips"),boardRoles,()=>{syncTopbar();renderBoardChips();renderBoard();});}
 function deltaHtml(id,rank){const d=miloRank[id]-rank;
  if(d>0)return `<span class="delta up">▲${d} vs Milo</span>`; if(d<0)return `<span class="delta down">▼${-d} vs Milo</span>`;
  return `<span class="delta flat">= Milo</span>`;}
