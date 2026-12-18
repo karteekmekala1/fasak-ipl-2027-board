@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- redeploy -->
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070d1f">
@@ -1284,6 +1283,7 @@ $("#themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="da
 const TAB_SECTIONS={home:["home"],stats:["stats"],board:["board"],mock:["mock"],
  squads:["squads"],history:["draft","past"],chat:["chat"],draft:["history"],past:["history"]};
 function showTab(t){
+ if(!TAB_SECTIONS[t])t="home";
  const nav=(t==="draft"||t==="past")?"history":t;
  const secs=TAB_SECTIONS[nav]||[nav];
  $$("nav.tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab===nav));
@@ -2091,7 +2091,7 @@ function renderHome(){
    </div>
   </div>
  </div>`;
- $$("#homeBody [data-home-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+ $$("#homeBody [data-home-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.homeTab));
  $$("#homeBody [data-home-player]").forEach(b=>b.onclick=()=>{
   const p=(DATA.board||[]).find(x=>x.name===b.dataset.homePlayer);
   if(p)openPlayerModal(p.name,p.team,`${p.role} · ${p.team}`,{board:p});});}
