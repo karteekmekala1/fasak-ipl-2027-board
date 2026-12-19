@@ -1617,8 +1617,8 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
  .room-mboard .room-cell{min-height:62px;padding:2px}
  .room-mboard .room-pick{min-height:58px;height:100%;padding:4px 4px 12px 5px;align-items:flex-start;border-radius:6px}
  .room-mboard .room-pick .pn{font-size:11px;line-height:1.12;font-weight:700}
- .room-mboard .room-pick .pn.long{font-size:10px}
- .room-mboard .room-pick .pn.xlong{font-size:9px}
+ .room-mboard .room-pick .pn.long{font-size:9.3px;overflow-wrap:normal;word-break:normal}
+ .room-mboard .room-pick .pn.xlong{font-size:8.6px;overflow-wrap:normal;word-break:normal}
  .room-mboard .room-pick .pm{font-size:8.8px;margin-top:2px;white-space:normal;line-height:1.1}
  .room-mboard .room-pick .pkno{top:auto;bottom:3px;right:5px;font-size:8.5px}
  .room-mboard .room-cell.empty{font-size:9.5px;padding:5px}
@@ -1645,6 +1645,21 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
  .room-table th.c-rk,.room-table td.c-rk{width:32px}
  .room-table th.c-draft,.room-table td.c-draft{width:56px}
 }
+
+/* Home year selector + Your Board at bottom */
+.home-stand-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.home-stand-head .home-h{margin:0}
+.home-years{display:flex;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px;flex:0 0 auto}
+.home-years button{border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer}
+.home-years button.on{background:var(--accent);color:var(--accent-ink)}
+.home-yourboard{margin-top:12px}
+.home-status{grid-template-columns:1fr 1fr}
+@media(max-width:700px){.home-years button{padding:6px 10px;font-size:12.5px}.home-status{grid-template-columns:1fr 1fr}.home-status .home-card:last-child{grid-column:auto}}
+/* pick cards uniform: name fills, role team pinned bottom line */
+.room-pick,.mock-pick{align-items:stretch}
+.room-pick .pinfo,.mock-pick .pinfo{display:flex;flex-direction:column;min-height:100%}
+.room-pick .pn,.mock-pick .pn{flex:0 1 auto}
+.room-pick .pm,.mock-pick .pm{margin-top:auto;padding-top:3px;white-space:nowrap}
 </style>
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
 <div class="topwrap"><header class="top">
@@ -2827,16 +2842,19 @@ mockRenderSpots();
 
 
 /* league home */
+let homeYear="2026";
 function renderHome(){
- const y=(DATA.past||{})["2026"]||{},st=y.standings||[];
- const fin=(y.playoffs||[]).find(m=>typeof m==="object"&&m.match==="Final");
+ const y26=(DATA.past||{})["2026"]||{};
+ const fin=(y26.playoffs||[]).find(m=>typeof m==="object"&&m.match==="Final");
+ const y=(DATA.past||{})[homeYear]||{},st=y.standings||[];
  const tag=x=>x.manager===y.champion?'<span class="home-tag">Champion</span>'
-  :x.rank===2?'<span class="home-tag grey">Runner up</span>'
-  :x.manager==="karteek"?'<span class="home-tag grey">Most pts</span>'
-  :x.rank<=4?'<span class="home-tag grey">Playoffs</span>':"";
+  :plTrophy(x.manager,y,x.rank)?""
+  :homeYear==="2026"&&x.manager==="karteek"?'<span class="home-tag grey">Most pts</span>'
+  :homeYear!=="2024"&&x.rank<=4?'<span class="home-tag grey">Playoffs</span>':"";
  const rows=st.map(x=>`<tr><td class="num" style="text-align:left;color:var(--muted);font-weight:800">${x.rank}</td>
-  <td><span class="home-av">${esc(x.manager[0].toUpperCase())}</span><b>${esc(x.manager)}</b> <span class="team" style="color:var(--muted);font-size:12px">${esc(x.team)}</span></td>
-  <td class="num">${x.w}-${x.l}${x.tie?"-"+x.tie:""}</td><td class="num">${tag(x)}</td></tr>`).join("");
+  <td><span class="home-av">${esc(x.manager[0].toUpperCase())}</span><b>${esc(x.manager)}</b>${plTrophy(x.manager,y,x.rank)} ${x.team?`<span class="team" style="color:var(--muted);font-size:12px">${esc(x.team)}</span>`:""}</td>
+  <td class="num">${homeYear==="2024"?fmtN(x.points):`${x.w}-${x.l}${x.tie?"-"+x.tie:""}`}</td><td class="num">${tag(x)}</td></tr>`).join("");
+ const years=["2026","2025","2024"].map(yr=>`<button type="button" class="${yr===homeYear?"on":""}" data-home-year="${yr}" aria-pressed="${yr===homeYear}">${yr}</button>`).join("");
  const newsTeaser=((DATA.news||{}).items||[]).slice(0,3).map(n=>newsCardHtml(n,true)).join("");
  const top=(DATA.board||[]).slice(0,5).map((p,i)=>`<button class="home-row" data-home-player="${esc(p.name)}">
   <span class="main"><span class="rk">${i+1}</span><span class="nm">${esc(p.name)}</span>
@@ -2849,16 +2867,13 @@ function renderHome(){
   <div class="home-card"><div class="lab">Draft status</div><div class="big">${typeof roomState!=="undefined"&&roomState?(roomState.status==="live"?"Draft live":roomState.status==="paused"?"Draft paused":roomState.status==="complete"?"Draft complete":"Lobby open"):"Not scheduled"}</div>
   <div class="sub2">${typeof roomState!=="undefined"&&roomState?(roomState.status==="lobby"?"Order set, mark ready in the lobby":roomState.picks.length+" of 130 picks in"):"Order TBD by commissioner"}</div>
   <button class="btn small" data-home-tab="room">Draft room</button> <button class="btn ghost small" data-home-tab="mock">Mock draft</button></div>
-  <div class="home-card"><div class="lab">Defending champion</div><div class="big">${esc(y.champion||"Harsha")}</div>
+  <div class="home-card"><div class="lab">Defending champion</div><div class="big">${esc(y26.champion||"Harsha")}</div>
   <div class="sub2">${fin?`Beat ${esc(fin.loser)} in 2026 final`:"2026 champion"}</div>
   <button class="btn ghost small" data-home-tab="past">Past leagues</button></div>
-  <div class="home-card"><div class="lab">Your board</div><div class="big" id="homeWho">${me?esc(me.u):"Login"}</div>
-  <div class="sub2">Saved order and tiers ready</div>
-  <button class="btn ghost small" data-home-tab="board">Open board</button></div>
  </div>
  <div class="home-cols">
-  <div class="home-card"><div class="home-h">2026 standings</div>
-  <table class="home-table"><tr><th>#</th><th>Manager</th><th class="num">Record</th><th></th></tr>${rows}</table></div>
+  <div class="home-card"><div class="home-stand-head"><div class="home-h">${homeYear} standings</div><div class="home-years" role="group" aria-label="Standings year">${years}</div></div>
+  <table class="home-table"><tr><th>#</th><th>Manager</th><th class="num">${homeYear==="2024"?"Points":"Record"}</th><th></th></tr>${rows}</table></div>
   <div>
    <div class="home-card" style="margin-bottom:12px"><div class="home-h">Top of the board</div>${top}</div>
    <div class="home-card" style="margin-bottom:12px"><div class="home-h">Latest IPL news</div><div class="home-news-grid">${newsTeaser}</div>
@@ -2870,7 +2885,11 @@ function renderHome(){
     <button class="home-row" data-home-tab="drafthist"><span class="nm">Draft history</span><span class="meta">2024 to 2026</span></button>
    </div>
   </div>
- </div>`;
+ </div>
+ <div class="home-card home-yourboard"><div class="lab">Your board</div><div class="big" id="homeWho">${me?esc(me.u):"Login"}</div>
+  <div class="sub2">Saved order and tiers ready</div>
+  <button class="btn ghost small" data-home-tab="board">Open board</button></div>`;
+ $$("#homeBody [data-home-year]").forEach(b=>b.onclick=()=>{homeYear=b.dataset.homeYear;renderHome();});
  $$("#homeBody [data-home-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.homeTab));
  bindNewsCards("#homeBody");
  $$("#homeBody [data-home-player]").forEach(b=>b.onclick=()=>{
