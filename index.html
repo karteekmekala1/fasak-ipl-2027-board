@@ -1567,6 +1567,84 @@ header.top h1{text-align:center}
  .room-lower-m{display:block}
  .room-lower-m .room-sidecard{display:none}
 }
+
+/* ===== Dec 18 21:07 fixes: menu, board type, compact draft room ===== */
+nav.tabs button{font-size:14.5px;font-weight:680;letter-spacing:.1px}
+nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-1px}
+.subnav button{font-size:13.5px;font-weight:680}
+.who-chev{font-size:12px}
+@media(max-width:760px){
+ nav.tabs button{font-size:14px;padding:11px 2px 9px}
+ .subnav button{font-size:13.25px;padding:10px 4px 8px}
+ nav.tabs button .chev{font-size:13px}
+}
+/* Draft Board type matches Stats exactly */
+#boardTable{font-size:12.5px;font-weight:600}
+#boardTable th,#boardTable td{padding-top:7px;padding-bottom:7px}
+#boardTable thead th{font-size:9.5px;letter-spacing:.5px;font-weight:800}
+#boardTable .nm{font-size:13px;font-weight:700;letter-spacing:-.1px;line-height:1.25}
+#boardTable .bproj{font-size:12.5px;font-weight:700}
+#boardTable .bava{width:32px;height:32px;min-width:32px}
+/* pick names fill their box, wrap and shrink, never clip */
+.room-pick .pinfo,.mock-pick .pinfo{min-width:0;flex:1}
+.room-pick .pn,.mock-pick .pn{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:break-word;hyphens:auto;display:block;-webkit-line-clamp:unset}
+.room-pick .pn.long,.mock-pick .pn.long{font-size:10.5px;line-height:1.08}
+.room-pick .pn.xlong,.mock-pick .pn.xlong{font-size:9.5px;line-height:1.05}
+.room-cell,.mock-cell{display:flex}
+.room-pick,.mock-pick{flex:1;width:100%}
+/* Players pool: Rank / Proj / 2026, sortable sticky header */
+.room-pooltools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.room-pooltools::-webkit-scrollbar{display:none}
+.room-pooltools .search{flex:1 1 150px;min-width:130px}
+.room-pooltools .chips{flex:0 0 auto;flex-wrap:nowrap}
+.room-table thead th{position:sticky;top:0;z-index:4}
+.room-table th.sortable{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.room-table th.sortable:hover,.room-table th.sortable.on{color:var(--accent)}
+.room-table th .sarrow{display:inline-block;margin-left:3px;font-size:9px;color:var(--accent)}
+.room-table th.c-rk,.room-table td.c-rk{width:38px;text-align:center}
+.room-table th.c-num,.room-table td.c-num{width:58px}
+.room-table th.c-act,.room-table td.c-act{width:34px;padding-left:2px;padding-right:2px}
+.room-table th.c-draft,.room-table td.c-draft{width:62px;padding-left:2px;padding-right:6px}
+@media(max-width:760px){
+ /* sticky banner: fixed in layout, board + sheet move under it */
+ .room-mbanner{flex:0 0 auto;position:sticky;top:0;z-index:65;background:var(--rm-panel);transform:translateZ(0);will-change:transform;box-shadow:0 1px 0 var(--rm-line)}
+ .room-mtop,.room-mstatus{position:static}
+ .room-mboard{position:relative;z-index:1}
+ .room-sheet{z-index:70}
+ /* compact Sleeper board: ~5 columns visible on a phone */
+ .room-mboard .room-board{min-width:740px;grid-template-columns:repeat(10,74px)}
+ .room-mboard .room-mgr{padding:6px 2px;font-size:10.5px}
+ .room-mboard .room-cell{min-height:62px;padding:2px}
+ .room-mboard .room-pick{min-height:58px;height:100%;padding:4px 4px 12px 5px;align-items:flex-start;border-radius:6px}
+ .room-mboard .room-pick .pn{font-size:11px;line-height:1.12;font-weight:700}
+ .room-mboard .room-pick .pn.long{font-size:10px}
+ .room-mboard .room-pick .pn.xlong{font-size:9px}
+ .room-mboard .room-pick .pm{font-size:8.8px;margin-top:2px;white-space:normal;line-height:1.1}
+ .room-mboard .room-pick .pkno{top:auto;bottom:3px;right:5px;font-size:8.5px}
+ .room-mboard .room-cell.empty{font-size:9.5px;padding:5px}
+ /* sheet drag only from handle/tabs; content scroll never fights it */
+ .room-sheet-body{touch-action:pan-y}
+ .room-sheet-grab,.room-sheet-tabs{touch-action:none}
+ /* Players header sticks under pinned search/chips */
+ .room-sheet-body .room-pooltools{height:53px;box-sizing:border-box;padding:8px 10px}
+ .room-sheet-body .room-table thead th{top:53px}
+ .room-table{table-layout:fixed;width:100%;min-width:0!important}
+ .room-table th:nth-child(n),.room-table td:nth-child(n){display:table-cell}
+ .room-table th.c-num,.room-table td.c-num{width:46px}
+ .room-table th.c-act,.room-table td.c-act{width:28px}
+ .room-table th.c-draft,.room-table td.c-draft{width:52px}
+ .room-player .ava{width:26px;height:26px;flex:0 0 26px}
+ .room-player .nm{font-size:12.5px}
+ .room-table td{padding:6px 3px;font-size:12.5px;overflow:hidden}
+ .room-table th.c-act,.room-table td.c-act{width:30px}
+ .room-player{gap:6px}.room-player>div{min-width:0}
+ .room-player .nm{max-width:none;font-size:13px}
+ .room-player .meta{max-width:none}
+ .room-player .ava{width:29px;height:29px}
+ .room-table th.c-num,.room-table td.c-num{width:50px}
+ .room-table th.c-rk,.room-table td.c-rk{width:32px}
+ .room-table th.c-draft,.room-table td.c-draft{width:56px}
+}
 </style>
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
 <div class="topwrap"><header class="top">
@@ -2655,7 +2733,7 @@ function mockRenderBoard(){
   if(!pick){h+=`<div class="mock-cell empty${pickIdx===cur?" next":""}">${r}.${(pickIdx%10)+1}</div>`;continue;}
   const p=mockByName[pick.name];
   h+=`<div class="mock-cell"><div class="mock-pick role-${p.role}">${avatarHtml(p.name,p.team,"ava")}
-   <div class="pinfo"><div class="pn">${esc(mockShort(p.name))}</div><div class="pm"><b>${p.role}</b> · ${esc(p.team)}</div></div>
+   <div class="pinfo"><div class="${pickNameCls(p.name)}">${esc(mockShort(p.name))}</div><div class="pm"><b>${p.role}</b> · ${esc(p.team)}</div></div>
    <span class="pkno">${r}.${(pickIdx%10)+1}</span></div></div>`;}
  $("#mockBoard").innerHTML=h;
  const bw=$("#mockBoardWrap"),col=mockCurrentMgr()??mockSpot;
@@ -2671,8 +2749,8 @@ function mockRenderPool(){
    return `<tr class="${why?"blocked":""}"><td>${p.rank}</td>
    <td class="l"><div class="mock-player">${avatarHtml(p.name,p.team,"ava")}<div><div class="nm">${esc(p.name)}</div>
    <div class="meta"><span class="pos ${p.role}">${p.role}</span> ${esc(p.team)}${p.tier?" · "+esc(p.tier):""}${why?" · "+esc(why):""}</div></div></div></td>
-   <td><b>${p.proj}</b></td><td>${p.avg??"—"}</td><td>${p.games??"—"}</td><td>${p.pts26??"—"}</td>
-   <td><button class="starbtn${mockQueue.includes(p.name)?" on":""}" data-q="${esc(p.name)}" ${complete?"disabled":""} aria-label="Queue ${esc(p.name)}">★</button></td>
+   <td class="c-num"><b>${p.proj}</b></td><td class="c-num">${p.pts26??"—"}</td>
+   <td class="c-act"><button class="starbtn${mockQueue.includes(p.name)?" on":""}" data-q="${esc(p.name)}" ${complete?"disabled":""} aria-label="Queue ${esc(p.name)}">★</button></td>
    <td><button class="draftbtn" data-draft="${esc(p.name)}" ${can?"":"disabled"} title="${esc(complete?"Draft complete":why||(mockIsUserTurn()?"":"Not your pick"))}">${complete?"Done":"Draft"}</button></td></tr>`;}).join("");
  $$("#mockPool [data-q]").forEach(b=>b.onclick=()=>{const n=b.dataset.q;
   mockQueue=mockQueue.includes(n)?mockQueue.filter(x=>x!==n):[...mockQueue,n];mockRenderPool();mockRenderSide();});
@@ -2980,7 +3058,7 @@ document.addEventListener("visibilitychange",()=>{if(me&&!document.hidden)fetchC
    the second writer re-reads, sees the player gone / turn moved, and aborts.
    It is casual-league grade (no server transaction); commissioner undo is
    the backstop. Queues sync per manager so timer auto-pick can use them. */
-let roomState=null,roomRole="ALL",roomSide="queue",roomMtab="players",roomTeamView=null;
+let roomState=null,roomRole="ALL",roomSide="queue",roomMtab="players",roomTeamView=null,roomSort={key:"rank",dir:1};
 let roomSheetSnap="half",roomCommOpen=false,roomScrollMem={},roomLastPickCount=-1,roomSheetDragged=false;
 const roomIsMobile=()=>window.matchMedia("(max-width:760px)").matches;
 let roomQueue=[];try{roomQueue=JSON.parse(localStorage.getItem("fasakipl-room-queue")||"[]");}catch(e){roomQueue=[];}
@@ -3153,6 +3231,7 @@ function roomLobbyHtml(st){
  <div class="room-btns"><button class="btn small" id="roomReadyBtn">${mine?"Not ready":"I'm ready"}</button>
  <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div></div>
  ${roomCommBar(st)}`;}
+function pickNameCls(n){const l=mockShort(n).length;return l>20?"pn xlong":l>14?"pn long":"pn";}
 function roomBoardHtml(st){
  const cur=st.picks.length,on=roomOnClock(st);
  let h=st.order.map((m,i)=>`<div class="room-mgr${me&&m===me.u?" me":""}${on===m?" onclock":""}">${esc(m)}${me&&m===me.u?" (you)":""}</div>`).join("");
@@ -3161,27 +3240,33 @@ function roomBoardHtml(st){
   if(!pick){h+=`<div class="room-cell empty${idx===cur&&st.status!=="complete"?" next":""}">${r}.${(idx%10)+1}</div>`;continue;}
   const p=mockByName[pick.name];if(!p){h+=`<div class="room-cell empty">${esc(pick.name)}</div>`;continue;}
   h+=`<div class="room-cell"><div class="room-pick role-${p.role}">${avatarHtml(p.name,p.team,"ava")}
-   <div style="min-width:0"><div class="pn">${esc(mockShort(p.name))}</div><div class="pm"><b>${p.role}</b> · ${esc(p.team)}</div></div>
+   <div class="pinfo"><div class="${pickNameCls(p.name)}">${esc(mockShort(p.name))}</div><div class="pm"><b>${p.role}</b> · ${esc(p.team)}</div></div>
    <span class="pkno">${r}.${(idx%10)+1}</span></div></div>`;}
  return `<div class="room-boardwrap" id="roomBoardWrap"><div class="room-board">${h}</div></div>`;}
 function roomPoolHtml(st){
  const drafted=new Set(st.picks.map(x=>x.name));
  const myTurn=st.status==="live"&&me&&roomOnClock(st)===me.u;
  const round=roomRoundOf(Math.min(st.picks.length,129));
- const rows=mockPool.filter(p=>!drafted.has(p.name)&&(roomRole==="ALL"||p.role===roomRole)).slice(0,220);
+ const _sk=roomSort.key,_sd=roomSort.dir;
+ const rows=mockPool.filter(p=>!drafted.has(p.name)&&(roomRole==="ALL"||p.role===roomRole))
+  .slice().sort((a,b)=>{const av=a[_sk],bv=b[_sk];
+   if(av==null&&bv==null)return a.rank-b.rank;
+   if(av==null)return 1;if(bv==null)return -1;
+   return (av-bv)*_sd||a.rank-b.rank;}).slice(0,220);
+ const _th=(k,l,cls)=>`<th class="${cls||""} sortable${_sk===k?" on":""}" data-room-sort="${k}" role="button" tabindex="0" aria-sort="${_sk===k?(_sd===1?"ascending":"descending"):"none"}" title="Sort by ${l}">${l}${_sk===k?`<span class="sarrow">${_sd===1?"▲":"▼"}</span>`:""}</th>`;
  return `<div class="room-card room-poolcard"><div class="room-pooltools">
  <input class="search" id="roomSearch" placeholder="Find player…" autocomplete="off">
  <div class="chips" id="roomChips">${["ALL",...MOCK_ROLES].map(r=>`<button class="chip${r===roomRole?" on":""}" data-room-role="${r}">${r}</button>`).join("")}</div></div>
  <div class="room-tablewrap"><table class="room-table" id="roomPool">
- <tr><th>RK</th><th class="l">PLAYER</th><th>PROJ</th><th>AVG</th><th>GMS</th><th>2026</th><th></th><th></th></tr>
+ <thead><tr>${_th("rank","RK","c-rk")}<th class="l">PLAYER</th>${_th("proj","PROJ","c-num")}${_th("pts26","2026","c-num")}<th class="c-act"></th><th class="c-draft"></th></tr></thead><tbody>
  ${rows.map(p=>{const why=me?roomLegal(st,p,me.u,round):"";
-   return `<tr class="${why?"blocked":""}" data-room-row="${esc(p.name.toLowerCase())} ${esc(p.team.toLowerCase())}"><td>${p.rank}</td>
+   return `<tr class="${why?"blocked":""}" data-room-row="${esc(p.name.toLowerCase())} ${esc(p.team.toLowerCase())}"><td class="c-rk">${p.rank}</td>
    <td class="l"><div class="room-player">${avatarHtml(p.name,p.team,"ava")}<div><div class="nm">${esc(p.name)}</div>
    <div class="meta"><span class="pos ${p.role}">${p.role}</span> ${esc(p.team)}${why?" · "+esc(why):""}</div></div></div></td>
-   <td><b>${p.proj}</b></td><td>${p.avg??"—"}</td><td>${p.games??"—"}</td><td>${p.pts26??"—"}</td>
-   <td><button class="starbtn${roomQueue.includes(p.name)?" on":""}" data-room-q="${esc(p.name)}" aria-label="Queue ${esc(p.name)}">★</button></td>
-   <td><button class="draftbtn" data-room-draft="${esc(p.name)}" ${myTurn&&!why?"":"disabled"} title="${esc(why||(myTurn?"":"Not your pick"))}">Draft</button></td></tr>`;}).join("")}
- </table></div></div>`;}
+   <td class="c-num"><b>${p.proj}</b></td><td class="c-num">${p.pts26??"—"}</td>
+   <td class="c-act"><button class="starbtn${roomQueue.includes(p.name)?" on":""}" data-room-q="${esc(p.name)}" aria-label="Queue ${esc(p.name)}">★</button></td>
+   <td class="c-draft"><button class="draftbtn" data-room-draft="${esc(p.name)}" ${myTurn&&!why?"":"disabled"} title="${esc(why||(myTurn?"":"Not your pick"))}">Draft</button></td></tr>`;}).join("")}
+ </tbody></table></div></div>`;}
 function roomSideHtml(st,bare){
  const drafted=new Set(st.picks.map(x=>x.name));
  const myTurn=st.status==="live"&&me&&roomOnClock(st)===me.u;
@@ -3248,7 +3333,7 @@ function roomMobileHtml(st){
  const unread=typeof chatUnread==="function"?chatUnread():0;
  const qn=roomQueue.filter(n=>!st.picks.some(x=>x.name===n)).length;
  const tabs=[["players","Players",0],["queue","Queue",qn],["team","Team",0],["chat","Chat",unread]];
- return `<div class="room-mtop">
+ return `<div class="room-mbanner"><div class="room-mtop">
   <button class="x" id="roomExitBtn" aria-label="Leave draft room">×</button>
   <div class="ttl"><b>${st.status==="complete"?"Draft complete":st.status==="paused"?"Draft paused":"Fasak IPL 27 Draft"}</b>
   <span>${st.status==="complete"?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall"}</span></div>
@@ -3258,7 +3343,7 @@ function roomMobileHtml(st){
  <div class="room-mstatus"><span>${st.status==="complete"?"Draft complete":on===(me&&me.u)?"You are on the clock":esc(on||"")+" is picking"}</span>
  <span class="muted">${myIdx>i?(myIdx-i)+" picks until you":myIdx===i?"Your pick":""}</span>
  <span class="first4">${me?MOCK_ROLES.map(r=>`<span class="${roomFirst4(st,me.u).includes(r)?"done":""}">${r}${roomFirst4(st,me.u).includes(r)?" ✓":""}</span>`).join(""):""}</span>
- <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div>
+ <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div></div>
  <div class="room-mboard" id="roomMBoard">${roomBoardHtml(st)}</div>
  <div class="room-sheet" id="roomSheet" data-snap="${roomSheetSnap}">
   <div class="room-sheet-grab" id="roomSheetGrab" role="button" aria-label="Drag to resize panel"><i></i></div>
@@ -3304,26 +3389,6 @@ function bindRoomSheet(){
  if(grab)grab.onclick=()=>{
   if(roomSheetDragged)return;
   roomSetSnap(roomSheetSnap==="min"?"half":roomSheetSnap==="half"?"full":"min");};
- // pull sheet down from content when scrolled to top (Sleeper chaining)
- const body=$("#roomSheetBody");
- if(body){
-  let ty=null,tx=null,active=false;
-  body.addEventListener("touchstart",e=>{
-   if(e.touches.length!==1)return;
-   if(e.target.closest("input,select,textarea"))return;
-   ty=e.touches[0].clientY;tx=e.touches[0].clientX;active=false;},{passive:true});
-  body.addEventListener("touchmove",e=>{
-   if(ty===null||e.touches.length!==1)return;
-   const y=e.touches[0].clientY,x=e.touches[0].clientX,dy=y-ty;
-   if(!active){
-    if(body.scrollTop<=0&&dy>10&&dy>Math.abs(x-tx)*1.4&&roomSheetSnap!=="min"){
-     active=true;startDrag(ty,tx,e.target);}
-    else if(dy<-6||Math.abs(x-tx)>18){ty=null;return;}
-    else return;}
-   e.preventDefault();moveDrag(y);},{passive:false});
-  const done=()=>{if(active)endDrag();ty=null;active=false;};
-  body.addEventListener("touchend",done,{passive:true});
-  body.addEventListener("touchcancel",done,{passive:true});}
  const exit=$("#roomExitBtn");if(exit)exit.onclick=()=>showTab("home");
  const gear=$("#roomGearBtn");if(gear)gear.onclick=()=>{roomCommOpen=true;renderRoom();};
  const wrap=$("#roomCommWrap");
@@ -3385,7 +3450,7 @@ function renderRoom(){
   else{const seat=roomSeatAt(Math.min(st.picks.length,129));
    const inner=bw.querySelector(".room-board");
    const w=inner?inner.scrollWidth:bw.scrollWidth;
-   bw.scrollLeft=Math.max(0,seat*(w/10)-bw.clientWidth/2+47);
+   bw.scrollLeft=Math.max(0,seat*(w/10)-bw.clientWidth/2+(w/20));
    if(roomScrollMem.board)bw.scrollTop=roomScrollMem.board.t;}}
  if(searchVal){const s=$("#roomSearch");if(s){s.value=searchVal;roomFilterPool(searchVal);
   if(searchFocus){s.focus({preventScroll:true});s.setSelectionRange(s.value.length,s.value.length);}}}}
@@ -3467,6 +3532,10 @@ function bindRoom(){
    if(st.status==="paused")st.pausedLeft=v?v*1000:null;
    roomAudit(st,"timer "+(v?v+"s":"off"));return true;});};
  $$("[data-room-role]").forEach(b=>b.onclick=()=>{roomRole=b.dataset.roomRole;renderRoom();});
+ $$("[data-room-sort]").forEach(h=>{const go=()=>{const k=h.dataset.roomSort;
+   if(roomSort.key===k)roomSort.dir*=-1;else roomSort={key:k,dir:k==="rank"?1:-1};
+   renderRoom();};
+  h.onclick=go;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
  const search=$("#roomSearch");
  if(search)search.addEventListener("input",()=>roomFilterPool(search.value));
  $$("[data-room-q]").forEach(b=>b.onclick=()=>{
@@ -3511,8 +3580,7 @@ window.__room={get state(){return roomState;},fetchRoom,writeRoom,renderRoom,set
  setQueue(q){roomQueue=q.slice();return roomSaveQueue();}};
 
 /* init */
-$("#foot").innerHTML=esc(DATA.meta.scoring)+"<br>"+esc(DATA.meta.as_of)+
- "<br>Stats: CricBattle Fasak IPL 26 / 25 final player rankings. Player profiles and headshots: ESPNcricinfo. Login: name + PIN, PIN stored hashed.";
+$("#foot").textContent="© 2026 Fasak IPL HQ. Private league use only.";
 renderBoardChips();renderBoard();renderStatControls();renderStats();
 renderDraftControls();renderDraft();renderSquads();renderPast();renderHome();renderChat();syncTopbar();
 const savedUser=localStorage.getItem("fasakipl-user");
