@@ -1514,6 +1514,59 @@ header.top h1{text-align:center}
  .room-table .draftbtn{padding:6px 8px;font-size:11.5px}
  .room-table .starbtn{padding:3px 2px}
 }
+
+/* ===== Draft room mobile: Sleeper sheet Dec 18 ===== */
+@media(max-width:760px){
+ body.room-immersive{overflow:hidden;overscroll-behavior:none}
+ body.room-immersive .topwrap,body.room-immersive #foot,body.room-immersive #chatDock{display:none!important}
+ #tab-room.on{position:fixed;inset:0;z-index:60;width:auto;left:0;transform:none;background:var(--rm-bg);display:flex;flex-direction:column;margin:0;padding:0}
+ #tab-room .room-head{display:none}
+ #roomBody{display:flex;flex-direction:column;flex:1;min-height:0}
+ .room-mtop{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 6px;background:var(--rm-panel);border-bottom:1px solid var(--rm-line)}
+ .room-mtop .x,.room-mtop .gear{width:36px;height:36px;flex:0 0 auto;border-radius:50%;background:var(--rm-panel2);border:1px solid var(--rm-line);color:var(--ink);font-size:17px;display:flex;align-items:center;justify-content:center}
+ .room-mtop .ttl{flex:1;min-width:0;text-align:center}
+ .room-mtop .ttl b{display:block;font-size:15px;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .room-mtop .ttl span{display:block;font-size:11px;color:var(--rm-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .room-mclock{text-align:right;min-width:52px}
+ .room-mclock .big{font-size:21px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+ .room-mclock .big.warn{color:#e8b84b}.room-mclock .big.danger{color:#e05f5f}
+ .room-mclock .lab{font-size:8.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--rm-muted)}
+ .room-mstatus{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:7px 12px;background:var(--rm-panel);border-bottom:1px solid var(--rm-line);font-size:12.5px;font-weight:680;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+ .room-mstatus::-webkit-scrollbar{display:none}
+ .room-mstatus .muted{color:var(--rm-muted);font-weight:560}
+ .room-mboard{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--rm-bg);padding-bottom:76px}
+ .room-mboard .room-boardwrap{display:block!important;border:0;border-radius:0;max-height:none;overflow:visible}
+ .room-mboard .room-board{min-width:940px;grid-template-columns:repeat(10,94px)}
+ .room-mboard .room-mgr{padding:6px 3px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .room-mboard .room-cell{min-height:46px;padding:3px}
+ .room-mboard .room-pick{min-height:40px;padding:4px 14px 4px 5px;gap:4px}
+ .room-mboard .room-pick .ava{display:none}
+ .room-mboard .room-pick .pn{font-size:10.5px}
+ .room-sheet{position:fixed;left:0;right:0;bottom:0;height:92dvh;z-index:70;background:color-mix(in srgb,var(--rm-panel) 96%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--rm-line);border-radius:18px 18px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.5);display:flex;flex-direction:column;will-change:transform;transition:transform .38s cubic-bezier(.32,.72,0,1)}
+ .room-sheet.dragging{transition:none}
+ .room-sheet-grab{flex:0 0 auto;padding:8px 0 2px;touch-action:none;cursor:grab}
+ .room-sheet-grab i{display:block;width:42px;height:5px;border-radius:3px;background:var(--rm-muted);opacity:.55;margin:0 auto}
+ .room-sheet-tabs{flex:0 0 auto;display:flex;border-bottom:1px solid var(--rm-line);touch-action:none}
+ .room-sheet-tabs button{flex:1;padding:11px 2px 10px;font-size:12px;font-weight:780;letter-spacing:.05em;text-transform:uppercase;color:var(--rm-muted);position:relative}
+ .room-sheet-tabs button.on{color:var(--ink)}
+ .room-sheet-tabs button.on:after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2.5px;border-radius:2px;background:var(--accent)}
+ .room-sheet-tabs .bdg{display:inline-flex;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#e05f5f;color:#fff;font-size:10px;font-weight:800;align-items:center;justify-content:center;vertical-align:2px;margin-left:3px}
+ .room-sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}
+ .room-sheet-body .room-card{border:0;border-radius:0;background:transparent}
+ .room-sheet-body .room-tablewrap{max-height:none;overflow:visible}
+ .room-sheet-body .room-side{max-height:none;overflow:visible}
+ .room-sheet-body .room-pooltools{position:sticky;top:0;z-index:3;background:var(--rm-panel)}
+ .room-chatpane{display:flex;flex-direction:column;min-height:100%}
+ .room-chatfeed{flex:1;padding:8px 12px}
+ .room-chatbar{position:sticky;bottom:0;display:flex;gap:8px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:var(--rm-panel);border-top:1px solid var(--rm-line)}
+ .room-chatbar input{flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid var(--rm-line);background:var(--rm-panel2);color:var(--ink);font-size:15px}
+ .room-commwrap{position:fixed;inset:0;z-index:80;background:rgba(2,6,16,.55);display:flex;align-items:flex-end}
+ .room-commwrap .room-panel{width:100%;margin:0;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ .room-mstatus .first4{display:inline-flex;gap:4px;flex:0 0 auto}
+ .room-mstatus #roomSync{display:none}
+ .room-lower-m{display:block}
+ .room-lower-m .room-sidecard{display:none}
+}
 </style>
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
 <div class="topwrap"><header class="top">
@@ -1821,7 +1874,7 @@ function doRefresh(){const b=$("#refreshBtn");if(b){b.classList.add("spinning");
 $("#refreshBtn").onclick=doRefresh;
 /* pull down to refresh: top of page only, never over modals/sheets/board drag */
 (function(){const ptr=$("#ptr"),txt=$("#ptrText");if(!ptr)return;let startX=0,startY=0,pull=0,tracking=false,active=false;
- function blocked(t){return document.body.classList.contains("board-dragging")||document.body.classList.contains("pmodal-open")||document.body.classList.contains("sheet-open")||document.querySelector(".pmodalwrap.on,.sheetwrap.on")||(t&&t.closest&&t.closest(".draghandle,.pmodal,.sheet,input,textarea,select"));}
+ function blocked(t){return document.body.classList.contains("room-immersive")||document.body.classList.contains("board-dragging")||document.body.classList.contains("pmodal-open")||document.body.classList.contains("sheet-open")||document.querySelector(".pmodalwrap.on,.sheetwrap.on")||(t&&t.closest&&t.closest(".draghandle,.pmodal,.sheet,input,textarea,select"));}
  function reset(){tracking=false;active=false;pull=0;ptr.classList.remove("show","ready");ptr.style.transform="translate(-50%,-64px)";txt.textContent="Pull to refresh";}
  document.addEventListener("touchstart",e=>{if(e.touches.length!==1||blocked(e.target))return;const ov=$("#loginOverlay");if(window.scrollY>0)return;if(document.body.classList.contains("locked")&&ov&&ov.scrollTop>0)return;const t=e.touches[0];if(t.clientY>260)return;startX=t.clientX;startY=t.clientY;pull=0;tracking=true;active=false;},{passive:true});
  document.addEventListener("touchmove",e=>{if(!tracking||e.touches.length!==1)return;const t=e.touches[0],dy=t.clientY-startY,dx=t.clientX-startX;
@@ -1863,8 +1916,8 @@ function showTab(t){
  const secs=nav==="history"?["history",histView]:(TAB_SECTIONS[nav]||[nav]);
  renderHistSeg();
  $$("section.tab").forEach(s=>s.classList.toggle("on",secs.includes(s.id.replace("tab-",""))));
- renderNav();
- window.scrollTo(0,0);syncTopbar();if(window.__chatDockReady)updateChatDock();if(nav==="room"&&typeof roomOnShow==="function")roomOnShow();}
+ renderNav();if(nav!=="room")document.body.classList.remove("room-immersive");
+ window.scrollTo(0,0);syncTopbar();if(window.__chatDockReady)updateChatDock();if(nav==="room"&&typeof roomOnShow==="function")roomOnShow();if(nav==="home"&&typeof renderHome==="function")renderHome();}
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{
  if(b.dataset.main){showTab(b.dataset.main);return;}
  openGroup=openGroup===b.dataset.group?null:b.dataset.group;
@@ -2715,8 +2768,8 @@ function renderHome(){
  <div class="home-head"><div class="home-logo">F</div><div><h2>Fasak IPL 27</h2>
  <div class="muted">10 managers · snake draft · 13 rounds</div></div></div>
  <div class="home-status">
-  <div class="home-card"><div class="lab">Draft status</div><div class="big">Not scheduled</div>
-  <div class="sub2">Order TBD by commissioner</div>
+  <div class="home-card"><div class="lab">Draft status</div><div class="big">${typeof roomState!=="undefined"&&roomState?(roomState.status==="live"?"Draft live":roomState.status==="paused"?"Draft paused":roomState.status==="complete"?"Draft complete":"Lobby open"):"Not scheduled"}</div>
+  <div class="sub2">${typeof roomState!=="undefined"&&roomState?(roomState.status==="lobby"?"Order set, mark ready in the lobby":roomState.picks.length+" of 130 picks in"):"Order TBD by commissioner"}</div>
   <button class="btn small" data-home-tab="room">Draft room</button> <button class="btn ghost small" data-home-tab="mock">Mock draft</button></div>
   <div class="home-card"><div class="lab">Defending champion</div><div class="big">${esc(y.champion||"Harsha")}</div>
   <div class="sub2">${fin?`Beat ${esc(fin.loser)} in 2026 final`:"2026 champion"}</div>
@@ -2853,7 +2906,8 @@ function renderChat(){
  const _html=chatFeedHtml(isComm);
  feed.innerHTML=_html;
  const _df=$("#chatDockFeed");if(_df){const _near=_df.scrollHeight-_df.scrollTop-_df.clientHeight<90;_df.innerHTML=_html;if(_near||chatDockOpen)_df.scrollTop=_df.scrollHeight;}
- document.querySelectorAll("#chatFeed [data-del],#chatDockFeed [data-del]").forEach(b=>b.onclick=()=>deleteChat(b.dataset.del));
+ const _rf=$("#roomChatFeed");if(_rf){const _rb=_rf.closest(".room-sheet-body");const _near=!_rb||_rb.scrollHeight-_rb.scrollTop-_rb.clientHeight<140;_rf.innerHTML=_html;if(_near&&_rb)_rb.scrollTop=_rb.scrollHeight;}
+ document.querySelectorAll("#chatFeed [data-del],#chatDockFeed [data-del],#roomChatFeed [data-del]").forEach(b=>b.onclick=()=>deleteChat(b.dataset.del));
  updateChatDock();
  const inp=$("#chatInput"),send=$("#chatSend"),cl=$("#chatLoginBtn");
  if(inp){inp.placeholder=me?`Message as ${me.u}…`:"Login required";inp.disabled=!me;}
@@ -2927,6 +2981,8 @@ document.addEventListener("visibilitychange",()=>{if(me&&!document.hidden)fetchC
    It is casual-league grade (no server transaction); commissioner undo is
    the backstop. Queues sync per manager so timer auto-pick can use them. */
 let roomState=null,roomRole="ALL",roomSide="queue",roomMtab="players",roomTeamView=null;
+let roomSheetSnap="half",roomCommOpen=false,roomScrollMem={},roomLastPickCount=-1,roomSheetDragged=false;
+const roomIsMobile=()=>window.matchMedia("(max-width:760px)").matches;
 let roomQueue=[];try{roomQueue=JSON.parse(localStorage.getItem("fasakipl-room-queue")||"[]");}catch(e){roomQueue=[];}
 let roomBusy=false,roomAutoBusy=false,roomAutoKey="",roomSyncMsg="",roomPollN=0,roomPresence={},roomReady={};
 const roomIsComm=()=>!!(me&&me.u==="karteek");
@@ -2965,7 +3021,7 @@ async function fetchRoom(){
  if(d===undefined){roomSyncMsg="Sync failed, retrying…";roomRenderSync();return;}
  const changed=JSON.stringify(d)!==JSON.stringify(roomState);
  roomState=d;roomSyncMsg=d?"Live sync · updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"}):"";
- if(changed)renderRoom();else roomRenderSync();
+ if(changed){renderRoom();if(currentTab==="home"&&typeof renderHome==="function")renderHome();}else roomRenderSync();
  if(d&&d.status==="lobby")roomFetchReady();
  roomMaybeAuto();}
 async function writeRoom(mutator){
@@ -3061,6 +3117,9 @@ function roomClockText(){
 function roomRenderSync(){
  const [big,lab]=roomClockText();
  const b=$("#roomClockBig"),l=$("#roomClockLab");
+ const bm=$("#roomClockBigM"),lm=$("#roomClockLabM");
+ if(bm){bm.textContent=big;bm.className="big"+(big.endsWith("s")&&parseInt(big)<=10?" danger":big.endsWith("s")&&parseInt(big)<=20?" warn":"");}
+ if(lm)lm.textContent=lab;
  if(b){b.textContent=big;b.classList.toggle("warn",/^\d+s$/.test(big)&&parseInt(big)<=15&&parseInt(big)>5);
   b.classList.toggle("danger",/^\d+s$/.test(big)&&parseInt(big)<=5);}
  if(l)l.textContent=lab;
@@ -3123,7 +3182,7 @@ function roomPoolHtml(st){
    <td><button class="starbtn${roomQueue.includes(p.name)?" on":""}" data-room-q="${esc(p.name)}" aria-label="Queue ${esc(p.name)}">★</button></td>
    <td><button class="draftbtn" data-room-draft="${esc(p.name)}" ${myTurn&&!why?"":"disabled"} title="${esc(why||(myTurn?"":"Not your pick"))}">Draft</button></td></tr>`;}).join("")}
  </table></div></div>`;}
-function roomSideHtml(st){
+function roomSideHtml(st,bare){
  const drafted=new Set(st.picks.map(x=>x.name));
  const myTurn=st.status==="live"&&me&&roomOnClock(st)===me.u;
  const round=roomRoundOf(Math.min(st.picks.length,129));
@@ -3151,6 +3210,7 @@ function roomSideHtml(st){
    <span class="who">${esc(x.mgr)}</span></div>`;}).join("")
    :`<div class="room-empty">No picks yet</div>`;
  }
+ if(bare)return `<div class="room-side">${body}</div>`;
  return `<div class="room-card room-sidecard"><div class="room-sidetabs">
  ${[["queue","QUEUE"],["team","TEAM"],["log","LOG"]].map(([v,l])=>`<button data-room-side="${v}" class="${roomSide===v?"on":""}">${l}</button>`).join("")}
  </div><div class="room-side">${body}</div></div>`;}
@@ -3163,10 +3223,128 @@ function roomFinalHtml(st){
  <div class="total">Squad proj ${t.total} · Spot ${t.i+1}</div>
  ${t.r.map(p=>`<div class="room-qrow">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${esc(p.name)}</div>
  <div class="meta">${p.role} · ${esc(p.team)}</div></div><b>${p.proj}</b></div>`).join("")}</div>`).join("")}</div>`;}
+
+function roomSheetY(snap){
+ const H=window.innerHeight*0.92;
+ const vis=snap==="full"?H:snap==="min"?64:H*0.58;
+ return Math.max(0,H-vis);}
+function roomApplySheet(animate){
+ const sh=$("#roomSheet");if(!sh)return;
+ sh.classList.toggle("dragging",!animate);
+ sh.style.transform="translateY("+roomSheetY(roomSheetSnap)+"px)";
+ sh.dataset.snap=roomSheetSnap;}
+function roomSetSnap(snap){roomSheetSnap=snap;roomApplySheet(true);}
+function roomSheetPaneHtml(st){
+ if(roomMtab==="queue"){roomSide="queue";return roomSideHtml(st,true);}
+ if(roomMtab==="team"){roomSide="team";return roomSideHtml(st,true)+(st.status==="complete"?roomFinalHtml(st):"");}
+ if(roomMtab==="chat"){
+  return `<div class="room-chatpane"><div class="room-chatfeed" id="roomChatFeed">${chatFeedHtml(me&&me.u==="karteek")}</div>
+  <div class="room-chatbar"><input id="roomChatInput" placeholder="Message as ${esc(me?me.u:"")}…" autocomplete="off">
+  <button class="btn small" id="roomChatSend">Send</button></div></div>`;}
+ return roomPoolHtml(st);}
+function roomMobileHtml(st){
+ const on=roomOnClock(st),i=st.picks.length,round=roomRoundOf(Math.min(i,129));
+ const myIdx=me?roomNextIdxFor(me.u):-1;
+ const unread=typeof chatUnread==="function"?chatUnread():0;
+ const qn=roomQueue.filter(n=>!st.picks.some(x=>x.name===n)).length;
+ const tabs=[["players","Players",0],["queue","Queue",qn],["team","Team",0],["chat","Chat",unread]];
+ return `<div class="room-mtop">
+  <button class="x" id="roomExitBtn" aria-label="Leave draft room">×</button>
+  <div class="ttl"><b>${st.status==="complete"?"Draft complete":st.status==="paused"?"Draft paused":"Fasak IPL 27 Draft"}</b>
+  <span>${st.status==="complete"?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall"}</span></div>
+  <div class="room-mclock"><div class="big" id="roomClockBigM">—</div><div class="lab" id="roomClockLabM">On the clock</div></div>
+  ${roomIsComm()?`<button class="gear" id="roomGearBtn" aria-label="Commissioner controls">⚙</button>`:`<span style="width:36px"></span>`}
+ </div>
+ <div class="room-mstatus"><span>${st.status==="complete"?"Draft complete":on===(me&&me.u)?"You are on the clock":esc(on||"")+" is picking"}</span>
+ <span class="muted">${myIdx>i?(myIdx-i)+" picks until you":myIdx===i?"Your pick":""}</span>
+ <span class="first4">${me?MOCK_ROLES.map(r=>`<span class="${roomFirst4(st,me.u).includes(r)?"done":""}">${r}${roomFirst4(st,me.u).includes(r)?" ✓":""}</span>`).join(""):""}</span>
+ <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div>
+ <div class="room-mboard" id="roomMBoard">${roomBoardHtml(st)}</div>
+ <div class="room-sheet" id="roomSheet" data-snap="${roomSheetSnap}">
+  <div class="room-sheet-grab" id="roomSheetGrab" role="button" aria-label="Drag to resize panel"><i></i></div>
+  <div class="room-sheet-tabs" id="roomSheetTabs">${tabs.map(([v,l,n])=>`<button data-room-mtab="${v}" class="${roomMtab===v?"on":""}">${l}${n?`<span class="bdg">${n>99?"99+":n}</span>`:""}</button>`).join("")}</div>
+  <div class="room-sheet-body" id="roomSheetBody">${roomSheetPaneHtml(st)}</div>
+ </div>
+ ${roomCommOpen&&roomIsComm()?`<div class="room-commwrap" id="roomCommWrap">${roomCommBar(st)}</div>`:""}`;}
+function bindRoomSheet(){
+ const sh=$("#roomSheet");if(!sh)return;
+ roomApplySheet(false);
+ let drag=null;
+ const startDrag=(y,x,target)=>{
+  drag={y0:y,x0:x,base:roomSheetY(roomSheetSnap),cur:roomSheetY(roomSheetSnap),t0:Date.now(),moved:false,target};
+  sh.classList.add("dragging");};
+ const moveDrag=y=>{
+  if(!drag)return;
+  const dy=y-drag.y0;
+  if(Math.abs(dy)>6)drag.moved=true;
+  const H=window.innerHeight*0.92;
+  drag.cur=Math.min(H-64,Math.max(0,drag.base+dy));
+  sh.style.transform="translateY("+drag.cur+"px)";};
+ const endDrag=()=>{
+  if(!drag)return;
+  const dt=Math.max(1,Date.now()-drag.t0),vel=(drag.cur-drag.base)/dt; // px/ms, + = down
+  const wasMoved=drag.moved;drag=null;
+  roomSheetDragged=wasMoved;
+  if(wasMoved)setTimeout(()=>roomSheetDragged=false,350);
+  const snaps=["full","half","min"];
+  let best=snaps[0],bd=1e9;
+  snaps.forEach(sn=>{const d=Math.abs(roomSheetY(sn)-(drag?0:0)-0);});
+  // project with velocity, then nearest snap
+  const cur=parseFloat((sh.style.transform.match(/translateY\(([-\d.]+)px\)/)||[])[1]||roomSheetY(roomSheetSnap));
+  const proj=cur+vel*160;
+  snaps.forEach(sn=>{const d=Math.abs(roomSheetY(sn)-proj);if(d<bd){bd=d;best=sn;}});
+  roomSetSnap(best);};
+ const grab=$("#roomSheetGrab"),tabs=$("#roomSheetTabs");
+ [grab,tabs].forEach(el=>{
+  if(!el)return;
+  el.addEventListener("pointerdown",e=>{startDrag(e.clientY,e.clientX,e.target);el.setPointerCapture&&e.pointerId!==undefined&&el.setPointerCapture(e.pointerId);});
+  el.addEventListener("pointermove",e=>{if(drag)moveDrag(e.clientY);});
+  el.addEventListener("pointerup",endDrag);
+  el.addEventListener("pointercancel",endDrag);});
+ if(grab)grab.onclick=()=>{
+  if(roomSheetDragged)return;
+  roomSetSnap(roomSheetSnap==="min"?"half":roomSheetSnap==="half"?"full":"min");};
+ // pull sheet down from content when scrolled to top (Sleeper chaining)
+ const body=$("#roomSheetBody");
+ if(body){
+  let ty=null,tx=null,active=false;
+  body.addEventListener("touchstart",e=>{
+   if(e.touches.length!==1)return;
+   if(e.target.closest("input,select,textarea"))return;
+   ty=e.touches[0].clientY;tx=e.touches[0].clientX;active=false;},{passive:true});
+  body.addEventListener("touchmove",e=>{
+   if(ty===null||e.touches.length!==1)return;
+   const y=e.touches[0].clientY,x=e.touches[0].clientX,dy=y-ty;
+   if(!active){
+    if(body.scrollTop<=0&&dy>10&&dy>Math.abs(x-tx)*1.4&&roomSheetSnap!=="min"){
+     active=true;startDrag(ty,tx,e.target);}
+    else if(dy<-6||Math.abs(x-tx)>18){ty=null;return;}
+    else return;}
+   e.preventDefault();moveDrag(y);},{passive:false});
+  const done=()=>{if(active)endDrag();ty=null;active=false;};
+  body.addEventListener("touchend",done,{passive:true});
+  body.addEventListener("touchcancel",done,{passive:true});}
+ const exit=$("#roomExitBtn");if(exit)exit.onclick=()=>showTab("home");
+ const gear=$("#roomGearBtn");if(gear)gear.onclick=()=>{roomCommOpen=true;renderRoom();};
+ const wrap=$("#roomCommWrap");
+ if(wrap)wrap.addEventListener("click",e=>{if(e.target===wrap){roomCommOpen=false;renderRoom();}});
+ const cs=$("#roomChatSend"),ci=$("#roomChatInput");
+ if(cs&&ci){cs.onclick=()=>sendChat(ci);
+  ci.addEventListener("keydown",e=>{if(e.key==="Enter")sendChat(ci);});
+  ci.addEventListener("focus",()=>roomSetSnap("full"));}
+ if(roomMtab==="chat"&&typeof markChatSeen==="function")markChatSeen();
+}
 function renderRoom(){
  const body=$("#roomBody");if(!body)return;
  const searchEl=$("#roomSearch"),searchVal=searchEl?searchEl.value:"",searchFocus=document.activeElement===searchEl;
+ const _bw0=$("#roomMBoard")||$("#roomBoardWrap");
+ if(_bw0)roomScrollMem.board={l:_bw0.scrollLeft,t:_bw0.scrollTop};
+ const _sb0=$("#roomSheetBody");
+ if(_sb0)roomScrollMem["sheet:"+roomMtab]=_sb0.scrollTop;
  const st=roomState;
+ if(!["players","queue","team","chat"].includes(roomMtab))roomMtab="players";
+ const _immersive=!!(st&&st.status!=="lobby"&&roomIsMobile()&&currentTab==="room");
+ document.body.classList.toggle("room-immersive",_immersive);
  $("#tab-room").dataset.mtab=roomMtab;
  if(!st){
   body.innerHTML=`<div class="room-panel"><h3>No draft created yet</h3>
@@ -3174,13 +3352,15 @@ function renderRoom(){
   <div class="room-btns">${roomIsComm()?`<button class="btn small" id="roomCreateBtn">Create draft</button>`:`<span class="room-status">Waiting for commissioner to create the draft.</span>`}
   <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div></div>`;
  }else if(st.status==="lobby"){
-  body.innerHTML=roomLobbyHtml(st)+`<div class="room-lower">${roomPoolHtml(st)}${roomSideHtml(st)}</div>
-  <div class="room-mobiletabs">${[["players","Players"],["queue","Queue"],["team","Team"],["log","Log"]].map(([v,l])=>`<button data-room-mtab="${v}" class="${roomMtab===v?"on":""}">${l}</button>`).join("")}</div>`;
+  body.innerHTML=roomLobbyHtml(st)+(roomIsMobile()
+   ?`<div class="room-lower-m">${roomPoolHtml(st)}</div>`
+   :`<div class="room-lower">${roomPoolHtml(st)}${roomSideHtml(st)}</div>`);
  }else{
   const on=roomOnClock(st),i=st.picks.length,round=roomRoundOf(Math.min(i,129));
   const myIdx=me?roomNextIdxFor(me.u):-1;
   const f4=me?MOCK_ROLES.map(r=>`<span class="${roomFirst4(st,me.u).includes(r)?"done":""}">${r}${roomFirst4(st,me.u).includes(r)?" ✓":""}</span>`).join(""):"";
-  body.innerHTML=`
+  if(_immersive){body.innerHTML=roomMobileHtml(st);}
+  else body.innerHTML=`
   <div class="room-strip">${st.order.map((m,si)=>`<div class="room-seat${me&&m===me.u?" me":""}${on===m?" onclock":""}">
    ${avatarHtml(m,"","ava")}<div class="nm">${esc(m)}${me&&m===me.u?" (you)":""}</div>
    <div class="note">Spot ${si+1} · ${roomRoster(st,m).length}/13</div></div>`).join("")}</div>
@@ -3191,12 +3371,22 @@ function renderRoom(){
   ${roomFinalHtml(st)}
   <div class="room-lower">${roomPoolHtml(st)}${roomSideHtml(st)}</div>
   ${roomCommBar(st)}
-  <div class="room-mobiletabs">${[["players","Players"],["queue","Queue"],["team","Team"],["board","Board"],["log","Log"]].map(([v,l])=>`<button data-room-mtab="${v}" class="${roomMtab===v?"on":""}">${l}</button>`).join("")}</div>`;
+  `;
  }
- roomRenderSync();bindRoom();
- const bw=$("#roomBoardWrap");
- if(bw&&st&&st.order){const seat=roomSeatAt(Math.min(st.picks.length,129));
-  bw.scrollLeft=Math.max(0,seat*(bw.scrollWidth/10)-bw.clientWidth/2+60);}
+ roomRenderSync();bindRoom();bindRoomSheet();
+ const _sb=$("#roomSheetBody");
+ if(_sb&&roomScrollMem["sheet:"+roomMtab]!=null&&roomMtab!=="chat")_sb.scrollTop=roomScrollMem["sheet:"+roomMtab];
+ if(_sb&&roomMtab==="chat")_sb.scrollTop=_sb.scrollHeight;
+ const bw=$("#roomMBoard")||$("#roomBoardWrap");
+ if(bw&&st&&st.order){
+  const pickChanged=st.picks.length!==roomLastPickCount;
+  roomLastPickCount=st.picks.length;
+  if(roomScrollMem.board&&!pickChanged){bw.scrollLeft=roomScrollMem.board.l;bw.scrollTop=roomScrollMem.board.t;}
+  else{const seat=roomSeatAt(Math.min(st.picks.length,129));
+   const inner=bw.querySelector(".room-board");
+   const w=inner?inner.scrollWidth:bw.scrollWidth;
+   bw.scrollLeft=Math.max(0,seat*(w/10)-bw.clientWidth/2+47);
+   if(roomScrollMem.board)bw.scrollTop=roomScrollMem.board.t;}}
  if(searchVal){const s=$("#roomSearch");if(s){s.value=searchVal;roomFilterPool(searchVal);
   if(searchFocus){s.focus({preventScroll:true});s.setSelectionRange(s.value.length,s.value.length);}}}}
 function roomFilterPool(q){
@@ -3286,9 +3476,14 @@ function bindRoom(){
  $$("[data-room-draft]").forEach(b=>b.onclick=()=>roomMakePick(b.dataset.roomDraft));
  $$("[data-room-side]").forEach(b=>b.onclick=()=>{roomSide=b.dataset.roomSide;renderRoom();});
  $$("[data-room-mtab]").forEach(b=>b.onclick=()=>{
-  roomMtab=b.dataset.roomMtab;
-  if(["queue","team","log"].includes(roomMtab))roomSide=roomMtab;
-  renderRoom();window.scrollTo(0,0);});
+  if(roomSheetDragged)return;
+  const v=b.dataset.roomMtab;
+  if(v===roomMtab&&roomIsMobile()){
+   roomSetSnap(roomSheetSnap==="full"?"half":"full");return;}
+  roomMtab=v;
+  if(["queue","team"].includes(roomMtab))roomSide=roomMtab;
+  if(roomSheetSnap==="min")roomSheetSnap="half";
+  renderRoom();});
  const teamSel=$("#roomTeamSel");
  if(teamSel)teamSel.onchange=()=>{roomTeamView=teamSel.value;renderRoom();};
  const qVisible=()=>{const drafted=new Set((roomState?roomState.picks:[]).map(x=>x.name));
@@ -3308,7 +3503,11 @@ setInterval(()=>{if(!me||document.hidden)return;
   if(currentTab==="room"&&roomPollN%5===0){roomHeartbeat();
    roomFetchPresence().then(()=>{if(roomState&&roomState.status==="lobby")renderRoom();});}}},2000);
 setInterval(()=>{if(me&&!document.hidden){roomRenderSync();roomMaybeAuto();}},500);
-window.__room={get state(){return roomState;},fetchRoom,writeRoom,renderRoom,
+let _roomWasMobile=roomIsMobile();
+window.addEventListener("resize",()=>{const m=roomIsMobile();
+ if(m!==_roomWasMobile){_roomWasMobile=m;if(currentTab==="room")renderRoom();}
+ else if(m)roomApplySheet(false);});
+window.__room={get state(){return roomState;},fetchRoom,writeRoom,renderRoom,setSnap:roomSetSnap,get snap(){return roomSheetSnap;},
  setQueue(q){roomQueue=q.slice();return roomSaveQueue();}};
 
 /* init */
