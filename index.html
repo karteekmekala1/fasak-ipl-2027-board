@@ -1986,6 +1986,112 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
  .tm-row>.tm-mini{margin-left:auto}
  .tm-table td.l .tm-badge{display:block;width:fit-content;margin:2px 0 0}
 }
+
+/* ===== Banner / sub-banner brighten Dec 21: distinguishable, not overwhelming ===== */
+.topwrap{
+ background:linear-gradient(115deg,#132c57 0%,#0d1f42 46%,#0a2f3d 100%);
+ border-bottom:1px solid rgba(0,217,181,.34);
+ box-shadow:0 10px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07);
+ padding-left:18px;padding-right:18px}
+[data-theme=light] .topwrap{
+ background:linear-gradient(115deg,#ffffff 0%,#eaf3ff 52%,#e2f6f0 100%);
+ border-bottom:1px solid #b9d8e8;
+ box-shadow:0 10px 28px rgba(16,24,40,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+header.top{min-height:58px;padding:10px 0 8px}
+.brand-mark{width:41px;height:43px;flex-basis:41px;border-radius:10px}
+header.top h1{font-size:21px;font-weight:850;letter-spacing:-.35px}
+header.top h1 .hl{color:#2ee6c8}
+[data-theme=light] header.top h1 .hl{color:#008f76}
+.who-av{width:31px;height:31px;flex-basis:31px;background:rgba(0,217,181,.20);color:#5ff0d4;font-size:13px;border:1px solid rgba(0,217,181,.38)}
+[data-theme=light] .who-av{background:#d9f5ee;color:#007a64;border-color:#9fdccf}
+.who b{font-size:14px}
+#avatarBtn:hover{background:rgba(255,255,255,.08)}
+[data-theme=light] #avatarBtn:hover{background:rgba(16,24,40,.06)}
+nav.tabs{width:calc(100% + 36px);border-top:1px solid rgba(143,182,225,.24);background:linear-gradient(90deg,rgba(20,48,96,.42),rgba(0,107,92,.20) 58%,rgba(20,48,96,.30));margin:0 -18px;padding:0 18px}
+[data-theme=light] nav.tabs{border-top-color:#c8ddef;background:linear-gradient(90deg,rgba(219,234,254,.72),rgba(204,251,241,.62) 58%,rgba(219,234,254,.72))}
+nav.tabs button{padding:13px 8px 11px;font-size:15.5px;font-weight:740;color:#b8c9e4;letter-spacing:.05px}
+[data-theme=light] nav.tabs button{color:#52657d}
+nav.tabs button:hover{color:#fff;background:rgba(255,255,255,.07)}
+[data-theme=light] nav.tabs button:hover{color:#101828;background:rgba(255,255,255,.58)}
+nav.tabs button.on{color:#fff;background:linear-gradient(180deg,rgba(0,217,181,.18),rgba(0,217,181,.07));box-shadow:inset 0 -3px 0 #00d9b5}
+[data-theme=light] nav.tabs button.on{color:#073b34;background:linear-gradient(180deg,rgba(0,158,131,.16),rgba(0,158,131,.06));box-shadow:inset 0 -3px 0 #009e83}
+nav.tabs button .chev{font-size:13.5px;color:#7ee8d2;opacity:1}
+[data-theme=light] nav.tabs button .chev{color:#008f76}
+.subnav{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(143,182,225,.20);background:linear-gradient(90deg,rgba(10,31,66,.72),rgba(7,54,54,.58));margin:0 -18px;padding:0 18px}
+[data-theme=light] .subnav{border-top-color:#d3e3f1;background:linear-gradient(90deg,rgba(239,246,255,.92),rgba(236,253,245,.9))}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:1 0 auto;padding:11px 10px 9px;font-size:14.5px;font-weight:720;color:#a9bedd}
+[data-theme=light] .subnav button{color:#5b6f89}
+.subnav button:hover{color:#fff;background:rgba(255,255,255,.06)}
+[data-theme=light] .subnav button:hover{color:#101828;background:rgba(255,255,255,.65)}
+.subnav button.on{color:#5ff0d4;background:rgba(0,217,181,.13);box-shadow:inset 0 -3px 0 #00d9b5}
+[data-theme=light] .subnav button.on{color:#007a64;background:rgba(0,158,131,.12);box-shadow:inset 0 -3px 0 #009e83}
+html{scroll-padding-top:136px}section.tab,h2.sec{scroll-margin-top:136px}
+
+/* IPL 2027 internal banner + section/panel headers */
+.ipl27-head{margin:4px 0 12px;padding:13px 15px;border:1px solid rgba(0,217,181,.28);border-radius:15px;background:linear-gradient(115deg,#122a52 0%,#0d213f 55%,#0a3540 100%);box-shadow:0 8px 24px rgba(0,0,0,.24)}
+[data-theme=light] .ipl27-head{background:linear-gradient(115deg,#eff6ff,#ecfdf5);border-color:#b9d8e8;box-shadow:0 8px 22px rgba(16,24,40,.08)}
+.ipl27-head h2{font-size:22px}
+.ipl27-head .sub{font-size:13px;color:#a9bedd}
+[data-theme=light] .ipl27-head .sub{color:#5b6f89}
+.ipl27-tabs{border:1px solid rgba(0,217,181,.26);border-radius:13px;overflow:hidden;background:linear-gradient(90deg,#10264d,#0a2f3d);box-shadow:0 8px 22px rgba(0,0,0,.24)}
+[data-theme=light] .ipl27-tabs{background:linear-gradient(90deg,#e0edff,#ccfbf1);border-color:#b9d8e8;box-shadow:0 8px 20px rgba(16,24,40,.08)}
+.ipl27-tabs button{padding:13px 5px 11px;font-size:15px;font-weight:740;color:#b8c9e4}
+[data-theme=light] .ipl27-tabs button{color:#52657d}
+.ipl27-tabs button:hover{color:#fff;background:rgba(255,255,255,.07)}
+[data-theme=light] .ipl27-tabs button:hover{color:#101828;background:rgba(255,255,255,.55)}
+.ipl27-tabs button.on{color:#fff;background:linear-gradient(180deg,rgba(0,217,181,.24),rgba(0,217,181,.09));box-shadow:inset 0 -3px 0 #00d9b5}
+[data-theme=light] .ipl27-tabs button.on{color:#073b34;background:linear-gradient(180deg,rgba(0,158,131,.20),rgba(0,158,131,.08));box-shadow:inset 0 -3px 0 #009e83}
+h2.sec{font-size:21px;font-weight:820;letter-spacing:-.25px}
+.home-head h2,.chat-head h2,.news-head h2{font-size:24px}
+.home-h,.seclabel{font-size:12.5px;color:#5ff0d4;letter-spacing:.75px}
+[data-theme=light] .home-h,[data-theme=light] .seclabel{color:#007a64}
+.tm-panel h3,.room-panel h3,.mock-panel h3{font-size:15.5px;font-weight:780;padding-bottom:8px;border-bottom:1px solid rgba(0,217,181,.24);margin-bottom:10px}
+.tm-sec{font-size:12px;color:#5ff0d4}
+[data-theme=light] .tm-sec{color:#007a64}
+.tm-head h2{font-size:19.5px}
+.home-card .lab{font-size:11.5px;color:#8fd8ca}
+[data-theme=light] .home-card .lab{color:#007a64}
+
+/* Draft Room / Mock banner consistency */
+.room-dbanner{background:linear-gradient(115deg,#132c57 0%,#0d1f42 52%,#0a3540 100%);border-bottom:1px solid rgba(0,217,181,.34);padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.26)}
+[data-theme=light] .room-dbanner{background:linear-gradient(115deg,#ffffff,#eaf3ff 55%,#e2f6f0);border-bottom-color:#b9d8e8}
+.room-dtitle b{font-size:20.5px}
+.room-dtitle span{font-size:13px;color:#a9bedd}
+[data-theme=light] .room-dtitle span{color:#5b6f89}
+.room-dstatus{background:linear-gradient(90deg,#10264d,#0a2f3d);border-bottom:1px solid rgba(0,217,181,.26);padding:9px 18px;font-size:14px}
+[data-theme=light] .room-dstatus{background:linear-gradient(90deg,#e0edff,#ccfbf1);border-bottom-color:#b9d8e8}
+.room-mbanner{background:linear-gradient(115deg,#132c57,#0a3540)!important;border-bottom:1px solid rgba(0,217,181,.34);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+[data-theme=light] .room-mbanner{background:linear-gradient(115deg,#ffffff,#e2f6f0)!important;border-bottom-color:#b9d8e8}
+
+@media(max-width:760px){
+ .topwrap{padding-left:12px;padding-right:12px}
+ header.top{min-height:54px;padding:8px 0 7px;gap:7px}
+ .brand-mark{width:37px;height:39px;flex-basis:37px}
+ header.top h1{font-size:18.5px}
+ .who-av{width:29px;height:29px;flex-basis:29px}
+ .who b{font-size:13px;max-width:62px}
+ nav.tabs{width:calc(100% + 24px);margin:0 -12px;padding:0 12px}
+ nav.tabs button{padding:12px 1px 10px;font-size:15px;letter-spacing:0}
+ nav.tabs button .chev{font-size:12.5px;margin-left:3px}
+ .subnav{margin:0 -12px;padding:0 12px}
+ .subnav button{padding:11px 1px 9px;font-size:13px;letter-spacing:-.2px}
+ html{scroll-padding-top:126px}section.tab,h2.sec{scroll-margin-top:126px}
+ .ipl27-head{padding:12px 13px;border-radius:14px}
+ .ipl27-head h2{font-size:20px}
+ .ipl27-head .sub{font-size:12.5px}
+ .ipl27-tabs button{padding:12px 0 10px;font-size:13.1px;letter-spacing:-.35px}
+ h2.sec{font-size:20px}
+ .home-head h2,.chat-head h2,.news-head h2{font-size:22px}
+ .tm-panel h3,.room-panel h3,.mock-panel h3{font-size:15px}
+ .tm-head h2{font-size:18.5px}
+}
+@media(max-width:380px){
+ header.top h1{font-size:17.5px}
+ nav.tabs button{font-size:14.5px}
+ .subnav button{font-size:13.5px}
+ .ipl27-tabs button{font-size:13px}
+}
 </style>
 
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
