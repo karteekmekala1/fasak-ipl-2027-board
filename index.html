@@ -1987,6 +1987,26 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
  .tm-table td.l .tm-badge{display:block;width:fit-content;margin:2px 0 0}
 }
 
+/* ===== CricBattle-style Team/Trades offseason Dec 21 ===== */
+.tm-capgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tm-capfield{min-width:0}
+.tm-capfield label{display:block;font-size:11px;font-weight:820;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 6px;text-align:center}
+.tm-capfield select{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:650;text-align:center}
+.tm-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 12px;border:1px solid rgba(0,217,181,.26);border-radius:13px;overflow:hidden;background:linear-gradient(90deg,#10264d,#0a2f3d)}
+[data-theme=light] .tm-seg{background:linear-gradient(90deg,#e0edff,#ccfbf1);border-color:#b9d8e8}
+.tm-seg button{width:100%;min-width:0;padding:12px 4px 10px;border:none;background:transparent;color:#b8c9e4;font:inherit;font-size:14.5px;font-weight:740;cursor:pointer;text-align:center}
+[data-theme=light] .tm-seg button{color:#52657d}
+.tm-seg button.on{color:#fff;background:linear-gradient(180deg,rgba(0,217,181,.24),rgba(0,217,181,.09));box-shadow:inset 0 -3px 0 #00d9b5}
+[data-theme=light] .tm-seg button.on{color:#073b34;background:linear-gradient(180deg,rgba(0,158,131,.20),rgba(0,158,131,.08));box-shadow:inset 0 -3px 0 #009e83}
+.tm-histfilters{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tm-offseason{text-align:center}
+.tm-blockrow .tm-mini{min-width:82px}
+@media(max-width:760px){
+ .tm-capgrid{gap:8px}
+ .tm-capfield select{font-size:12.5px;padding:9px 6px}
+ .tm-seg button{font-size:13.5px;padding:11px 2px 9px}
+ .tm-row .tm-btns .tm-mini{max-width:110px}
+}
 /* ===== Banner / sub-banner brighten Dec 21: distinguishable, not overwhelming ===== */
 .topwrap{
  background:linear-gradient(115deg,#132c57 0%,#0d1f42 46%,#0a2f3d 100%);
@@ -5429,6 +5449,7 @@ let tmState=null,tmLoaded=false,tmBusy=false,tmMsg="",tmMsgErr=false;
 let tmWeek=1,tmSwapSel=null,tmAutoPreview=null;
 let tmPoolQ="",tmPoolRole="ALL",tmPoolSort="proj",tmPoolFilter="all";
 let tmTradePartner=null,tmTradeGive=new Set(),tmTradeGet=new Set(),tmCounterOf=null;
+let tmTradeTab="offers",tmHistFilter="all";
 const tmMgrs=()=>DATA.members.map(m=>m.u);
 const tmTeamName=u=>{const m=DATA.members.find(x=>x.u===u);return m?ownerFull(m.t):u;};
 const tmIsComm=()=>!!(me&&me.u==="karteek");
@@ -5541,6 +5562,8 @@ function tmDraftNote(){
  const n=roomState.picks?roomState.picks.length:0;
  if(roomState.status==="complete")return "Draft complete. Manage your XI, trades and waivers here.";
  return "Draft "+roomState.status+" · "+n+" of 130 picks in. Rosters update live from the Draft Room.";}
+function tmDraftComplete(){return !!(roomState&&roomState.status==="complete"&&(roomState.picks||[]).length>=130);}
+function tmBiddingOpen(){return tmDraftComplete();}
 /* shared row */
 function tmPlayerRow(p,opts){
  opts=opts||{};
@@ -5564,19 +5587,13 @@ function tmRenderTeam(){
  const st=tmState||tmDefaultState(),u=me.u,L=tmLineup(st,u);
  const standings=tmStandings(st),rank=standings.findIndex(x=>x.u===u)+1;
  const opp=tmOpponent(tmWeek,u),t=tmTeam(JSON.parse(JSON.stringify(st)),u);
- const block=new Set(((st.teams||{})[u]||{}).tradeBlock||[]);
  const counts=tmCounts(L.xi);
  const legal=tmLegalXI(L.xi);
  const row=(p,inXI)=>{
   const badges=[];
   if(p.name===L.captain)badges.push(["C 2x","cap"]);
   if(p.name===L.vc)badges.push(["VC 1.5x","vc"]);
-  if(block.has(p.name))badges.push(["Trade block","block"]);
-  const acts=`<div class="tm-btns">
-   ${inXI?`<button class="tm-mini${p.name===L.captain?" on":""}" data-tm-cap="${esc(p.name)}">C</button>
-   <button class="tm-mini${p.name===L.vc?" on":""}" data-tm-vc="${esc(p.name)}">VC</button>`:""}
-   <button class="tm-mini" data-tm-swap="${esc(p.name)}">${tmSwapSel===p.name?"Selected":"Swap"}</button>
-   <button class="tm-mini${block.has(p.name)?" on":""}" data-tm-block="${esc(p.name)}">Block</button></div>`;
+  const acts=`<div class="tm-btns"><button class="tm-mini" data-tm-swap="${esc(p.name)}">${tmSwapSel===p.name?"Selected":"Swap"}</button></div>`;
   return tmPlayerRow(p,{badges,actions:acts,sel:tmSwapSel===p.name});};
  let preview="";
  if(tmAutoPreview){
@@ -5586,7 +5603,8 @@ function tmRenderTeam(){
    <div class="tm-note">${inn.length?("In: "+inn.map(esc).join(", ")+"<br>Out: "+out.map(esc).join(", ")):"Already your best XI."}</div>
    <div class="tm-btns" style="margin-top:10px"><button class="btn small" id="tmAutoSave">Save best XI</button>
    <button class="btn ghost small" id="tmAutoCancel">Cancel</button></div></div>`;}
- el.innerHTML=tmHead(tmTeamName(u),u+" · "+tmDraftNote(),
+ const capOpts=(sel,exclude)=>L.xi.filter(p=>p.name!==exclude).map(p=>`<option value="${esc(p.name)}"${p.name===sel?" selected":""}>${esc(p.name)} · ${p.role}</option>`).join("");
+ el.innerHTML=tmHead(tmTeamName(u),u+" · Offseason · "+tmDraftNote(),
   `<button class="btn ghost small" id="tmAutoBtn">Auto best XI</button>`)
  +`<div class="tm-stats">
    <div class="tm-stat"><small>Record</small><b>0-0</b></div>
@@ -5594,9 +5612,17 @@ function tmRenderTeam(){
    <div class="tm-stat"><small>XI proj</small><b>${tmXIProj(st,u).toLocaleString()}</b></div>
    <div class="tm-stat"><small>FAAB left</small><b>${tmSettings(st).faabBudget-(((st.teams||{})[u]||{}).faabSpent||0)}</b></div>
    <div class="tm-stat"><small>Next matchup</small><b style="font-size:13.5px">W${tmWeek} vs ${esc(opp||"—")}</b></div></div>`
+ +`<div class="tm-panel"><h3>Captain and Vice Captain</h3>
+   <div class="tm-capgrid">
+    <div class="tm-capfield"><label for="tmCaptainSel">Captain · 2x</label>
+     <select id="tmCaptainSel" ${L.xi.length?"":"disabled"}>${capOpts(L.captain,null)||'<option value="">No XI yet</option>'}</select></div>
+    <div class="tm-capfield"><label for="tmVcSel">Vice Captain · 1.5x</label>
+     <select id="tmVcSel" ${L.xi.length>1?"":"disabled"}>${capOpts(L.vc,L.captain)||'<option value="">No XI yet</option>'}</select></div>
+   </div>
+   <div class="tm-note tm-offseason" style="margin-top:9px">Offseason projected XI. No lineup lock until the season starts.</div></div>`
  +preview
- +`<div class="tm-panel"><h3>Starting XI · ${MOCK_ROLES.map(r=>r+" "+counts[r]).join(" · ")}</h3>
-   <div class="tm-note">${legal?esc(legal):"Legal XI"} · WK 1–2 · BAT 2–6 · AR 1–4 · BOWL 2–6 · Lock: ${esc(tmSettings(st).lineupLock)}. Tap Swap on a starter, then Swap on a bench player.</div>
+ +`<div class="tm-panel"><h3>Projected XI · ${MOCK_ROLES.map(r=>r+" "+counts[r]).join(" · ")}</h3>
+   <div class="tm-note">${legal?esc(legal):"Legal XI"} · WK 1–2 · BAT 2–6 · AR 1–4 · BOWL 2–6. Tap Swap on a starter, then Swap on a bench player.</div>
    ${L.xi.length?L.xi.map(p=>row(p,true)).join(""):'<div class="tm-note">No players yet. Your squad appears here as draft picks are made.</div>'}
    ${Array.from({length:Math.max(0,11-L.xi.length)}).map(()=>'<div class="tm-row empty-slot"><div class="main"><div class="nm">Empty XI slot</div><div class="meta">Fills from your draft picks</div></div></div>').join("")}
   </div>
@@ -5611,9 +5637,8 @@ function tmRenderTeam(){
    tmActivity(s,u+" set auto best XI");return{};});
   tmSetMsg("Best XI saved.");tmRenderAll();};
  const ac=$("#tmAutoCancel");if(ac)ac.onclick=()=>{tmAutoPreview=null;tmRenderTeam();};
- el.querySelectorAll("[data-tm-cap]").forEach(b=>b.onclick=()=>tmSetCapVc("captain",b.dataset.tmCap));
- el.querySelectorAll("[data-tm-vc]").forEach(b=>b.onclick=()=>tmSetCapVc("vc",b.dataset.tmVc));
- el.querySelectorAll("[data-tm-block]").forEach(b=>b.onclick=()=>tmToggleBlock(b.dataset.tmBlock));
+ const capSel=$("#tmCaptainSel");if(capSel)capSel.onchange=()=>tmSetCapVc("captain",capSel.value);
+ const vcSel=$("#tmVcSel");if(vcSel)vcSel.onchange=()=>tmSetCapVc("vc",vcSel.value);
  el.querySelectorAll("[data-tm-swap]").forEach(b=>b.onclick=()=>tmSwapTap(b.dataset.tmSwap));
  tmBindPlayerClicks(el);}
 async function tmSetCapVc(kind,name){
@@ -5621,8 +5646,8 @@ async function tmSetCapVc(kind,name){
  const ok=await tmWrite(st=>{const L=tmLineup(st,u);
   if(!L.xi.some(p=>p.name===name))return{error:"Captain and VC must be in your XI."};
   const t=tmTeam(st,u);
-  if(kind==="captain"){if(t.vc===name)t.vc=t.captain&&t.captain!==name?t.captain:null;t.captain=name;}
-  else{if(t.captain===name)return{error:"Captain cannot also be VC."};t.vc=name;}
+  if(kind==="captain"){if(L.vc===name)t.vc=L.captain&&L.captain!==name?L.captain:null;t.captain=name;}
+  else{if(L.captain===name)return{error:"Captain cannot also be VC."};t.vc=name;}
   tmActivity(st,u+" set "+(kind==="captain"?"captain ":"VC ")+name);return{};});
  if(ok)tmSetMsg((kind==="captain"?"Captain: ":"VC: ")+name);tmRenderAll();}
 async function tmToggleBlock(name){
@@ -5711,8 +5736,7 @@ function tmRenderLeague(){
    ${DATA.members.map(m=>`<div class="tm-row"><div class="main"><div class="nm">${esc(m.u)}${m.u===me.u?" (you)":""}${m.u==="karteek"?' <span class="tm-badge cap">Commissioner</span>':""}</div>
     <div class="meta">${esc(ownerFull(m.t))}</div></div>
     <div class="num"><b>${tmRosterNames(st,m.u).length}/13</b><small>squad</small></div></div>`).join("")}</div>
-  <div class="tm-panel"><h3>Activity</h3>
-   ${(st.activity||[]).slice().reverse().map(a=>`<div class="tm-activity">${esc(a.text)}<small>${new Date(a.ts).toLocaleString()}</small></div>`).join("")||'<div class="tm-note">No activity yet. Trades, waivers and lineup moves show here.</div>'}</div>`;}
+  `;}
 /* ===== Players + Waivers ===== */
 function tmRenderPlayers(){
  const el=$("#tmPlayers");if(!el||!me)return;
@@ -5727,8 +5751,8 @@ function tmRenderPlayers(){
  if(tmPoolQ)list=list.filter(p=>p.name.toLowerCase().includes(tmPoolQ.toLowerCase()));
  const key={proj:p=>p.proj,avg:p=>p.avg26??-1,pts26:p=>p.pts26??-1}[tmPoolSort]||(p=>p.proj);
  list.sort((a,b)=>key(b)-key(a));
- list=list.slice(0,80);
- el.innerHTML=tmHead("Players","Free agents, owners and trade block · FAAB budget "+budget+" left"+(pendingMine?" · "+pendingMine+" in pending bids":""))
+ list=list.slice(0,180);
+ el.innerHTML=tmHead("Players","Free agents, owners and trade block · FAAB "+budget+" left"+(pendingMine?" · "+pendingMine+" in pending bids":"")+(tmBiddingOpen()?"":" · Bidding paused until draft complete"))
  +`<div class="tm-tools"><input class="search" id="tmPoolSearch" placeholder="Search player…" value="${esc(tmPoolQ)}">
    <select id="tmPoolSort" aria-label="Sort players">
     <option value="proj"${tmPoolSort==="proj"?" selected":""}>Proj</option>
@@ -5745,20 +5769,9 @@ function tmRenderPlayers(){
    const meta=owner?("Owned by "+owner):"Free agent";
    const acts=owner===me.u?'<span class="tm-badge">Your player</span>'
     :owner?`<button class="tm-mini" data-tm-tradefor="${esc(p.name)}" data-owner="${esc(owner)}">Trade</button>`
-    :`<button class="tm-mini" data-tm-bid="${esc(p.name)}">FAAB bid</button>`;
+    :`<button class="tm-mini" data-tm-bid="${esc(p.name)}" ${tmBiddingOpen()?"":"disabled title=\"Bidding opens after draft\""}>Bid</button>`;
    return tmPlayerRow(p,{badges,meta,actions:acts});}).join("")
-   :'<div class="tm-note">No players match.</div>'}</div>
-  <div class="tm-panel"><h3>My pending bids</h3>
-   ${myBids.length?myBids.map(b=>`<div class="tm-row"><div class="main"><div class="nm">${esc(b.player)}</div>
-    <div class="meta">Bid ${b.amount} · drop ${esc(b.drop||"none")} · ${new Date(b.ts).toLocaleString()}</div></div>
-    <button class="tm-mini" data-tm-bidcancel="${esc(b.id)}">Cancel</button></div>`).join("")
-   :'<div class="tm-note">No pending bids. Waivers process '+esc(tmSettings(st).waiverDay)+" "+esc(tmSettings(st).waiverTime)+'.</div>'}
-  </div>
-  <div class="tm-panel"><h3>Waiver results</h3>
-   ${(st.bids||[]).filter(b=>b.status!=="pending").slice().reverse().slice(0,20).map(b=>
-    `<div class="tm-row"><div class="main"><div class="nm">${esc(b.player)}</div>
-     <div class="meta">${esc(b.mgr)} · bid ${b.amount} · ${esc(b.status)}${b.drop?" · dropped "+esc(b.drop):""}</div></div></div>`).join("")
-   ||'<div class="tm-note">No processed waivers yet.</div>'}</div>`;
+   :'<div class="tm-note">No players match.</div>'}</div></div>`;
  const s=$("#tmPoolSearch");if(s)s.oninput=()=>{tmPoolQ=s.value;const pos=s.selectionStart;tmRenderPlayers();
   const n=$("#tmPoolSearch");if(n){n.focus();n.setSelectionRange(pos,pos);}};
  const so=$("#tmPoolSort");if(so)so.onchange=()=>{tmPoolSort=so.value;tmRenderPlayers();};
@@ -5766,15 +5779,11 @@ function tmRenderPlayers(){
  el.querySelectorAll("[data-tm-filter]").forEach(b=>b.onclick=()=>{tmPoolFilter=b.dataset.tmFilter;tmRenderPlayers();});
  el.querySelectorAll("[data-tm-bid]").forEach(b=>b.onclick=()=>tmOpenBid(b.dataset.tmBid));
  el.querySelectorAll("[data-tm-tradefor]").forEach(b=>b.onclick=()=>{
-  tmTradePartner=b.dataset.owner;tmTradeGet=new Set([b.dataset.tmTradefor]);tmTradeGive=new Set();tmCounterOf=null;
+  tmTradePartner=b.dataset.owner;tmTradeGet=new Set([b.dataset.tmTradefor]);tmTradeGive=new Set();tmCounterOf=null;tmTradeTab="offers";
   showTab("trades");});
- el.querySelectorAll("[data-tm-bidcancel]").forEach(b=>b.onclick=async()=>{
-  const ok=await tmWrite(st2=>{const bid=(st2.bids||[]).find(x=>x.id===b.dataset.tmBidcancel);
-   if(!bid||bid.mgr!==me.u||bid.status!=="pending")return{error:"Bid no longer pending."};
-   bid.status="cancelled";tmActivity(st2,me.u+" cancelled bid on "+bid.player);return{};});
-  if(ok)tmSetMsg("Bid cancelled.");tmRenderAll();});
  tmBindPlayerClicks(el);}
 function tmOpenBid(player){
+ if(!tmBiddingOpen()){tmSetMsg("Bidding is paused in offseason. It opens after the real draft is complete.",true);tmRenderAll();return;}
  const st=tmState||tmDefaultState();
  const budget=tmSettings(st).faabBudget-(((st.teams||{})[me.u]||{}).faabSpent||0);
  const roster=tmRoster(st,me.u);
@@ -5793,6 +5802,7 @@ function tmOpenBid(player){
   const err=m=>{$("#tmBidErr").textContent=m;};
   if(!Number.isFinite(amount)||amount<0)return err("Enter a valid bid.");
   const ok=await tmWrite(s=>{
+   if(!tmBiddingOpen())return{error:"Bidding opens after the real draft is complete."};
    const owners=tmOwnerMap(s);
    if(owners[player])return{error:player+" is now owned by "+owners[player]+"."};
    const left=tmSettings(s).faabBudget-(((s.teams||{})[me.u]||{}).faabSpent||0);
@@ -5804,26 +5814,73 @@ function tmOpenBid(player){
    s.bids=(s.bids||[]).slice(-99);
    s.bids.push({id:"b"+Date.now().toString(36)+Math.floor(Math.random()*999),mgr:me.u,player,amount,drop:drop||null,status:"pending",ts:new Date().toISOString()});
    tmActivity(s,me.u+" placed a waiver bid");return{};});
-  if(ok){tmCloseModal();tmSetMsg("Bid submitted on "+player+".");tmRenderAll();}
+  if(ok){tmCloseModal();tmTradeTab="bidding";tmSetMsg("Bid submitted on "+player+".");showTab("trades");tmRenderAll();}
   else err(tmMsg||"Could not submit bid.");};}
 /* ===== Trades ===== */
 function tmTradeSummary(t){
  return t.from+" sends "+t.give.join(", ")+" to "+t.to+" for "+t.get.join(", ");}
+function tmHistoryEntries(st){
+ const out=[];
+ (st.trades||[]).filter(t=>t.status!=="pending").forEach(t=>out.push({
+  type:"trades",ts:t.resolvedAt||t.ts,title:tmTradeSummary(t),
+  meta:t.status+" · "+new Date(t.resolvedAt||t.ts).toLocaleString()}));
+ (st.bids||[]).filter(b=>b.status!=="pending").forEach(b=>{
+  out.push({type:"bids",ts:b.ts,title:b.mgr+" bid "+b.amount+" on "+b.player,
+   meta:b.status+(b.drop?" · drop "+b.drop:"")+" · "+new Date(b.ts).toLocaleString()});
+  if(b.status==="won"&&b.drop)out.push({type:"drops",ts:b.ts,
+   title:b.mgr+" dropped "+b.drop,meta:"Waiver add "+b.player+" · "+new Date(b.ts).toLocaleString()});});
+ (st.activity||[]).forEach(a=>out.push({type:"activity",ts:a.ts,title:a.text,
+  meta:new Date(a.ts).toLocaleString()}));
+ return out.sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));}
 function tmRenderTrades(){
  const el=$("#tmTrades");if(!el||!me)return;
  const st=tmState||tmDefaultState();
  if(!tmTradePartner||tmTradePartner===me.u)tmTradePartner=tmMgrs().find(u=>u!==me.u);
  const myRoster=tmRoster(st,me.u),theirRoster=tmRoster(st,tmTradePartner);
+ const myBlock=new Set(((st.teams||{})[me.u]||{}).tradeBlock||[]);
  const check=(p,set,side)=>`<label class="tm-check"><input type="checkbox" data-tm-${side}="${esc(p.name)}" ${set.has(p.name)?"checked":""}>
   ${avatarHtml(p.name,p.team,"ava")}<span class="main"><span class="nm">${esc(p.name)}</span>
   <span class="meta" style="display:block">${p.role} · ${esc(p.team)} · proj ${p.proj}</span></span></label>`;
  const pending=(st.trades||[]).filter(t=>t.status==="pending");
  const mine=pending.filter(t=>t.from===me.u||t.to===me.u);
- const history=(st.trades||[]).filter(t=>t.status!=="pending").slice().reverse().slice(0,20);
  const blockRows=tmMgrs().flatMap(u=>(((st.teams||{})[u]||{}).tradeBlock||[])
   .map(n=>({u,p:mockByName[n]})).filter(x=>x.p));
- el.innerHTML=tmHead("Trades","Propose, counter, accept instantly · no veto · deadline "+tmSettings(st).tradeDeadline)
- +`<div class="tm-panel"><h3>${tmCounterOf?"Counter offer":"New trade"}</h3>
+ const seg=`<div class="tm-seg" role="tablist" aria-label="Trades">
+  ${[["offers","Offers"],["bidding","Bidding"],["history","History"]].map(([v,l])=>
+   `<button role="tab" aria-selected="${tmTradeTab===v}" class="${tmTradeTab===v?"on":""}" data-tm-tradetab="${v}">${l}</button>`).join("")}</div>`;
+ let body="";
+ if(tmTradeTab==="bidding"){
+  const spent=((st.teams||{})[me.u]||{}).faabSpent||0;
+  const left=tmSettings(st).faabBudget-spent;
+  const myBids=(st.bids||[]).filter(b=>b.mgr===me.u&&b.status==="pending");
+  const pendingAmt=myBids.reduce((a,b)=>a+b.amount,0);
+  const results=(st.bids||[]).filter(b=>b.status!=="pending").slice().reverse().slice(0,20);
+  body=`<div class="tm-stats">
+   <div class="tm-stat"><small>FAAB left</small><b>${left}</b></div>
+   <div class="tm-stat"><small>Spent</small><b>${spent}</b></div>
+   <div class="tm-stat"><small>Pending bids</small><b>${myBids.length} · ${pendingAmt}</b></div>
+   <div class="tm-stat"><small>Next process</small><b style="font-size:13.5px">${esc(tmSettings(st).waiverDay)} ${esc(tmSettings(st).waiverTime)}</b></div></div>
+  ${tmBiddingOpen()?"":'<div class="tm-panel tm-offseason"><h3>Bidding paused</h3><div class="tm-note">Offseason mode. Blind bidding opens after the real draft is complete. Highest bid wins, ties go to the earlier bid.</div></div>'}
+  <div class="tm-panel"><h3>My pending bids</h3>
+   ${myBids.length?myBids.map(b=>`<div class="tm-row"><div class="main"><div class="nm" data-tm-player="${esc(b.player)}">${esc(b.player)}</div>
+    <div class="meta">Bid ${b.amount} · drop ${esc(b.drop||"none")} · ${new Date(b.ts).toLocaleString()}</div></div>
+    <button class="tm-mini" data-tm-bidcancel="${esc(b.id)}">Cancel</button></div>`).join("")
+   :'<div class="tm-note">No pending bids.</div>'}
+   <div class="tm-btns" style="margin-top:10px;justify-content:center"><button class="btn ghost small" id="tmGoPlayersBid" ${tmBiddingOpen()?"":"disabled"}>Bid on Players</button></div></div>
+  <div class="tm-panel"><h3>Bidding results</h3>
+   ${results.length?results.map(b=>`<div class="tm-row"><div class="main">
+     <div class="nm" data-tm-player="${esc(b.player)}">${esc(b.player)}</div>
+     <div class="meta">${esc(b.mgr)} · bid ${b.amount} · ${esc(b.status)}${b.drop?" · dropped "+esc(b.drop):""} · ${new Date(b.ts).toLocaleString()}</div></div></div>`).join("")
+   :'<div class="tm-note">No processed bids yet.</div>'}</div>`;
+ }else if(tmTradeTab==="history"){
+  const entries=tmHistoryEntries(st).filter(e=>tmHistFilter==="all"||e.type===tmHistFilter);
+  body=`<div class="tm-histfilters">${[["all","All"],["trades","Trades"],["bids","Bids"],["drops","Drops"],["activity","Activity"]].map(([v,l])=>
+   `<button class="chip${tmHistFilter===v?" on":""}" data-tm-histfilter="${v}">${l}</button>`).join("")}</div>
+  <div class="tm-panel"><h3>History</h3>
+   ${entries.length?entries.slice(0,60).map(e=>`<div class="tm-activity">${esc(e.title)}<small>${esc(e.meta)}</small></div>`).join("")
+   :'<div class="tm-note">Nothing here yet. Trades, bids, drops and league activity show here.</div>'}</div>`;
+ }else{
+  body=`<div class="tm-panel"><h3>${tmCounterOf?"Counter offer":"New trade"}</h3>
    <div class="tm-tools"><label class="tm-note">Trade with</label>
     <select id="tmTradePartner">${tmMgrs().filter(u=>u!==me.u).map(u=>
      `<option value="${esc(u)}"${u===tmTradePartner?" selected":""}>${esc(u)}</option>`).join("")}</select></div>
@@ -5846,28 +5903,41 @@ function tmRenderTrades(){
     pending.filter(t=>t.from!==me.u&&t.to!==me.u).map(t=>
      `<div class="tm-row"><div class="main"><div class="nm">${esc(tmTradeSummary(t))}</div></div></div>`).join(""):""}
   </div>
-  <div class="tm-panel"><h3>Trade block</h3>
+  <div class="tm-panel"><h3>Your trade block</h3>
+   <div class="tm-note">Tick players you are open to moving. They show on Players and below.</div>
+   ${myRoster.length?myRoster.map(p=>`<label class="tm-check tm-blockrow"><input type="checkbox" data-tm-blockcheck="${esc(p.name)}" ${myBlock.has(p.name)?"checked":""}>
+    ${avatarHtml(p.name,p.team,"ava")}<span class="main"><span class="nm">${esc(p.name)}</span>
+    <span class="meta" style="display:block">${p.role} · ${esc(p.team)} · proj ${p.proj}</span></span>
+    ${myBlock.has(p.name)?'<span class="tm-badge block">Trade block</span>':""}</label>`).join("")
+   :'<div class="tm-note">Your squad is empty until the draft.</div>'}</div>
+  <div class="tm-panel"><h3>League trade block</h3>
    ${blockRows.length?blockRows.map(({u,p})=>tmPlayerRow(p,{badges:[["Trade block","block"]],
-     meta:"Owned by "+u,actions:u===me.u?"":`<button class="tm-mini" data-tm-tradefor="${esc(p.name)}" data-owner="${esc(u)}">Trade</button>`})).join("")
-   :'<div class="tm-note">Nobody on the trade block. Toggle Block on your Team page.</div>'}</div>
-  <div class="tm-panel"><h3>Trade history</h3>
-   ${history.length?history.map(t=>`<div class="tm-row"><div class="main">
-     <div class="nm">${esc(tmTradeSummary(t))}</div>
-     <div class="meta">${esc(t.status)} · ${new Date(t.ts).toLocaleString()}</div></div></div>`).join("")
-   :'<div class="tm-note">No completed trades yet.</div>'}</div>`;
+     meta:"Owned by "+u,actions:u===me.u?'<span class="tm-badge">Yours</span>':`<button class="tm-mini" data-tm-tradefor="${esc(p.name)}" data-owner="${esc(u)}">Trade</button>`})).join("")
+   :'<div class="tm-note">Nobody on the trade block yet.</div>'}</div>`;
+ }
+ el.innerHTML=tmHead("Trades","Offers, blind bidding and history · no veto · deadline "+tmSettings(st).tradeDeadline)+seg+body;
+ el.querySelectorAll("[data-tm-tradetab]").forEach(b=>b.onclick=()=>{tmTradeTab=b.dataset.tmTradetab;tmRenderTrades();});
+ el.querySelectorAll("[data-tm-histfilter]").forEach(b=>b.onclick=()=>{tmHistFilter=b.dataset.tmHistfilter;tmRenderTrades();});
  const sel=$("#tmTradePartner");if(sel)sel.onchange=()=>{tmTradePartner=sel.value;tmTradeGet=new Set();tmRenderTrades();};
  el.querySelectorAll("[data-tm-give]").forEach(c=>c.onchange=()=>{c.checked?tmTradeGive.add(c.dataset.tmGive):tmTradeGive.delete(c.dataset.tmGive);});
  el.querySelectorAll("[data-tm-get]").forEach(c=>c.onchange=()=>{c.checked?tmTradeGet.add(c.dataset.tmGet):tmTradeGet.delete(c.dataset.tmGet);});
+ el.querySelectorAll("[data-tm-blockcheck]").forEach(c=>c.onchange=()=>tmToggleBlock(c.dataset.tmBlockcheck));
  const send=$("#tmTradeSend");if(send)send.onclick=tmSendTrade;
  const cc=$("#tmTradeCancelCounter");if(cc)cc.onclick=()=>{tmCounterOf=null;tmTradeGive=new Set();tmTradeGet=new Set();tmRenderTrades();};
  el.querySelectorAll("[data-tm-accept]").forEach(b=>b.onclick=()=>tmResolveTrade(b.dataset.tmAccept,true));
  el.querySelectorAll("[data-tm-reject]").forEach(b=>b.onclick=()=>tmResolveTrade(b.dataset.tmReject,false));
  el.querySelectorAll("[data-tm-counter]").forEach(b=>b.onclick=()=>{
   const t=(tmState.trades||[]).find(x=>x.id===b.dataset.tmCounter);if(!t)return;
-  tmCounterOf=t.id;tmTradePartner=t.from;
+  tmCounterOf=t.id;tmTradePartner=t.from;tmTradeTab="offers";
   tmTradeGive=new Set(t.get);tmTradeGet=new Set(t.give);tmRenderTrades();window.scrollTo(0,0);});
  el.querySelectorAll("[data-tm-tradefor]").forEach(b=>b.onclick=()=>{
-  tmTradePartner=b.dataset.owner;tmTradeGet=new Set([b.dataset.tmTradefor]);tmTradeGive=new Set();tmRenderTrades();window.scrollTo(0,0);});
+  tmTradePartner=b.dataset.owner;tmTradeGet=new Set([b.dataset.tmTradefor]);tmTradeGive=new Set();tmTradeTab="offers";tmRenderTrades();window.scrollTo(0,0);});
+ el.querySelectorAll("[data-tm-bidcancel]").forEach(b=>b.onclick=async()=>{
+  const ok=await tmWrite(st2=>{const bid=(st2.bids||[]).find(x=>x.id===b.dataset.tmBidcancel);
+   if(!bid||bid.mgr!==me.u||bid.status!=="pending")return{error:"Bid no longer pending."};
+   bid.status="cancelled";tmActivity(st2,me.u+" cancelled bid on "+bid.player);return{};});
+  if(ok)tmSetMsg("Bid cancelled.");tmRenderAll();});
+ const gp=$("#tmGoPlayersBid");if(gp)gp.onclick=()=>showTab("players");
  tmBindPlayerClicks(el);}
 async function tmSendTrade(){
  const give=[...tmTradeGive],get=[...tmTradeGet],to=tmTradePartner;
@@ -6115,6 +6185,7 @@ function tmCommModal(){
 async function tmProcessWaivers(){
  const ok=await tmWrite(st=>{
   if(!tmIsComm())return{error:"Commissioner only."};
+  if(!tmBiddingOpen())return{error:"Bidding opens after the real draft is complete."};
   const pending=(st.bids||[]).filter(b=>b.status==="pending")
    .sort((a,b)=>b.amount-a.amount||String(a.ts).localeCompare(String(b.ts)));
   if(!pending.length)return{error:"No pending bids."};
