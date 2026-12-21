@@ -2380,6 +2380,9 @@ body.mock-board-open,body.room-board-open{overflow:hidden;overscroll-behavior:no
 .mock-new .note{color:var(--mock-muted);font-size:13px;font-weight:560;margin:4px 0 16px}
 .mock-new .btn{width:100%;min-height:46px;border-radius:11px;font-size:14px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;box-shadow:none;margin-top:9px}
 .mock-new .btn.ghost{background:var(--mock-panel2);color:var(--ink);border:1px solid var(--mock-line)}
+.mock-new .btn:disabled{opacity:.55;cursor:wait}
+#lmCreateStatus.err{color:#ff8f8f;font-weight:650}
+[data-theme=light] #lmCreateStatus.err{color:#b3261e}
 .mock-setup-grid{text-align:left;margin-top:16px;border-top:1px solid var(--mock-line);padding-top:14px}
 .mock-setup-grid .lab{display:block;color:var(--mock-muted);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
 .mock-setup-grid select{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--mock-line);background:var(--mock-panel2);color:var(--ink);font:inherit;font-weight:650}
@@ -2557,6 +2560,7 @@ body.mock-board-open,body.room-board-open{overflow:hidden;overscroll-behavior:no
   <h3>Mock Draft</h3><div class="note">Practice drafting your fantasy team. Invite league members to sit in open spots, bots fill the rest.</div>
   <button class="btn" id="lmCreateBtn">New Mock Draft</button>
   <button class="btn ghost" id="mockStartBtn">Start solo vs bots</button>
+  <div class="status" id="lmCreateStatus" role="alert" aria-live="polite" style="display:none;margin-top:10px;text-align:left;line-height:1.45"></div>
   <div class="mock-setup-grid">
    <span class="lab">Your draft spot</span>
    <div class="spotrow" id="mockSpots" style="margin:0 0 12px"></div>
@@ -3589,7 +3593,9 @@ function mockRenderSpots(){
   $("#mockSpotStatus").textContent=mockSpotChoice==="random"?"Random spot at start":"Spot "+mockSpotChoice+" selected";
   mockRenderSpots();});}
 function mockStart(){
+ if(mockSpotChoice==null)mockSpotChoice="random";
  mockSpot=mockSpotChoice==="random"?Math.floor(Math.random()*10):mockSpotChoice-1;
+ lmCreateMsg("",false);
  const meName=(me&&me.u)||"karteek";
  const bots=DATA.members.map(m=>m.u).filter(u=>u!==meName).sort(()=>Math.random()-.5);
  mockManagers=[];let bi=0;
@@ -4066,7 +4072,7 @@ function mockRenderAll(){
    if(searchFocus){s.focus({preventScroll:true});s.setSelectionRange(s.value.length,s.value.length);}}}}
 $("#mockStartBtn").onclick=mockStart;
 $$("[data-mock-land]").forEach(b=>b.onclick=()=>mockSetLandingTab(b.dataset.mockLand));
-const _mnt=$("#mockNewTopBtn");if(_mnt)_mnt.onclick=()=>{const c=$("#mockNewCard");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});};
+const _mnt=$("#mockNewTopBtn");if(_mnt)_mnt.onclick=()=>{if(typeof lmCreate==="function")lmCreate();};
 $("#mockTimerSel").onchange=()=>{if(mockStarted&&mockIsUserTurn())mockStartTimer();mockRenderClock();};
 window.addEventListener("resize",()=>{if(mockStarted&&currentTab==="mock")mockRenderAll();});
 mockRenderSpots();
@@ -5363,10 +5369,18 @@ $("#foot").textContent="© 2026 Fasak IPL HQ. Private league use only.";
 renderBoardChips();renderBoard();renderStatControls();renderStats();
 /* ===== Live Mock: share link, seat claim, host controls, previous mocks ===== */
 async function apiGet(key){const r=await fetch(API+"/"+key,{cache:"no-store"});
- if(!r.ok)throw new Error("get "+key);return await r.json();}
+ if(!r.ok){const e=new Error("get "+key+" "+r.status);e.status=r.status;throw e;}return await r.json();}
 async function apiPost(key,val){const r=await fetch(API+"/"+key,{method:"POST",
  headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});
- if(!r.ok)throw new Error("post "+key);return r;}
+ if(!r.ok){const e=new Error("post "+key+" "+r.status);e.status=r.status;throw e;}return r;}
+function lmErrText(e,what){
+ if(e&&e.status===429)return "League server is busy right now (daily limit reached). Wait a few minutes and try again, or Start solo vs bots, that works right away.";
+ if(e&&e.status)return "Could not "+what+" (server error "+e.status+"). Try again, or Start solo vs bots.";
+ return "Could not "+what+". Check your connection and try again, or Start solo vs bots.";}
+function lmCreateMsg(msg,isErr){const el=$("#lmCreateStatus");
+ if(el){el.textContent=msg||"";el.style.display=msg?"block":"none";
+  el.classList.toggle("err",!!isErr);}
+ const st=$("#lmStatus");if(st&&msg)st.textContent=msg;}
 function lmIsHost(){return !!(lmState&&me&&lmState.host===me.u);}
 function lmShareLink(id){return location.origin+location.pathname+"?mock="+encodeURIComponent(id||lmId)+"#mock";}
 function lmNewId(){const a="abcdefghjkmnpqrstuvwxyz23456789";let id="";
@@ -5465,9 +5479,10 @@ function mockSettingsMenuHtml(){
   <button type="button" id="mockMenuStart" role="menuitem" ${canStart?"":"disabled"}><b>${startLabel}</b><span>${lobby?"Finalize settings and start the draft now":live&&lmState.status==="live"?"Draft already in progress":mockPaused?"Resume the draft now":"Draft already in progress"}</span></button>
   <button type="button" id="mockMenuDelete" role="menuitem" class="danger" ${canDelete?"":"disabled"}><b>Delete Draft</b><span>${live&&!host?"Only the host can delete this draft":"Delete this draft"}</span></button>
  </div></div>`;}
+let lmFetchErr=null;
 async function lmFetch(id){
- try{const st=await apiGet("mocks/"+id);
-  if(st&&st.id)return st;}catch(e){}
+ try{const st=await apiGet("mocks/"+id);lmFetchErr=null;
+  if(st&&st.id)return st;}catch(e){lmFetchErr=e;}
  return null;}
 async function lmWrite(mutator){
  if(!lmId)return null;
@@ -5512,7 +5527,11 @@ async function lmOpen(id){window.__mockBoardOpen=true;
  const st=await lmFetch(id);
  const status=$("#lmStatus");
  if(!st||st.status==="none"){
-  if(status)status.textContent="Mock not found.";
+  window.__mockBoardOpen=false;
+  const msg=(lmFetchErr&&lmFetchErr.status&&lmFetchErr.status!==404)
+   ?lmErrText(lmFetchErr,"open that mock"):"Mock not found. Check the invite link or ID.";
+  if(status)status.textContent=msg;
+  lmCreateMsg(msg,true);
   lmId=null;return;}
  lmState=st;
  if(["lobby","live","paused"].includes(st.status)&&Date.now()-(st.updatedAt||st.createdAt)>7*864e5){
@@ -5525,20 +5544,41 @@ async function lmOpen(id){window.__mockBoardOpen=true;
  if(st.status==="lobby"||st.status==="expired")lmRenderLobby();
  else mockRenderAll();
  lmMaybeDrive();}
-async function lmCreate(){window.__mockBoardOpen=true;
- if(!me)return;
- const id=lmNewId();
- const st={id,host:me.u,status:"lobby",
-  order:Array.from({length:10},(_,i)=>i===(mockSpotChoice==="random"||mockSpotChoice==null?Math.floor(Math.random()*10):mockSpotChoice-1)?me.u:null),
-  bots:!!($("#lmBots")&&$("#lmBots").checked),
-  timerSec:+($("#mockTimerSel")?$("#mockTimerSel").value:0),
-  deadline:null,pausedLeft:null,picks:[],audit:[],
-  createdAt:Date.now(),updatedAt:Date.now(),v:1};
- lmId=id;lmState=st;
- await apiPost("mocks/"+id,st);
- await lmUpdateIndex(lmSummary(st));
- history.replaceState(null,"","?mock="+id+"#mock");
- lmSync();showTab("mock");lmRenderLobby();}
+let lmCreating=false;
+async function lmCreate(){
+ if(lmCreating)return;
+ if(!me){lmCreateMsg("Log in first, then tap New Mock Draft.",true);
+  if(typeof openLogin==="function")openLogin();return;}
+ lmCreating=true;
+ const btn=$("#lmCreateBtn"),top=$("#mockNewTopBtn"),solo=$("#mockStartBtn");
+ const btnLabel=btn?btn.textContent:"";
+ [btn,top,solo].forEach(b=>{if(b)b.disabled=true;});
+ if(btn)btn.textContent="Creating mock…";
+ lmCreateMsg("Creating your mock draft…",false);
+ const prevId=lmId,prevState=lmState;
+ try{
+  const id=lmNewId();
+  const st={id,host:me.u,status:"lobby",
+   order:Array.from({length:10},(_,i)=>i===(mockSpotChoice==="random"||mockSpotChoice==null?Math.floor(Math.random()*10):mockSpotChoice-1)?me.u:null),
+   bots:!!($("#lmBots")&&$("#lmBots").checked),
+   timerSec:+($("#mockTimerSel")?$("#mockTimerSel").value:0),
+   deadline:null,pausedLeft:null,picks:[],audit:[],
+   createdAt:Date.now(),updatedAt:Date.now(),v:1};
+  await apiPost("mocks/"+id,st);
+  lmId=id;lmState=st;window.__mockBoardOpen=true;
+  try{await lmUpdateIndex(lmSummary(st));}catch(e){/* lobby still opens */}
+  lmCreateMsg("",false);
+  history.replaceState(null,"","?mock="+id+"#mock");
+  lmSync();showTab("mock");lmRenderLobby();
+ }catch(e){
+  lmId=prevId;lmState=prevState;window.__mockBoardOpen=false;
+  document.body.classList.remove("mock-immersive","mock-desktop","mock-board-open");
+  const tm=$("#tab-mock");if(tm&&!prevState)tm.classList.remove("mock-live","mock-lobby");
+  lmCreateMsg(lmErrText(e,"create the mock draft"),true);
+ }finally{
+  lmCreating=false;
+  [btn,top,solo].forEach(b=>{if(b)b.disabled=false;});
+  if(btn)btn.textContent=btnLabel||"New Mock Draft";}}
 function lmExit(){
  lmId=null;lmState=null;mockMode="solo";mockStarted=false;window.__mockLive=false;
  $("#tab-mock").classList.remove("mock-live","mock-lobby");
@@ -5813,7 +5853,9 @@ setInterval(lmPoll,4000);
  const create=$("#lmCreateBtn");if(create)create.onclick=lmCreate;
  const join=$("#lmJoinBtn");if(join)join.onclick=()=>{
   let v=($("#lmJoinInput").value||"").trim();
+  if(!v){lmCreateMsg("Paste a mock invite link or ID first.",true);return;}
   const m=v.match(/[?&]mock=([a-z0-9]+)/i);
+  lmCreateMsg("Joining mock…",false);
   lmOpen(m?m[1]:v);};
  const x=$("#lmViewX");if(x)x.onclick=lmCloseView;
  const wrap=$("#lmViewWrap");if(wrap)wrap.addEventListener("click",e=>{
