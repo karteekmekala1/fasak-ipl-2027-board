@@ -1660,6 +1660,89 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
 .room-pick .pinfo,.mock-pick .pinfo{display:flex;flex-direction:column;min-height:100%}
 .room-pick .pn,.mock-pick .pn{flex:0 1 auto}
 .room-pick .pm,.mock-pick .pm{margin-top:auto;padding-top:3px;white-space:nowrap}
+
+/* ===== Desktop Draft Room: Sleeper app layout Dec 20 ===== */
+@media(min-width:761px){
+ body.room-desktop{overflow:hidden;overscroll-behavior:none}
+ body.room-desktop .topwrap,body.room-desktop #foot,body.room-desktop #chatDock{display:none!important}
+ #tab-room.on{position:fixed;inset:0;z-index:60;width:auto;left:0;transform:none;background:var(--rm-bg);display:flex;flex-direction:column;margin:0;padding:0}
+ #tab-room .room-head{display:none}
+ #roomBody{flex:1;min-height:0;display:flex;flex-direction:column}
+ .room-dmain{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 10px 10px;gap:8px}
+ .room-dmain.lobby{overflow:hidden}
+ .room-lobbyscroll{flex:0 1 46%;min-height:180px;overflow:auto}
+ .room-lobbyscroll .room-panel{margin:0}
+ .room-boardpane{position:relative;flex:0 0 46%;min-height:0;display:flex}
+ .room-dmain[data-pane="full"] .room-boardpane{flex:1 1 auto}
+ .room-dmain[data-pane="full"] .room-lower{display:none}
+ .room-dmain[data-pane="collapsed"] .room-boardpane{flex:0 0 52px}
+ .room-boardpane .room-boardwrap{flex:1;max-height:none;height:100%;border-radius:12px}
+ .room-dmain .room-lower{flex:1 1 auto;min-height:0;margin:0;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:10px;align-items:stretch}
+ .room-dmain .room-card{display:flex;flex-direction:column;min-height:0}
+ .room-dmain .room-tablewrap{flex:1;min-height:0;max-height:none}
+ .room-dmain .room-side{flex:1;min-height:0;max-height:none}
+ .room-dmain .room-pooltools{flex:0 0 auto;position:sticky;top:0;z-index:5;background:var(--rm-panel)}
+ .room-dmain .room-sidetabs{flex:0 0 auto;position:sticky;top:0;z-index:5;background:var(--rm-panel)}
+ .room-mgr .ava{width:34px;height:34px;margin:0 auto 3px;font-size:11px}
+ .room-mgr .mgrname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .room-pane-arrows{position:absolute;right:12px;bottom:12px;z-index:8;display:flex;gap:6px}
+ .room-pane-arrows button{width:38px;height:38px;border-radius:50%;border:1px solid var(--rm-line);background:color-mix(in srgb,var(--rm-panel2) 92%,transparent);color:var(--ink);font-size:17px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer}
+ .room-pane-arrows button:disabled{opacity:.35;cursor:default}
+ .room-nodraft{flex:1;overflow:auto;padding:18px}
+}
+.room-dbanner{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--rm-panel);border-bottom:1px solid var(--rm-line)}
+.room-dback{width:40px;height:40px;border:0;background:transparent;color:var(--ink);font-size:30px;line-height:1;cursor:pointer;flex:0 0 auto}
+.room-dtitle{min-width:0;flex:1}
+.room-dtitle b{display:block;font-size:19px;font-weight:780;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-dtitle span{display:block;color:var(--rm-muted);font-size:12.5px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-dclock{text-align:right;min-width:76px}
+.room-dclock .big{font-size:24px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.room-dclock .lab{font-size:9.5px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--rm-muted);margin-top:3px}
+.room-dicons{display:flex;gap:8px;flex:0 0 auto}
+.room-dicons button{position:relative;width:44px;height:44px;border-radius:9px;border:1px solid var(--rm-line);background:var(--rm-panel2);color:var(--ink);font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.room-dicons button.off{opacity:.45}
+.room-dicons .bdg{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e05f5f;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.room-dstatus{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:7px 16px;background:var(--rm-panel);border-bottom:1px solid var(--rm-line);font-size:13px;font-weight:680;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.room-dstatus .muted{color:var(--rm-muted);font-weight:560}
+.room-autoroll{margin-left:auto;flex:0 0 auto;border:1px solid var(--rm-line);background:var(--rm-panel2);color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:750;font-size:12.5px;cursor:pointer}
+.room-autoroll.on{background:var(--accent);color:#04231d;border-color:var(--accent)}
+.room-seatbtn{border:1px solid var(--rm-line);background:var(--rm-panel);color:var(--accent);border-radius:8px;padding:6px 9px;font-size:11.5px;font-weight:750;cursor:pointer;flex:0 0 auto}
+.room-order li.open{border-style:dashed;opacity:.85}
+.room-settingswrap{position:fixed;inset:0;z-index:90;background:rgba(2,6,16,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.room-settings{width:min(980px,100%);max-height:92dvh;overflow:hidden;display:grid;grid-template-columns:230px 1fr;background:var(--rm-panel);border:1px solid var(--rm-line);border-radius:16px;color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.room-setnav{padding:22px 14px;border-right:1px solid var(--rm-line);display:flex;flex-direction:column;gap:6px}
+.room-setnav button{text-align:left;border:0;background:transparent;color:var(--ink);border-radius:10px;padding:13px 14px;font-size:15px;font-weight:680;cursor:pointer}
+.room-setnav button.on{background:var(--rm-panel2)}
+.room-setbody{padding:26px 30px;overflow-y:auto;min-height:0}
+.room-setbody h3{margin:0;font-size:22px;font-weight:780}
+.room-setbody .sub{color:var(--rm-muted);font-size:13px;font-weight:560;margin:5px 0 24px}
+.room-setx{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--rm-line);background:var(--rm-panel2);color:var(--ink);font-size:18px;cursor:pointer;z-index:2}
+.room-settings{position:relative}
+.room-field{margin:0 0 22px}
+.room-field label,.room-field .lab{display:block;color:var(--rm-muted);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.room-field input[type=text]{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1px solid var(--rm-line);color:var(--ink);font-size:16px;font-weight:650;padding:8px 2px;outline:none}
+.room-field select{background:var(--rm-panel2);border:1px solid var(--rm-line);color:var(--ink);border-radius:9px;padding:9px 12px;font-weight:700}
+.room-seg{display:flex;border:1px solid var(--rm-line);border-radius:9px;overflow:hidden;max-width:560px}
+.room-seg div{flex:1;text-align:center;padding:11px 6px;font-weight:750;background:var(--rm-panel2)}
+.room-seg div.on{background:var(--accent);color:#04231d}
+.room-seg small{display:block;font-size:11px;font-weight:650;opacity:.75;margin-top:2px}
+.room-toggle{display:flex;align-items:center;gap:10px;font-weight:680;font-size:14px;padding:7px 0}
+.room-toggle input{width:20px;height:20px;accent-color:var(--accent)}
+.room-setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.room-setgrid div{background:var(--rm-panel2);border:1px solid var(--rm-line);border-radius:11px;padding:12px;font-weight:700}
+.room-setgrid small{display:block;color:var(--rm-muted);font-weight:600;margin-top:3px}
+.room-update{background:var(--accent);color:#04231d;border:0;border-radius:9px;padding:13px 34px;font-weight:850;letter-spacing:.06em;cursor:pointer;margin-top:8px}
+.room-update:disabled{opacity:.45;cursor:default}
+.room-audit{max-height:300px;overflow:auto;border:1px solid var(--rm-line);border-radius:11px;padding:8px 12px}
+@media(max-width:760px){
+ .room-mgr .ava{display:none}
+ .room-settingswrap{padding:0;align-items:flex-end}
+ .room-settings{grid-template-columns:1fr;max-height:94dvh;border-radius:18px 18px 0 0}
+ .room-setnav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--rm-line);padding:12px 42px 10px 10px}
+ .room-setnav button{white-space:nowrap;padding:9px 11px;font-size:13px}
+ .room-setbody{padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+ .room-dbanner{display:none}
+}
 </style>
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
 <div class="topwrap"><header class="top">
@@ -2009,7 +2092,7 @@ function showTab(t){
  const secs=nav==="history"?["history",histView]:(TAB_SECTIONS[nav]||[nav]);
  renderHistSeg();
  $$("section.tab").forEach(s=>s.classList.toggle("on",secs.includes(s.id.replace("tab-",""))));
- renderNav();if(nav!=="room")document.body.classList.remove("room-immersive");
+ renderNav();if(nav!=="room"){document.body.classList.remove("room-immersive");document.body.classList.remove("room-desktop");}
  window.scrollTo(0,0);syncTopbar();if(window.__chatDockReady)updateChatDock();if(nav==="room"&&typeof roomOnShow==="function")roomOnShow();if(nav==="home"&&typeof renderHome==="function")renderHome();}
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{
  if(b.dataset.main){showTab(b.dataset.main);return;}
@@ -3079,6 +3162,9 @@ document.addEventListener("visibilitychange",()=>{if(me&&!document.hidden)fetchC
    the backstop. Queues sync per manager so timer auto-pick can use them. */
 let roomState=null,roomRole="ALL",roomSide="queue",roomMtab="players",roomTeamView=null,roomSort={key:"rank",dir:1};
 let roomSheetSnap="half",roomCommOpen=false,roomScrollMem={},roomLastPickCount=-1,roomSheetDragged=false;
+let roomSettingsOpen=false,roomSettingsTab="general",roomAutoRoll=false,roomAutoRollBusy=false;
+let roomPane=localStorage.getItem("fasakipl-room-pane")||"split";if(!["split","full","collapsed"].includes(roomPane))roomPane="split";
+let roomSound=localStorage.getItem("fasakipl-room-sound")==="1",roomNotify=localStorage.getItem("fasakipl-room-notify")==="1";
 const roomIsMobile=()=>window.matchMedia("(max-width:760px)").matches;
 let roomQueue=[];try{roomQueue=JSON.parse(localStorage.getItem("fasakipl-room-queue")||"[]");}catch(e){roomQueue=[];}
 let roomBusy=false,roomAutoBusy=false,roomAutoKey="",roomSyncMsg="",roomPollN=0,roomPresence={},roomReady={};
@@ -3094,13 +3180,13 @@ function roomLegal(st,p,mgr,round){
  if(st.picks.some(x=>x.name===p.name))return "Drafted";
  const counts=roomCounts(st,mgr),caps={WK:2,BAT:6,AR:4,BOWL:6};
  if(counts[p.role]>=caps[p.role])return p.role+" cap reached for a legal XI";
- if(round<=4&&roomFirst4(st,mgr).includes(p.role))return "Role already taken in first 4 rounds";
+ if(st.first4!==false&&round<=4&&roomFirst4(st,mgr).includes(p.role))return "Role already taken in first 4 rounds";
  const picksLeft=13-roomRoster(st,mgr).length;
  const after={...counts};after[p.role]++;
  const mins={WK:1,BAT:2,AR:1,BOWL:2};let need=0;
  MOCK_ROLES.forEach(r=>need+=Math.max(0,mins[r]-after[r]));
  if(need>picksLeft-1)return "Must fill XI minimums";
- if(round<=4){const taken=new Set([...roomFirst4(st,mgr),p.role]);if(4-taken.size>4-round)return "Must complete first 4";}
+ if(st.first4!==false&&round<=4){const taken=new Set([...roomFirst4(st,mgr),p.role]);if(4-taken.size>4-round)return "Must complete first 4";}
  return "";}
 function roomBestLegal(st,mgr,round,queue){
  const q=(queue||[]).map(n=>mockByName[n]).find(p=>p&&!roomLegal(st,p,mgr,round));
@@ -3117,7 +3203,9 @@ async function fetchRoom(){
  const d=await roomFetchRaw();
  if(d===undefined){roomSyncMsg="Sync failed, retrying…";roomRenderSync();return;}
  const changed=JSON.stringify(d)!==JSON.stringify(roomState);
- roomState=d;roomSyncMsg=d?"Live sync · updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"}):"";
+ const _prevPicks=roomState&&roomState.picks?roomState.picks.length:-1;
+ roomState=d;
+ if(changed&&d&&d.picks&&_prevPicks>=0&&d.picks.length>_prevPicks){roomPickAlert(d);}roomSyncMsg=d?"Live sync · updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"}):"";
  if(changed){renderRoom();if(currentTab==="home"&&typeof renderHome==="function")renderHome();}else roomRenderSync();
  if(d&&d.status==="lobby")roomFetchReady();
  roomMaybeAuto();}
@@ -3182,9 +3270,11 @@ async function roomFetchPresence(){
    if(r.ok){const d=await r.json();if(d&&d.ts)out[u]=d.ts;}}catch(e){}}));
  roomPresence=out;}
 function roomOnline(u){return roomPresence[u]&&Date.now()-roomPresence[u]<50000;}
+function roomBeep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=roomBeep.ctx||(roomBeep.ctx=new C());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.36);}catch(e){}}
+function roomPickAlert(st){const mine=me&&roomOnClock(st)===me.u;if(roomSound)roomBeep();if(roomNotify&&mine&&"Notification" in window&&Notification.permission==="granted"){try{new Notification("Fasak IPL HQ",{body:"You are on the clock"});}catch(e){}}}
 async function roomMaybeAuto(){
  const st=roomState;
- if(!st||st.status!=="live"||!st.deadline||Date.now()<st.deadline||roomAutoBusy||!me)return;
+ if(!st||st.status!=="live"||st.autoExpiry===false||!st.deadline||Date.now()<st.deadline||roomAutoBusy||!me)return;
  const key=st.picks.length+":"+st.deadline;
  if(key===roomAutoKey)return;roomAutoKey=key;roomAutoBusy=true;
  try{
@@ -3215,12 +3305,78 @@ function roomRenderSync(){
  const [big,lab]=roomClockText();
  const b=$("#roomClockBig"),l=$("#roomClockLab");
  const bm=$("#roomClockBigM"),lm=$("#roomClockLabM");
+ const bd=$("#roomClockBigD"),ld=$("#roomClockLabD");
+ if(bd)bd.textContent=big;if(ld)ld.textContent=lab;
  if(bm){bm.textContent=big;bm.className="big"+(big.endsWith("s")&&parseInt(big)<=10?" danger":big.endsWith("s")&&parseInt(big)<=20?" warn":"");}
  if(lm)lm.textContent=lab;
  if(b){b.textContent=big;b.classList.toggle("warn",/^\d+s$/.test(big)&&parseInt(big)<=15&&parseInt(big)>5);
   b.classList.toggle("danger",/^\d+s$/.test(big)&&parseInt(big)<=5);}
  if(l)l.textContent=lab;
  const s=$("#roomSync");if(s)s.textContent=roomSyncMsg;}
+
+function roomBannerHtml(st){
+ const unread=typeof chatUnread==="function"?chatUnread():0;
+ const timer=st&&st.timerSec?st.timerSec+" sec per pick":"No timer";
+ const name=(st&&st.name)||"Fasak IPL 27";
+ return `<div class="room-dbanner">
+  <button class="room-dback" id="roomBackBtn" aria-label="Back to main page">‹</button>
+  <div class="room-dtitle"><b>Fasak IPL HQ</b><span>${esc(name)} · ${timer} · 10 teams · 13 rounds · Snake</span></div>
+  <div class="room-dclock"><div class="big" id="roomClockBigD">—</div><div class="lab" id="roomClockLabD">Draft room</div></div>
+  <div class="room-dicons">
+   <button id="roomBellBtn" class="${roomNotify?"":"off"}" aria-label="Notifications ${roomNotify?"on":"off"}" title="Notifications">🔔${unread?`<span class="bdg">${unread>99?"99+":unread}</span>`:""}</button>
+   <button id="roomSoundBtn" class="${roomSound?"":"off"}" aria-label="Pick sound ${roomSound?"on":"off"}" title="Pick sound">${roomSound?"🔊":"🔇"}</button>
+   <button id="roomThemeBtn" aria-label="Toggle dark light mode" title="Dark / light">◐</button>
+   <button id="roomChatBtn" aria-label="Open draft chat" title="Chat">💬${unread?`<span class="bdg">${unread>99?"99+":unread}</span>`:""}</button>
+   <button id="roomGearBtnD" aria-label="Draft settings" title="Draft settings">⚙</button>
+  </div></div>`;}
+function roomSettingsHtml(st){
+ if(!roomSettingsOpen||!st)return "";
+ const comm=roomIsComm(),dis=comm?"":"disabled";
+ const tabs=[["general","General Settings"],["roster","Roster Settings"],["order","Draft Order"],["controls","Draft Controls"]];
+ let body="";
+ if(roomSettingsTab==="general"){
+  body=`<h3>General Draft Settings</h3><div class="sub">Set draft name, timer, and start controls</div>
+  <div class="room-field"><label for="roomNameInput">Draft name</label><input type="text" id="roomNameInput" value="${esc(st.name||"Fasak IPL 27")}" ${dis}></div>
+  <div class="room-field"><span class="lab">Draft type</span><div class="room-seg"><div class="on">Snake<small>Default</small></div><div>Linear<small>Locked</small></div><div>Auction<small>Locked</small></div></div></div>
+  <div class="room-field"><span class="lab">Teams / rounds</span><div class="room-seg"><div class="on">10<small>Teams</small></div><div class="on">13<small>Rounds</small></div></div></div>
+  <div class="room-field"><label for="roomTimerSel">Timer per pick</label><select id="roomTimerSel" ${dis}>${[0,30,60,90,120].map(v=>`<option value="${v}"${st.timerSec===v?" selected":""}>${v?v+" sec":"Off"}</option>`).join("")}</select></div>
+  <label class="room-toggle"><input type="checkbox" id="roomAutoExpiry" ${st.autoExpiry===false?"":"checked"} ${dis}> Auto-pick when timer expires</label>
+  ${comm?`<div class="room-btns">
+   ${st.status==="lobby"?`<button class="btn small" id="roomStartBtn">Start draft</button>`:""}
+   ${st.status==="live"?`<button class="btn ghost small" id="roomPauseBtn">Pause</button>`:""}
+   ${st.status==="paused"?`<button class="btn small" id="roomResumeBtn">Resume</button>`:""}
+  </div><button class="room-update" id="roomSettingsUpdate">UPDATE</button>`:`<div class="room-note">Read only. Commissioner edits settings.</div>`}`;
+ }else if(roomSettingsTab==="roster"){
+  body=`<h3>Roster Settings</h3><div class="sub">Squad 13 · Starting XI + 2 bench</div>
+  <div class="room-setgrid"><div>WK<small>1 to 2</small></div><div>BAT<small>2 to 6</small></div><div>AR<small>1 to 4</small></div><div>BOWL<small>2 to 6</small></div>
+  <div>Captain<small>2x points</small></div><div>Vice captain<small>1.5x points</small></div></div>
+  <div style="height:14px"></div>
+  <label class="room-toggle"><input type="checkbox" id="roomFirst4" ${st.first4===false?"":"checked"} ${dis}> First 4 rounds one each WK / BAT / AR / BOWL</label>
+  ${comm?`<button class="room-update" id="roomSettingsUpdate">UPDATE</button>`:`<div class="room-note">Read only. Commissioner edits settings.</div>`}`;
+ }else if(roomSettingsTab==="order"){
+  body=`<h3>Draft Order</h3><div class="sub">${st.status==="lobby"?(st.seatsLocked?"Seats locked by commissioner":"Members can claim seats in the lobby"):"Order locked after start"}</div>
+  <ol class="room-order">${st.order.map((u,i)=>`<li class="${u?"":"open"}"><span class="seat">${i+1}</span>${u?avatarHtml(u,"","ava"):""}
+   <span class="nm">${u?esc(u)+(me&&u===me.u?" (you)":""):"Open seat"}</span>
+   ${comm&&st.status==="lobby"?`<span class="mv"><button data-room-mv="${i}:-1" ${i===0?"disabled":""} aria-label="Move up">↑</button><button data-room-mv="${i}:1" ${i===9?"disabled":""} aria-label="Move down">↓</button></span>`:""}
+  </li>`).join("")}</ol>
+  ${comm&&st.status==="lobby"?`<div class="room-btns"><button class="btn ghost small" id="roomRandomBtn">Randomize order</button>
+   <button class="btn ghost small" id="roomReverseBtn">Reverse order</button>
+   <button class="btn ghost small" id="roomLockSeatsBtn">${st.seatsLocked?"Unlock seats":"Lock seats"}</button></div>`:""}`;
+ }else{
+  body=`<h3>Draft Controls</h3><div class="sub">Commissioner controls and audit log</div>
+  ${comm?`<div class="room-btns">
+   ${(st.status==="live"||st.status==="paused")?`<button class="btn ghost small" id="roomForceBtn">Force auto-pick</button>`:""}
+   ${st.picks.length?`<button class="btn ghost small" id="roomUndoBtn">Undo last pick</button>`:""}
+   ${st.status!=="lobby"?`<button class="btn ghost small" id="roomResetBtn">Reset to lobby</button>`:""}
+   <button class="btn ghost small" id="roomDeleteBtn">Delete draft</button></div>`
+  :`<div class="room-note">Read only. Commissioner controls the draft.</div>`}
+  <div class="room-field" style="margin-top:20px"><span class="lab">Audit log</span>
+  <div class="room-audit">${(st.audit||[]).slice().reverse().map(a=>`<div class="room-logrow"><span>${esc(a.action)}</span><span class="who">${esc(a.by||"")}</span></div>`).join("")||`<div class="room-empty">No audit entries</div>`}</div></div>`;
+ }
+ return `<div class="room-settingswrap" id="roomSettingsWrap"><div class="room-settings" role="dialog" aria-modal="true" aria-label="Draft settings">
+  <button class="room-setx" id="roomSettingsX" aria-label="Close settings">×</button>
+  <div class="room-setnav">${tabs.map(([v,l])=>`<button data-room-settab="${v}" class="${roomSettingsTab===v?"on":""}">${l}</button>`).join("")}</div>
+  <div class="room-setbody">${body}</div></div></div>`;}
 function roomCommBar(st){
  if(!roomIsComm())return "";
  const live=st.status==="live",paused=st.status==="paused",lobby=st.status==="lobby";
@@ -3238,22 +3394,29 @@ function roomCommBar(st){
  ${!lobby?`<button class="btn ghost small" id="roomResetBtn">Reset to lobby</button>`:""}
  <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div></div>`;}
 function roomLobbyHtml(st){
- const readyCount=st.order.filter(u=>roomReady[u]).length;
+ const readyCount=st.order.filter(u=>u&&roomReady[u]).length;
  const mine=me&&roomReady[me.u];
+ const mySeat=me?st.order.indexOf(me.u):-1;
+ const canClaim=!st.seatsLocked;
  return `<div class="room-panel"><h3>Lobby</h3>
- <div class="room-note">Snake draft · 13 rounds · first 4 rounds one each WK / BAT / BOWL / AR · timer ${st.timerSec?st.timerSec+" sec":"off"} · ${readyCount}/10 ready. Star players below to build your queue before the start. Timer auto-pick uses your queue first.</div>
- <ol class="room-order">${st.order.map((u,i)=>`<li><span class="seat">${i+1}</span>${avatarHtml(u,"","ava")}
-  <span class="nm">${esc(u)}${me&&u===me.u?" (you)":""}</span>
-  <span class="ready${roomReady[u]?" on":""}">${roomReady[u]?"Ready":roomOnline(u)?"Online":"—"}</span>
-  ${roomIsComm()?`<span class="mv"><button data-room-mv="${i}:-1" ${i===0?"disabled":""} aria-label="Move ${esc(u)} up">↑</button><button data-room-mv="${i}:1" ${i===9?"disabled":""} aria-label="Move ${esc(u)} down">↓</button></span>`:""}
+ <div class="room-note">Snake draft · 13 rounds · first 4 rounds one each WK / BAT / BOWL / AR · timer ${st.timerSec?st.timerSec+" sec":"off"} · ${readyCount}/10 ready. ${st.seatsLocked?"Seats locked by commissioner.":"Tap Sit here to claim a seat, swap seats, or leave your seat."} Star players below to build your queue.</div>
+ <ol class="room-order">${st.order.map((u,i)=>`<li class="${u?"":"open"}"><span class="seat">${i+1}</span>${u?avatarHtml(u,"","ava"):""}
+  <span class="nm">${u?esc(u)+(me&&u===me.u?" (you)":""):"Open seat"}</span>
+  <span class="ready${u&&roomReady[u]?" on":""}">${u?(roomReady[u]?"Ready":roomOnline(u)?"Online":"—"):"Open"}</span>
+  ${canClaim&&me&&u!==me.u&&(mySeat>=0||!u)?`<button class="room-seatbtn" data-room-seat="${i}">${u?"Swap here":"Sit here"}</button>`:""}
+  ${canClaim&&me&&u===me.u?`<button class="room-seatbtn" data-room-leave="1">Leave seat</button>`:""}
+  ${roomIsComm()?`<span class="mv"><button data-room-mv="${i}:-1" ${i===0?"disabled":""} aria-label="Move seat ${i+1} up">↑</button><button data-room-mv="${i}:1" ${i===9?"disabled":""} aria-label="Move seat ${i+1} down">↓</button></span>`:""}
  </li>`).join("")}</ol>
- <div class="room-btns"><button class="btn small" id="roomReadyBtn">${mine?"Not ready":"I'm ready"}</button>
- <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div></div>
- ${roomCommBar(st)}`;}
+ ${mySeat<0?`<div class="room-note">You are not seated. Tap Sit here on an open seat.</div>`:""}
+ <div class="room-btns"><button class="btn small" id="roomReadyBtn" ${mySeat<0?"disabled":""}>${mine?"Not ready":"I'm ready"}</button>
+ ${roomIsComm()?`<button class="btn ghost small" id="roomLockSeatsBtn">${st.seatsLocked?"Unlock seats":"Lock seats"}</button>
+ <button class="btn ghost small" id="roomRandomBtn">Randomize order</button>
+ <button class="btn small" id="roomStartBtn">Start draft</button>`:""}
+ <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div></div>`;}
 function pickNameCls(n){const l=mockShort(n).length;return l>20?"pn xlong":l>14?"pn long":"pn";}
 function roomBoardHtml(st){
  const cur=st.picks.length,on=roomOnClock(st);
- let h=st.order.map((m,i)=>`<div class="room-mgr${me&&m===me.u?" me":""}${on===m?" onclock":""}">${esc(m)}${me&&m===me.u?" (you)":""}</div>`).join("");
+ let h=st.order.map((m,i)=>`<div class="room-mgr${me&&m===me.u?" me":""}${on===m?" onclock":""}">${m?avatarHtml(m,"","ava"):""}<span class="mgrname">${m?esc(m)+(me&&m===me.u?" (you)":""):"Open"}</span></div>`).join("");
  for(let r=1;r<=13;r++)for(let c=0;c<10;c++){
   const idx=(r-1)*10+(r%2===1?c:9-c),pick=st.picks[idx];
   if(!pick){h+=`<div class="room-cell empty${idx===cur&&st.status!=="complete"?" next":""}">${r}.${(idx%10)+1}</div>`;continue;}
@@ -3275,7 +3438,7 @@ function roomPoolHtml(st){
  const _th=(k,l,cls)=>`<th class="${cls||""} sortable${_sk===k?" on":""}" data-room-sort="${k}" role="button" tabindex="0" aria-sort="${_sk===k?(_sd===1?"ascending":"descending"):"none"}" title="Sort by ${l}">${l}${_sk===k?`<span class="sarrow">${_sd===1?"▲":"▼"}</span>`:""}</th>`;
  return `<div class="room-card room-poolcard"><div class="room-pooltools">
  <input class="search" id="roomSearch" placeholder="Find player…" autocomplete="off">
- <div class="chips" id="roomChips">${["ALL",...MOCK_ROLES].map(r=>`<button class="chip${r===roomRole?" on":""}" data-room-role="${r}">${r}</button>`).join("")}</div></div>
+ <div class="chips" id="roomChips">${["ALL",...MOCK_ROLES].map(r=>{const n=mockPool.filter(p=>!drafted.has(p.name)&&(r==="ALL"||p.role===r)).length;return `<button class="chip${r===roomRole?" on":""}" data-room-role="${r}">${r} ${n}</button>`;}).join("")}</div></div>
  <div class="room-tablewrap"><table class="room-table" id="roomPool">
  <thead><tr>${_th("rank","RK","c-rk")}<th class="l">PLAYER</th>${_th("proj","PROJ","c-num")}${_th("pts26","2026","c-num")}<th class="c-act"></th><th class="c-draft"></th></tr></thead><tbody>
  ${rows.map(p=>{const why=me?roomLegal(st,p,me.u,round):"";
@@ -3293,12 +3456,17 @@ function roomSideHtml(st,bare){
  let body="";
  if(roomSide==="queue"){
   const items=roomQueue.filter(n=>!drafted.has(n)).map(n=>mockByName[n]).filter(Boolean);
-  body=items.length?items.map((p,i)=>{const why=me?roomLegal(st,p,me.u,round):"";
+  body=`<div class="room-btns" style="margin:0 0 8px;justify-content:space-between"><span class="room-status">AUTO-PICK</span>
+   <button class="room-autoroll${roomAutoRoll?" on":""}" id="roomAutoRollBtn" style="margin:0" aria-pressed="${roomAutoRoll}">${roomAutoRoll?"Stop auto-picks":"Auto-pick until my turn"}</button></div>`+(items.length?items.map((p,i)=>{const why=me?roomLegal(st,p,me.u,round):"";
    return `<div class="room-qrow">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${i+1}. ${esc(p.name)}</div>
    <div class="meta">${p.role} · ${esc(p.team)} · Proj ${p.proj}${why?" · "+esc(why):""}</div></div>
    <span class="mv"><button data-room-qup="${i}" ${i===0?"disabled":""} aria-label="Move up">↑</button><button data-room-qdown="${i}" ${i===items.length-1?"disabled":""} aria-label="Move down">↓</button><button data-room-qdel="${esc(p.name)}" aria-label="Remove">×</button></span>
    <button class="draftbtn" data-room-draft="${esc(p.name)}" ${myTurn&&!why?"":"disabled"}>Draft</button></div>`;}).join("")
-   :`<div class="room-empty">No players in your queue<br>Tap ★ in the player pool.<br>Timer auto-pick uses this queue first.</div>`;
+   :`<div class="room-empty">No players in your queue<br>Tap ★ in the player pool.<br>Timer auto-pick uses this queue first.</div>`);
+ }else if(roomSide==="chat"){
+  body=`<div class="room-chatpane"><div class="room-chatfeed" id="roomChatFeed">${chatFeedHtml(me&&me.u==="karteek")}</div>
+  <div class="room-chatbar"><input id="roomChatInput" placeholder="Message as ${esc(me?me.u:"")}…" autocomplete="off">
+  <button class="btn small" id="roomChatSend">Send</button></div></div>`;
  }else if(roomSide==="team"){
   const view=roomTeamView||(me&&me.u)||st.order[0];
   const roster=roomRoster(st,view);
@@ -3316,7 +3484,7 @@ function roomSideHtml(st,bare){
  }
  if(bare)return `<div class="room-side">${body}</div>`;
  return `<div class="room-card room-sidecard"><div class="room-sidetabs">
- ${[["queue","QUEUE"],["team","TEAM"],["log","LOG"]].map(([v,l])=>`<button data-room-side="${v}" class="${roomSide===v?"on":""}">${l}</button>`).join("")}
+ ${[["queue","QUEUE"],["team","TEAM"],["chat","CHAT"]].map(([v,l])=>`<button data-room-side="${v}" class="${roomSide===v?"on":""}">${l}</button>`).join("")}
  </div><div class="room-side">${body}</div></div>`;}
 function roomFinalHtml(st){
  if(st.status!=="complete")return "";
@@ -3357,7 +3525,7 @@ function roomMobileHtml(st){
   <div class="ttl"><b>${st.status==="complete"?"Draft complete":st.status==="paused"?"Draft paused":"Fasak IPL 27 Draft"}</b>
   <span>${st.status==="complete"?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall"}</span></div>
   <div class="room-mclock"><div class="big" id="roomClockBigM">—</div><div class="lab" id="roomClockLabM">On the clock</div></div>
-  ${roomIsComm()?`<button class="gear" id="roomGearBtn" aria-label="Commissioner controls">⚙</button>`:`<span style="width:36px"></span>`}
+  <button class="gear" id="roomGearBtn" aria-label="Draft settings">⚙</button>
  </div>
  <div class="room-mstatus"><span>${st.status==="complete"?"Draft complete":on===(me&&me.u)?"You are on the clock":esc(on||"")+" is picking"}</span>
  <span class="muted">${myIdx>i?(myIdx-i)+" picks until you":myIdx===i?"Your pick":""}</span>
@@ -3369,7 +3537,7 @@ function roomMobileHtml(st){
   <div class="room-sheet-tabs" id="roomSheetTabs">${tabs.map(([v,l,n])=>`<button data-room-mtab="${v}" class="${roomMtab===v?"on":""}">${l}${n?`<span class="bdg">${n>99?"99+":n}</span>`:""}</button>`).join("")}</div>
   <div class="room-sheet-body" id="roomSheetBody">${roomSheetPaneHtml(st)}</div>
  </div>
- ${roomCommOpen&&roomIsComm()?`<div class="room-commwrap" id="roomCommWrap">${roomCommBar(st)}</div>`:""}`;}
+ ${roomSettingsHtml(st)}`;}
 function bindRoomSheet(){
  const sh=$("#roomSheet");if(!sh)return;
  roomApplySheet(false);
@@ -3409,9 +3577,7 @@ function bindRoomSheet(){
   if(roomSheetDragged)return;
   roomSetSnap(roomSheetSnap==="min"?"half":roomSheetSnap==="half"?"full":"min");};
  const exit=$("#roomExitBtn");if(exit)exit.onclick=()=>showTab("home");
- const gear=$("#roomGearBtn");if(gear)gear.onclick=()=>{roomCommOpen=true;renderRoom();};
- const wrap=$("#roomCommWrap");
- if(wrap)wrap.addEventListener("click",e=>{if(e.target===wrap){roomCommOpen=false;renderRoom();}});
+ const gear=$("#roomGearBtn");if(gear)gear.onclick=()=>{roomSettingsOpen=true;renderRoom();};
  const cs=$("#roomChatSend"),ci=$("#roomChatInput");
  if(cs&&ci){cs.onclick=()=>sendChat(ci);
   ci.addEventListener("keydown",e=>{if(e.key==="Enter")sendChat(ci);});
@@ -3421,46 +3587,57 @@ function bindRoomSheet(){
 function renderRoom(){
  const body=$("#roomBody");if(!body)return;
  const searchEl=$("#roomSearch"),searchVal=searchEl?searchEl.value:"",searchFocus=document.activeElement===searchEl;
+ const nameEl=$("#roomNameInput"),nameVal=nameEl?nameEl.value:null,nameFocus=document.activeElement===nameEl;
  const _bw0=$("#roomMBoard")||$("#roomBoardWrap");
  if(_bw0)roomScrollMem.board={l:_bw0.scrollLeft,t:_bw0.scrollTop};
  const _sb0=$("#roomSheetBody");
  if(_sb0)roomScrollMem["sheet:"+roomMtab]=_sb0.scrollTop;
+ const _pw0=$(".room-tablewrap");if(_pw0)roomScrollMem.pool=_pw0.scrollTop;
+ const _sd0=$(".room-side");if(_sd0)roomScrollMem.side=_sd0.scrollTop;
  const st=roomState;
  if(!["players","queue","team","chat"].includes(roomMtab))roomMtab="players";
+ if(roomSide==="log")roomSide="queue";
  const _immersive=!!(st&&st.status!=="lobby"&&roomIsMobile()&&currentTab==="room");
+ const _desktop=!!(!roomIsMobile()&&currentTab==="room");
  document.body.classList.toggle("room-immersive",_immersive);
+ document.body.classList.toggle("room-desktop",_desktop);
  $("#tab-room").dataset.mtab=roomMtab;
  if(!st){
-  body.innerHTML=`<div class="room-panel"><h3>No draft created yet</h3>
+  body.innerHTML=(_desktop?roomBannerHtml(null):"")+`<div class="room-nodraft"><div class="room-panel"><h3>No draft created yet</h3>
   <div class="room-note">The commissioner creates the draft, sets or randomizes the order, everyone marks ready in the lobby, then the draft starts live for all 10 managers. Snake, 13 rounds, first 4 rounds one each WK / BAT / BOWL / AR.</div>
   <div class="room-btns">${roomIsComm()?`<button class="btn small" id="roomCreateBtn">Create draft</button>`:`<span class="room-status">Waiting for commissioner to create the draft.</span>`}
-  <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div></div>`;
+  <span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div></div></div>`;
  }else if(st.status==="lobby"){
-  body.innerHTML=roomLobbyHtml(st)+(roomIsMobile()
-   ?`<div class="room-lower-m">${roomPoolHtml(st)}</div>`
-   :`<div class="room-lower">${roomPoolHtml(st)}${roomSideHtml(st)}</div>`);
+  if(roomIsMobile())body.innerHTML=roomLobbyHtml(st)+`<div class="room-lower-m">${roomPoolHtml(st)}</div>`+roomSettingsHtml(st);
+  else body.innerHTML=roomBannerHtml(st)+`<div class="room-dmain lobby" data-pane="${roomPane}">
+   <div class="room-lobbyscroll">${roomLobbyHtml(st)}</div>
+   <div class="room-lower">${roomPoolHtml(st)}${roomSideHtml(st)}</div></div>`+roomSettingsHtml(st);
  }else{
   const on=roomOnClock(st),i=st.picks.length,round=roomRoundOf(Math.min(i,129));
   const myIdx=me?roomNextIdxFor(me.u):-1;
   const f4=me?MOCK_ROLES.map(r=>`<span class="${roomFirst4(st,me.u).includes(r)?"done":""}">${r}${roomFirst4(st,me.u).includes(r)?" ✓":""}</span>`).join(""):"";
   if(_immersive){body.innerHTML=roomMobileHtml(st);}
-  else body.innerHTML=`
-  <div class="room-strip">${st.order.map((m,si)=>`<div class="room-seat${me&&m===me.u?" me":""}${on===m?" onclock":""}">
-   ${avatarHtml(m,"","ava")}<div class="nm">${esc(m)}${me&&m===me.u?" (you)":""}</div>
-   <div class="note">Spot ${si+1} · ${roomRoster(st,m).length}/13</div></div>`).join("")}</div>
-  <div class="room-onclock"><span class="big">${st.status==="complete"?"Draft complete":st.status==="paused"?"Paused · "+esc(on||"")+" on the clock":on===(me&&me.u)?"You are on the clock":esc(on||"")+" is picking"}</span>
+  else body.innerHTML=roomBannerHtml(st)+`
+  <div class="room-dstatus"><span>${st.status==="complete"?"Draft complete":st.status==="paused"?"Paused · "+esc(on||"")+" on the clock":on===(me&&me.u)?"You are on the clock":esc(on||"")+" is picking"}</span>
   <span class="muted">${st.status==="complete"?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall"+(myIdx>i?" · "+(myIdx-i)+" picks until you":"")}</span>
-  <span class="first4">${f4}</span><span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span></div>
-  ${roomBoardHtml(st)}
-  ${roomFinalHtml(st)}
-  <div class="room-lower">${roomPoolHtml(st)}${roomSideHtml(st)}</div>
-  ${roomCommBar(st)}
-  `;
+  <span class="first4">${f4}</span><span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span>
+  ${st.status!=="complete"?`<button class="room-autoroll${roomAutoRoll?" on":""}" id="roomAutoRollBtnTop" aria-pressed="${roomAutoRoll}">${roomAutoRoll?"Stop auto-picks":"Auto-pick until my turn"}</button>`:""}</div>
+  <div class="room-dmain" data-pane="${roomPane}">
+   <div class="room-boardpane">${roomBoardHtml(st)}
+    <div class="room-pane-arrows">
+     <button id="roomPaneUp" aria-label="Expand board" title="Expand board" ${roomPane==="full"?"disabled":""}>⌃</button>
+     <button id="roomPaneDown" aria-label="Collapse board" title="Collapse board" ${roomPane==="collapsed"?"disabled":""}>⌄</button>
+    </div></div>
+   <div class="room-lower">${roomPoolHtml(st)}${roomSideHtml(st)}</div>
+  </div>`+roomSettingsHtml(st);
  }
  roomRenderSync();bindRoom();bindRoomSheet();
  const _sb=$("#roomSheetBody");
  if(_sb&&roomScrollMem["sheet:"+roomMtab]!=null&&roomMtab!=="chat")_sb.scrollTop=roomScrollMem["sheet:"+roomMtab];
  if(_sb&&roomMtab==="chat")_sb.scrollTop=_sb.scrollHeight;
+ const _pw=$(".room-tablewrap");if(_pw&&roomScrollMem.pool!=null)_pw.scrollTop=roomScrollMem.pool;
+ const _sd=$(".room-side");if(_sd&&roomScrollMem.side!=null&&roomSide!=="chat")_sd.scrollTop=roomScrollMem.side;
+ if(_sd&&roomSide==="chat")_sd.scrollTop=_sd.scrollHeight;
  const bw=$("#roomMBoard")||$("#roomBoardWrap");
  if(bw&&st&&st.order){
   const pickChanged=st.picks.length!==roomLastPickCount;
@@ -3470,9 +3647,11 @@ function renderRoom(){
    const inner=bw.querySelector(".room-board");
    const w=inner?inner.scrollWidth:bw.scrollWidth;
    bw.scrollLeft=Math.max(0,seat*(w/10)-bw.clientWidth/2+(w/20));
-   if(roomScrollMem.board)bw.scrollTop=roomScrollMem.board.t;}}
+   const row=Math.floor(Math.min(st.picks.length,129)/10);
+   bw.scrollTop=Math.max(0,row*58-bw.clientHeight/2+40);}}
  if(searchVal){const s=$("#roomSearch");if(s){s.value=searchVal;roomFilterPool(searchVal);
-  if(searchFocus){s.focus({preventScroll:true});s.setSelectionRange(s.value.length,s.value.length);}}}}
+  if(searchFocus){s.focus({preventScroll:true});s.setSelectionRange(s.value.length,s.value.length);}}}
+ if(nameVal!=null){const n=$("#roomNameInput");if(n){n.value=nameVal;if(nameFocus)n.focus({preventScroll:true});}}}
 function roomFilterPool(q){
  q=(q||"").toLowerCase();
  $$("#roomPool [data-room-row]").forEach(r=>{r.style.display=!q||r.dataset.roomRow.includes(q)?"":"none";});}
@@ -3486,11 +3665,99 @@ async function roomMakePick(name){
   if(why)return{error:why};
   roomAppendPick(st,p,me.u,"manual");return true;});
  roomQueue=roomQueue.filter(n=>n!==name);roomSaveQueue();}
+
+async function roomAutoRollRun(){
+ if(roomAutoRollBusy)return;roomAutoRollBusy=true;
+ try{
+  while(roomAutoRoll&&me){
+   const st=roomState;
+   if(!st||(st.status!=="live"&&st.status!=="paused")||st.picks.length>=130)break;
+   const mgr=roomOnClock(st);
+   if(!mgr||mgr===me.u)break;
+   let queue=[];
+   try{const r=await fetch(API+"/draft/queues/"+slug(mgr),{cache:"no-store"});
+    if(r.ok){const d=await r.json();if(d&&Array.isArray(d.queue))queue=d.queue;}}catch(e){}
+   const expect=st.picks.length,presser=me.u;
+   const ok=await writeRoom(latest=>{
+    if(!latest||(latest.status!=="live"&&latest.status!=="paused"))return{error:"Draft is not live."};
+    if(latest.picks.length!==expect)return{error:"Board changed. Auto-pick stopped."};
+    const m2=roomOnClock(latest);
+    if(!m2||m2===presser)return{error:"Your turn."};
+    const p=roomBestLegal(latest,m2,roomRoundOf(latest.picks.length),queue);
+    if(!p)return{error:"No legal player available."};
+    const wasPaused=latest.status==="paused";latest.status="live";
+    roomAppendPick(latest,p,m2,queue.includes(p.name)?"queue":"auto-roll");
+    if(latest.status!=="complete"){
+     if(roomOnClock(latest)===presser){latest.status="live";roomSetDeadline(latest);}
+     else if(wasPaused){latest.status="paused";latest.pausedLeft=latest.timerSec?latest.timerSec*1000:null;latest.deadline=null;}
+    }
+    roomAudit(latest,"auto-roll "+p.name+" for "+m2);return true;});
+   if(!ok)break;
+   await new Promise(r=>setTimeout(r,650));
+  }
+ }finally{roomAutoRoll=false;roomAutoRollBusy=false;if(currentTab==="room")renderRoom();}}
+function roomToggleAutoRoll(){
+ if(roomAutoRoll){roomAutoRoll=false;renderRoom();return;}
+ const st=roomState;
+ if(!st||(st.status!=="live"&&st.status!=="paused"))return;
+ if(roomOnClock(st)===(me&&me.u)){roomSyncMsg="Your pick. Auto-pick stops here.";renderRoom();return;}
+ roomAutoRoll=true;renderRoom();roomAutoRollRun();}
 function bindRoom(){
- const on=(sel,fn)=>{const el=$(sel);if(el)el.onclick=fn;};
+ const on=(sel,fn)=>{$$(sel).forEach(el=>el.onclick=fn);};
+ on("#roomBackBtn",()=>showTab("home"));
+ on("#roomGearBtnD",()=>{roomSettingsOpen=true;renderRoom();});
+ on("#roomSettingsX",()=>{roomSettingsOpen=false;renderRoom();});
+ const _sw=$("#roomSettingsWrap");if(_sw)_sw.addEventListener("click",e=>{if(e.target===_sw){roomSettingsOpen=false;renderRoom();}});
+ $$("[data-room-settab]").forEach(b=>b.onclick=()=>{roomSettingsTab=b.dataset.roomSettab;renderRoom();});
+ on("#roomBellBtn",async()=>{roomNotify=!roomNotify;localStorage.setItem("fasakipl-room-notify",roomNotify?"1":"0");
+  if(roomNotify&&"Notification" in window&&Notification.permission==="default"){try{await Notification.requestPermission();}catch(e){}}
+  renderRoom();});
+ on("#roomSoundBtn",()=>{roomSound=!roomSound;localStorage.setItem("fasakipl-room-sound",roomSound?"1":"0");if(roomSound)roomBeep();renderRoom();});
+ on("#roomThemeBtn",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+ on("#roomChatBtn",()=>{roomSide="chat";if(roomPane==="full"){roomPane="split";localStorage.setItem("fasakipl-room-pane",roomPane);}renderRoom();markChatSeen();});
+ const paneStep=d=>{const order=["collapsed","split","full"];let i=order.indexOf(roomPane)+d;i=Math.max(0,Math.min(2,i));roomPane=order[i];localStorage.setItem("fasakipl-room-pane",roomPane);renderRoom();};
+ on("#roomPaneUp",()=>paneStep(1));
+ on("#roomPaneDown",()=>paneStep(-1));
+ on("#roomAutoRollBtn",roomToggleAutoRoll);
+ on("#roomAutoRollBtnTop",roomToggleAutoRoll);
+ on("#roomSettingsUpdate",async()=>{if(!roomIsComm())return;
+  const nameEl=$("#roomNameInput"),timerEl=$("#roomTimerSel"),autoEl=$("#roomAutoExpiry"),f4El=$("#roomFirst4");
+  await writeRoom(st=>{if(!st)return{error:"No draft."};
+   if(nameEl&&nameEl.value.trim())st.name=nameEl.value.trim().slice(0,60);
+   if(timerEl){st.timerSec=+timerEl.value;if(st.status==="live")roomSetDeadline(st);if(st.status==="paused")st.pausedLeft=st.timerSec?st.timerSec*1000:null;}
+   if(autoEl)st.autoExpiry=autoEl.checked;
+   if(f4El)st.first4=f4El.checked;
+   roomAudit(st,"settings updated");return true;});});
+ on("#roomReverseBtn",async()=>{await writeRoom(st=>{
+   if(!st||st.status!=="lobby")return{error:"Order locked after start."};
+   st.order=st.order.slice().reverse();roomAudit(st,"reversed order");return true;});});
+ on("#roomLockSeatsBtn",async()=>{await writeRoom(st=>{
+   if(!st||st.status!=="lobby")return{error:"Seats lock only in lobby."};
+   st.seatsLocked=!st.seatsLocked;roomAudit(st,st.seatsLocked?"locked seats":"unlocked seats");return true;});});
+ $$("[data-room-seat]").forEach(b=>b.onclick=async()=>{
+  const target=+b.dataset.roomSeat;
+  await writeRoom(st=>{
+   if(!st||st.status!=="lobby")return{error:"Seats change only in lobby."};
+   if(st.seatsLocked)return{error:"Seats locked by commissioner."};
+   const mine=st.order.indexOf(me.u);
+   if(st.order[target]===me.u)return{error:"Already in that seat."};
+   if(mine>=0){[st.order[mine],st.order[target]]=[st.order[target],st.order[mine]];}
+   else if(!st.order[target]){st.order[target]=me.u;}
+   else return{error:"Seat taken. Pick an open seat."};
+   roomAudit(st,me.u+" claimed seat "+(target+1));return true;});});
+ on("[data-room-leave]",async()=>{
+  await writeRoom(st=>{
+   if(!st||st.status!=="lobby")return{error:"Seats change only in lobby."};
+   if(st.seatsLocked)return{error:"Seats locked by commissioner."};
+   const mine=st.order.indexOf(me.u);if(mine<0)return{error:"Not seated."};
+   st.order[mine]=null;roomAudit(st,me.u+" left seat "+(mine+1));return true;});});
+ const _rcs=$("#roomChatSend"),_rci=$("#roomChatInput");
+ if(_rcs&&_rci&&!$("#roomSheet")){_rcs.onclick=()=>sendChat(_rci);
+  _rci.addEventListener("keydown",e=>{if(e.key==="Enter")sendChat(_rci);});
+  if(roomSide==="chat")markChatSeen();}
  on("#roomCreateBtn",async()=>{if(!roomIsComm())return;
   await writeRoom(st=>{if(st)return{error:"Draft already exists."};
-   return{state:{status:"lobby",draftId:Date.now().toString(36),order:roomMgrs(),timerSec:60,deadline:null,pausedLeft:null,
+   return{state:{status:"lobby",draftId:Date.now().toString(36),name:"Fasak IPL 27",order:roomMgrs(),timerSec:60,deadline:null,pausedLeft:null,autoExpiry:true,first4:true,seatsLocked:false,
     picks:[],audit:[{action:"created",by:me.u,ts:new Date().toISOString()}]}};});});
  on("#roomReadyBtn",async()=>{if(!roomState||roomState.status!=="lobby")return;
    const next=!roomReady[me.u];roomReady[me.u]=next;renderRoom();
@@ -3504,11 +3771,13 @@ function bindRoom(){
    [st.order[i],st.order[j]]=[st.order[j],st.order[i]];return true;});});
  on("#roomRandomBtn",async()=>{await writeRoom(st=>{
    if(!st||st.status!=="lobby")return{error:"Order locked after start."};
+   if(st.order.some(u=>!u))return{error:"Fill all seats before randomizing."};
    st.order=st.order.slice().sort(()=>Math.random()-.5);roomAudit(st,"randomized order");return true;});});
  on("#roomStartBtn",async()=>{
   const ready=roomState?roomState.order.filter(u=>roomReady[u]).length:0;
   if(ready<10&&!confirm("Only "+ready+"/10 ready. Start anyway?"))return;
   await writeRoom(st=>{if(!st||st.status!=="lobby")return{error:"Draft already started."};
+   if(st.order.some(u=>!u)||new Set(st.order).size!==10)return{error:"All 10 seats must be filled before start."};
    st.status="live";roomSetDeadline(st);roomAudit(st,"started");return true;});});
  on("#roomPauseBtn",async()=>{await writeRoom(st=>{
    if(!st||st.status!=="live")return{error:"Draft is not live."};
