@@ -2800,33 +2800,56 @@ async function pinHash(pin,saltHex){
  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:100000,hash:"SHA-256"},key,256);
  return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,"0")).join("");}
 function randSalt(){return [...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");}
-async function fetchUser(u){try{const r=await fetch(API+"/users/"+slug(u),{cache:"no-store"});if(r.ok)return await r.json();}catch(e){}return null;}
+/* fetchUser: null only on 404 (no record yet). Any other failure (429 rate
+   limit, network, 5xx) returns {__error:status} so login NEVER treats a
+   server error as a new user and overwrites the saved PIN record. */
+async function fetchUser(u){try{const r=await fetch(API+"/users/"+slug(u),{cache:"no-store"});
+ if(r.ok)return await r.json();if(r.status===404)return null;return{__error:r.status};}catch(e){return{__error:0};}}
+function saveLocalVerifier(u,salt,hash){try{localStorage.setItem("fasakipl-verifier",JSON.stringify({u,salt,hash}));}catch(e){}}
+async function localPinOk(m,pin){try{const v=JSON.parse(localStorage.getItem("fasakipl-verifier")||"null");
+ if(!v||v.u!==m.u||!v.salt||!v.hash)return false;return (await pinHash(pin,v.salt))===v.hash;}catch(e){return false;}}
+const SERVER_BUSY="League server is busy right now. Your PIN is fine, wait a few minutes and try again.";
 async function login(name,pin,fromSession){
  const m=findMember(name||"");
  if(!m){$("#loginErr").textContent="That name isn't in the league. Check spelling.";return false;}
  if(fromSession){
    const rec=await fetchUser(m.u);
    let sess=null;try{sess=JSON.parse(localStorage.getItem("fasakipl-session")||"null");}catch(e){}
+   if(rec&&rec.__error!==undefined){
+     /* server busy/unreachable: keep the saved session, do not clear it */
+     if(sess&&sess.u===m.u){setMe(m);await loadMyBoard();return true;}
+     $("#loginInput").value=m.u;document.body.classList.remove("login-dismissed");$("#loginOverlay").classList.add("on");
+     $("#loginErr").textContent=SERVER_BUSY;setMe(null);return false;}
    if(!rec||rec.reset||!sess||sess.u!==m.u||sess.v!==String(rec.hash||"").slice(0,24)){
      localStorage.removeItem("fasakipl-session");localStorage.removeItem("fasakipl-user");
      $("#loginInput").value=m.u;document.body.classList.remove("login-dismissed");$("#loginOverlay").classList.add("on");
      $("#loginErr").textContent=rec&&rec.reset?"PIN was reset by commissioner. Choose a new PIN.":"Enter your PIN to continue.";
      setMe(null);return false;}
+   if(rec.salt&&rec.hash)saveLocalVerifier(m.u,rec.salt,rec.hash);
    setMe(m);await loadMyBoard();return true;}
  pin=String(pin||"").trim();
  if(!/^\d{4,6}$/.test(pin)){$("#loginErr").textContent="PIN must be 4–6 digits.";$("#pinInput").focus();return false;}
  $("#loginErr").textContent="Checking…";
  const rec=await fetchUser(m.u);
+ if(rec&&rec.__error!==undefined){
+   /* server busy: verify PIN against this device's saved verifier if present.
+      Never POST a new PIN record on a server error. */
+   if(await localPinOk(m,pin)){
+     $("#loginErr").textContent="";$("#pinInput").value="";
+     try{const v=JSON.parse(localStorage.getItem("fasakipl-verifier")||"null");
+      if(v&&v.hash)localStorage.setItem("fasakipl-session",JSON.stringify({u:m.u,v:String(v.hash).slice(0,24)}));}catch(e){}
+     localStorage.setItem("fasakipl-user",m.u);setMe(m);await loadMyBoard();return true;}
+   $("#loginErr").textContent=SERVER_BUSY;return false;}
  if(!rec||rec.reset||!rec.hash){
    const salt=randSalt(),hash=await pinHash(pin,salt);
    try{const r=await fetch(API+"/users/"+slug(m.u),{method:"POST",headers:{"Content-Type":"application/json"},
      body:JSON.stringify({u:m.u,salt,hash,updated_at:new Date().toISOString()})});
      if(!r.ok)throw new Error(r.status);}catch(e){$("#loginErr").textContent="Could not save PIN. Try again.";return false;}
-   localStorage.setItem("fasakipl-session",JSON.stringify({u:m.u,v:hash.slice(0,24)}));
+   localStorage.setItem("fasakipl-session",JSON.stringify({u:m.u,v:hash.slice(0,24)}));saveLocalVerifier(m.u,salt,hash);
  }else{
    const hash=await pinHash(pin,rec.salt);
    if(hash!==rec.hash){$("#loginErr").textContent="Wrong PIN. Commissioner can reset it.";return false;}
-   localStorage.setItem("fasakipl-session",JSON.stringify({u:m.u,v:hash.slice(0,24)}));
+   localStorage.setItem("fasakipl-session",JSON.stringify({u:m.u,v:hash.slice(0,24)}));saveLocalVerifier(m.u,rec.salt,rec.hash);
  }
  $("#loginErr").textContent="";$("#pinInput").value="";
  localStorage.setItem("fasakipl-user",m.u);setMe(m);await loadMyBoard();return true;}
@@ -4129,7 +4152,7 @@ if(resetBtn)resetBtn.onclick=async()=>{
   if(!r.ok)throw new Error(r.status);
   $("#resetStatus").textContent="PIN reset for "+target;
  }catch(e){$("#resetStatus").textContent="Reset failed";}};
-chatTimer=setInterval(()=>{if(me&&!document.hidden)fetchChat();},2000);
+chatTimer=setInterval(()=>{if(me&&!document.hidden)fetchChat();},20000);
 document.addEventListener("visibilitychange",()=>{if(me&&!document.hidden)fetchChat();});
 
 /* ===== Draft room: real multiplayer, shared state, 2s polling =====
@@ -4198,7 +4221,7 @@ async function fetchRoom(){
  if(changed&&d&&d.picks&&_prevPicks>=0&&d.picks.length>_prevPicks){roomPickAlert(d);}roomSyncMsg=d?"Live sync · updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"}):"";
  if(changed){renderRoom();if(currentTab==="home"&&typeof renderHome==="function")renderHome();
   if(typeof TM_TABS!=="undefined"&&TM_TABS.includes(currentTab)&&typeof tmRenderAll==="function")tmRenderAll();}else roomRenderSync();
- if(d&&d.status==="lobby")roomFetchReady();
+ if(d&&d.status==="lobby"&&currentTab==="room"&&(!window.__readyAt||Date.now()-window.__readyAt>30000)){window.__readyAt=Date.now();roomFetchReady();}
  roomMaybeAuto();}
 async function writeRoom(mutator){
  if(roomBusy||!me)return false;roomBusy=true;
@@ -5177,10 +5200,10 @@ function bindRoom(){
 function roomOnShow(){fetchRoom();roomLoadQueue().then(()=>{if(currentTab==="room")renderRoom();});
  roomHeartbeat();roomFetchPresence().then(()=>{if(currentTab==="room")renderRoom();});}
 setInterval(()=>{if(!me||document.hidden)return;
- if(currentTab==="room"||(roomState&&(roomState.status==="live"||roomState.status==="paused"))){
+ if(currentTab==="room"||(roomState&&roomState.status==="live")){
   fetchRoom();roomPollN++;
-  if(currentTab==="room"&&roomPollN%5===0){roomHeartbeat();
-   roomFetchPresence().then(()=>{if(roomState&&roomState.status==="lobby")renderRoom();});}}},2000);
+  if(currentTab==="room"&&roomPollN%15===0){roomHeartbeat();
+   roomFetchPresence().then(()=>{if(roomState&&roomState.status==="lobby")renderRoom();});}}},4000);
 setInterval(()=>{if(me&&!document.hidden){roomRenderSync();roomMaybeAuto();}},500);
 let _roomWasMobile=roomIsMobile();
 window.addEventListener("resize",()=>{const m=roomIsMobile();
@@ -5589,7 +5612,7 @@ async function lmPoll(){
   if(cw&&cw.classList.contains("on")&&pickModalCtx&&
    String(pickModalCtx.kind).startsWith("lm"))renderRoomChangeList();}
  lmMaybeDrive();}
-setInterval(lmPoll,2000);
+setInterval(lmPoll,4000);
 (function lmInit(){
  const pending=new URLSearchParams(location.search).get("mock");
  if(pending)sessionStorage.setItem("fasakipl-pending-mock",pending);
