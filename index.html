@@ -2284,6 +2284,74 @@ body.league-mode section.tab{padding-top:12px}
  #homeBody .home-yourboard .btn{flex-basis:100%;width:100%;margin-left:0}
 }
 @media(max-width:380px){#tab-ipl2027 .ipl27-tabs button{font-size:11.4px}}
+
+/* ===== Settings modal fix Dec 21: opaque everywhere, both themes ===== */
+:root{--rm-bg:#0a1226;--rm-panel:#0e1933;--rm-panel2:#111f3d;--rm-line:#1c2c4f;--rm-muted:#91a4c4}
+[data-theme=light]{--rm-bg:#f5f7fb;--rm-panel:#ffffff;--rm-panel2:#f2f5fa;--rm-line:#dfe7f2;--rm-muted:#687992}
+.room-settingswrap{z-index:280;background:rgba(2,6,16,.66)}
+.room-settings{background:var(--rm-panel);color:var(--ink);border:1px solid var(--rm-line);opacity:1}
+.room-setnav{background:var(--rm-panel2)}
+.room-setnav .rs-title{font-size:15px;font-weight:800;padding:4px 14px 10px;color:var(--ink)}
+.room-setbody{background:var(--rm-panel);color:var(--ink)}
+.room-setbody h3{padding-right:44px}
+.room-setx{display:flex;align-items:center;justify-content:center;line-height:1}
+.rs-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--rm-line);font-size:14px}
+.rs-row>span{flex:0 0 110px;color:var(--rm-muted);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.rs-row>b{font-weight:750;color:var(--ink)}
+.rs-share{display:flex;gap:8px;flex:1;min-width:0}
+.rs-share input{flex:1;min-width:0;box-sizing:border-box;padding:11px 13px;border-radius:11px;border:1px solid var(--rm-line);background:var(--rm-panel2);color:var(--ink);font:inherit;font-size:13px;outline:none}
+.rs-share input:focus{border-color:var(--accent)}
+.rs-note{color:var(--rm-muted);font-size:12.5px;font-weight:550;line-height:1.55;margin-top:14px}
+.room-settings .room-btns,.room-settings .rs-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:16px;align-items:stretch}
+.room-settings .btn{width:100%;min-height:44px;padding:11px 14px;border-radius:11px;font-size:14px;font-weight:750;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:none}
+.room-settings .btn.ghost{background:var(--rm-panel2);color:var(--ink);border:1px solid var(--rm-line)}
+.room-settings .btn.danger{color:var(--bad)}
+.room-changewrap{z-index:295}
+[data-theme=light] .room-change{background:#ffffff;color:#101828;border-color:#dfe7f2}
+[data-theme=light] .room-change .ch-head,[data-theme=light] .room-change .ch-tools{border-color:#e4eaf2}
+[data-theme=light] .room-change .sub,[data-theme=light] .room-change .ch-row .meta,[data-theme=light] .room-change .ch-empty{color:#687992}
+[data-theme=light] .room-change input{background:#f2f5fa;border-color:#dfe7f2;color:#101828}
+[data-theme=light] .room-change .x{background:#f2f5fa;border-color:#dfe7f2}
+[data-theme=light] .room-change .ch-row:hover:not(:disabled){background:#f2f5fa}
+[data-theme=light] .room-pickmenu{background:#ffffff;color:#101828;border-color:#dfe7f2}
+[data-theme=light] .room-pickmenu .hd{border-color:#e4eaf2}
+[data-theme=light] .room-pickmenu .hd span,[data-theme=light] .room-pickmenu button small{color:#687992}
+[data-theme=light] .room-pickmenu button:hover:not(:disabled),[data-theme=light] .room-pickmenu button:focus-visible{background:#f2f5fa}
+.room-pickmenu{z-index:285}
+@media(max-width:760px){
+ .room-settingswrap{padding:0;align-items:flex-end}
+ .room-settings{width:100%;grid-template-columns:1fr;max-height:94dvh}
+ .room-setnav{flex-direction:row;align-items:center;overflow-x:auto;border-right:0;border-bottom:1px solid var(--rm-line);padding:12px 52px 10px 12px}
+ .room-setnav .rs-title{padding:0 6px 0 2px;white-space:nowrap}
+ .room-setbody{padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+ .rs-row>span{flex-basis:86px}
+ .rs-share{flex-direction:column}
+ .room-settings .room-btns,.room-settings .rs-btns{grid-template-columns:1fr}
+}
+
+/* Live Mock lobby integrated into board Dec 21 */
+.room-mgr.seatbtn{cursor:pointer;border:0;border-bottom:1px solid var(--rm-line);border-right:1px solid var(--rm-line);font:inherit;width:100%}
+.room-mgr.seatbtn:hover{background:color-mix(in srgb,var(--accent) 14%,var(--rm-panel2))}
+.room-mgr.seatbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.room-mgr .seat-sub{display:block;font-size:10px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-top:2px}
+.room-mgr.open-seat .mgrname{color:var(--rm-muted)}
+.room-mgr.open-seat .ava{opacity:.55}
+.lm-lobbybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lm-lobbybar .btn{min-height:36px;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:750;box-shadow:none}
+.lm-lobbybar .btn.ghost{background:var(--rm-panel2);color:var(--ink);border:1px solid var(--rm-line)}
+.lm-lobbybar input{width:230px;max-width:44vw;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid var(--rm-line);background:var(--rm-panel2);color:var(--ink);font:inherit;font-size:12px;outline:none}
+@media(max-width:760px){.lm-lobbybar input{width:170px;max-width:52vw}.room-mgr .seat-sub{font-size:8.5px}}
+
+/* Empty draft slots visible Dec 21 */
+.room-cell.empty{color:var(--rm-muted);font-size:12px;font-weight:800;padding:5px;background:var(--rm-bg)}
+.room-cell.empty .empty-box{width:100%;height:100%;box-sizing:border-box;min-height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px dashed color-mix(in srgb,var(--rm-muted) 55%,transparent);border-radius:8px;background:var(--rm-panel2);color:var(--rm-muted);font-size:12.5px;font-weight:850;letter-spacing:.01em}
+.room-cell.empty .assign-plus{display:block;font-size:14px;line-height:1;font-weight:850;color:var(--accent);opacity:1}
+.room-cell.empty.assign:hover .empty-box{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--rm-panel2));color:var(--ink)}
+.room-cell.empty.next .empty-box{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--rm-panel2));color:var(--ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
+.room-cell.next{box-shadow:none}
+[data-theme=light] .room-cell.empty .empty-box{border-color:#9db1cc;background:#eef3fa;color:#52657f}
+[data-theme=light] .room-cell.empty.next .empty-box{border-color:var(--accent);background:#dcf5ee;color:#101828}
+@media(max-width:760px){.room-mboard .room-cell.empty{padding:3px}.room-cell.empty .empty-box{min-height:48px;font-size:11px}}
 </style>
 
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
@@ -3366,7 +3434,7 @@ function mockLegal(p,mi,round,slotIdx){
  if(4-taken.size>emptyFirst4)return "Must complete first 4";
  return "";}
 function mockCurrentMgr(){const i=mockFirstEmpty();return i>=130?null:mockMgrAtPick(i);}
-function mockIsUserTurn(){return mockStarted&&mockCurrentMgr()===mockSpot;}
+function mockIsUserTurn(){return mockStarted&&mockCurrentMgr()===mockSpot&&!(mockMode==="live"&&lmState&&lmState.status!=="live");}
 function mockRenderSpots(){
  $("#mockSpots").innerHTML=[1,2,3,4,5,6,7,8,9,10,"random"].map(v=>
   `<button class="spotbtn${mockSpotChoice===v?" on":""}" data-spot="${v}">${v==="random"?"Random":v}</button>`).join("");
@@ -3453,6 +3521,7 @@ function mockSyncPauseBtn(){
 function mockPausePill(){
  if(mockFilled()>=130)return "";
  if(mockMode==="live"&&!(lmState&&me&&lmState.host===me.u))return "";
+ if(mockMode==="live"&&lmState&&lmState.status==="lobby")return "";
  return `<button class="room-pause-pill${mockPaused?" resume":""}" data-mock-pause aria-label="${mockPaused?"Resume mock draft":"Pause mock draft"}">${roomIcon(mockPaused?"play":"pause")}${mockPaused?"Resume":"Pause"}</button>`;}
 function mockBannerHtml(){
  const unread=typeof chatUnread==="function"?chatUnread():0;
@@ -3471,6 +3540,17 @@ function mockBannerHtml(){
    <button id="mockGearBtnD" aria-label="Mock draft settings" title="Mock draft settings">${roomIcon("gear")}</button>
   </div></div>`;}
 function mockStatusHtml(){
+ if(mockMode==="live"&&lmState&&(lmState.status==="lobby"||lmState.status==="expired")){
+  const st=lmState,host=lmIsHost(),seated=st.order.filter(Boolean).length;
+  return `<span>${st.status==="expired"?"Live Mock expired":"Live Mock lobby"}</span>
+  <span class="muted">Host ${esc(st.host)} · ${seated} of 10 seated · tap an open spot on the board to sit${mockSpot>=0?" · you are Spot "+(mockSpot+1):""}</span>
+  <span class="lm-lobbybar"><input id="lmLink" readonly value="${esc(lmShareLink())}" aria-label="Live mock share link">
+  <button class="btn ghost" id="lmCopyBtn">Copy share link</button>
+  ${host&&st.status==="lobby"?'<button class="btn" id="lmStartBtn">Start live mock</button>':""}
+  ${host&&st.status==="lobby"?`<label class="room-toggle"><input type="checkbox" id="lmBotsToggle" ${st.bots?"checked":""}> Bots fill empty slots</label>`:""}
+  ${host?'<button class="btn ghost" id="lmDeleteBtn">Delete mock</button>':""}
+  <button class="btn ghost" id="lmLeaveBtn">Leave lobby</button>
+  <span class="status" id="lmLobbyStatus"></span></span>`;}
  const i=mockFirstEmpty(),mi=mockCurrentMgr(),round=mockRound(Math.min(i,129));
  let until=0;for(let j=i;j<130;j++){if(mockMgrAtPick(j)===mockSpot&&!mockPickAt(j))break;if(!mockPickAt(j))until++;}
  const f4=mockSpot>=0?MOCK_ROLES.map(r=>`<span class="${mockFirst4Roles(mockSpot).includes(r)?"done":""}">${r}${mockFirst4Roles(mockSpot).includes(r)?" ✓":""}</span>`).join(""):"";
@@ -3480,11 +3560,18 @@ function mockStatusHtml(){
  ${mockFilled()<130?`<button class="room-autoroll" id="mockAutoRollBtn" title="Auto-pick bots until your turn">Auto-pick until my turn</button>`:""}`;}
 function mockBoardHtml(){
  const cur=mockFirstEmpty(),on=mockCurrentMgr();
- let h=mockManagers.map((m,i)=>`<div class="room-mgr${i===mockSpot?" me":""}${on===i?" onclock":""}">${avatarHtml(m,"","ava")}<span class="mgrname">${esc(m)}${i===mockSpot?" (you)":""}</span></div>`).join("");
+ const lobby=mockMode==="live"&&lmState&&lmState.status==="lobby";
+ let h=mockManagers.map((m,i)=>{
+  if(lobby){
+   const occ=lmState.order[i],mine=me&&occ===me.u;
+   const sub=mine?(lmIsHost()?"Host · you":"Leave seat"):!occ?"Sit here":mockSpot>=0?"Swap here":occ===lmState.host?"Host":"Seated";
+   return `<button type="button" class="room-mgr seatbtn${mine?" me":""}${occ?"":" open-seat"}" data-lm-seat="${i}" title="${esc(sub)} · Spot ${i+1}" aria-label="Spot ${i+1}, ${esc(occ||"open")}, ${esc(sub)}">${avatarHtml(occ||"?","","ava")}<span class="mgrname">${esc(occ||("Spot "+(i+1)))}${mine?" (you)":""}</span><span class="seat-sub">${esc(sub)}</span></button>`;}
+  return `<div class="room-mgr${i===mockSpot?" me":""}${on===i?" onclock":""}">${avatarHtml(m,"","ava")}<span class="mgrname">${esc(m)}${i===mockSpot?" (you)":""}</span></div>`;}).join("");
  for(let r=1;r<=13;r++)for(let c=0;c<10;c++){
   const pickIdx=(r-1)*10+(r%2===1?c:9-c),pick=mockPickAt(pickIdx);
   if(!pick){const mgr=mockManagers[mockMgrAtPick(pickIdx)];
-   h+=`<div class="room-cell empty assign${pickIdx===cur?" next":""}" data-mock-empty="${pickIdx}" role="button" tabindex="0" title="Assign pick ${r}.${(pickIdx%10)+1} for ${esc(mgr)}" aria-label="Assign pick ${r}.${(pickIdx%10)+1} for ${esc(mgr)}">${r}.${(pickIdx%10)+1}<span class="assign-plus">+</span></div>`;continue;}
+   if(lobby){h+=`<div class="room-cell empty"><div class="empty-box">${r}.${(pickIdx%10)+1}</div></div>`;continue;}
+   h+=`<div class="room-cell empty assign${pickIdx===cur?" next":""}" data-mock-empty="${pickIdx}" role="button" tabindex="0" title="Assign pick ${r}.${(pickIdx%10)+1} for ${esc(mgr)}" aria-label="Assign pick ${r}.${(pickIdx%10)+1} for ${esc(mgr)}"><div class="empty-box">${r}.${(pickIdx%10)+1}<span class="assign-plus">+ Assign</span></div></div>`;continue;}
   const p=mockByName[pick.name];
   h+=`<div class="room-cell"><div class="room-pick role-${p.role}" data-mock-pick="${esc(p.name)}" data-mock-pick-idx="${pickIdx}" role="button" tabindex="0" title="View ${esc(p.name)} stats" aria-label="View ${esc(p.name)} stats">${avatarHtml(p.name,p.team,"ava")}
    <div class="pinfo"><div class="${pickNameCls(p.name)}">${esc(mockShort(p.name))}</div><div class="pm"><b>${p.role}</b> · ${esc(p.team)}</div></div>
@@ -3613,7 +3700,7 @@ function mockMobileHtml(searchVal){
  const tabs=[["players","Players",0],["queue","Queue",qn],["team","Team",0],["chat","Chat",unread]];
  return `<div class="room-mbanner"><div class="room-mtop">
   <button class="x" id="mockExitBtn" aria-label="Leave mock draft">${roomIcon("x")}</button>
-  <div class="ttl"><b>${mockFilled()>=130?"Draft complete":mockPaused?"Mock paused":"Mock Draft"}</b>
+  <div class="ttl"><b>${mockMode==="live"&&lmState&&lmState.status==="lobby"?"Live Mock lobby":mockFilled()>=130?"Draft complete":mockPaused?"Mock paused":"Mock Draft"}</b>
   <span>${mockFilled()>=130?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall · "+mockFilled()+" of 130 in"}</span></div>
   <div class="room-mclock"><div class="big" id="mockClockBigM">—</div><div class="lab" id="mockClockLabM">On the clock</div></div>
   ${mockPausePill()}
@@ -3655,6 +3742,19 @@ function bindMock(){
  on("#lmResetBtn",async()=>{mockSettingsOpen=false;await lmReset();});
  on("#lmDeleteBtn2",async()=>{mockSettingsOpen=false;await lmDelete();});
  on("#lmExitBtn",()=>{mockSettingsOpen=false;lmExit();});
+ on("#lmSettingsCopyBtn",async e=>{const inp=$("#lmSettingsLink");if(!inp)return;inp.select();
+  try{await navigator.clipboard.writeText(inp.value);}catch(err){document.execCommand("copy");}
+  e.currentTarget.textContent="Copied";});
+ $$("#mockBody [data-lm-seat]").forEach(b=>b.onclick=()=>lmSeat(+b.dataset.lmSeat));
+ on("#lmStartBtn",()=>lmStart());
+ on("#lmDeleteBtn",()=>lmDelete());
+ on("#lmLeaveBtn",()=>lmExit());
+ on("#lmCopyBtn",async e=>{const inp=$("#lmLink");if(!inp)return;inp.select();
+  try{await navigator.clipboard.writeText(inp.value);}catch(err){document.execCommand("copy");}
+  e.currentTarget.textContent="Copied";});
+ const bt=$("#lmBotsToggle");if(bt)bt.onchange=async()=>{
+  await lmWrite(s=>{if(s.host!==me.u||s.status!=="lobby")return false;s.bots=bt.checked;});
+  lmSync();mockRenderAll();};
  const sw=$("#mockSettingsWrap");
  if(sw)sw.addEventListener("click",e=>{if(e.target===sw){mockSettingsOpen=false;mockRenderAll();}});
  on("#mockBellBtn",async()=>{roomNotify=!roomNotify;localStorage.setItem("fasakipl-room-notify",roomNotify?"1":"0");
@@ -4627,8 +4727,8 @@ function roomBoardHtml(st){
   if(!pick){
    if(roomIsComm()&&st.status!=="lobby"&&st.status!=="complete"){
     const mgr=st.order[roomSeatAt(idx)];
-    h+=`<div class="room-cell empty assign${idx===cur?" next":""}" data-room-empty="${idx}" role="button" tabindex="0" title="Assign pick ${r}.${(idx%10)+1} for ${esc(mgr||"")}" aria-label="Assign pick ${r}.${(idx%10)+1} for ${esc(mgr||"")}">${r}.${(idx%10)+1}<span class="assign-plus">+</span></div>`;
-   }else h+=`<div class="room-cell empty${idx===cur&&st.status!=="complete"?" next":""}">${r}.${(idx%10)+1}</div>`;
+    h+=`<div class="room-cell empty assign${idx===cur?" next":""}" data-room-empty="${idx}" role="button" tabindex="0" title="Assign pick ${r}.${(idx%10)+1} for ${esc(mgr||"")}" aria-label="Assign pick ${r}.${(idx%10)+1} for ${esc(mgr||"")}"><div class="empty-box">${r}.${(idx%10)+1}<span class="assign-plus">+ Assign</span></div></div>`;
+   }else h+=`<div class="room-cell empty${idx===cur&&st.status!=="complete"?" next":""}"><div class="empty-box">${r}.${(idx%10)+1}</div></div>`;
    continue;}
   const p=mockByName[pick.name];if(!p){h+=`<div class="room-cell empty">${esc(pick.name)}</div>`;continue;}
   h+=`<div class="room-cell"><div class="room-pick role-${p.role}" data-room-pick="${idx}" data-room-pick-name="${esc(p.name)}" role="button" tabindex="0" title="View ${esc(p.name)} stats" aria-label="View ${esc(p.name)} stats">${avatarHtml(p.name,p.team,"ava")}
@@ -5185,10 +5285,10 @@ function lmSync(){
   .map(x=>({name:x.name,mgr:mockMgrAtPick(x.pick-1,st.order),pick:x.pick,round:Math.floor((x.pick-1)/10)+1}));
  mockSpot=me?st.order.indexOf(me.u):-1;
  mockPaused=st.status==="paused";
- mockStarted=st.status!=="lobby";
- window.__mockLive=st.status!=="lobby";
- $("#tab-mock").classList.toggle("mock-live",st.status!=="lobby");
- if(st.status!=="lobby")$("#tab-mock").classList.remove("mock-lobby");}
+ mockStarted=true;
+ window.__mockLive=true;
+ $("#tab-mock").classList.add("mock-live");
+ $("#tab-mock").classList.toggle("mock-lobby",st.status==="lobby");}
 async function lmOpen(id){
  if(!me){sessionStorage.setItem("fasakipl-pending-mock",id);return;}
  lmId=id;
@@ -5231,51 +5331,19 @@ function lmExit(){
  showTab("mock");lmLoadIndex();}
 function lmRenderLobby(){
  lmSync();
- $("#tab-mock").classList.add("mock-lobby");
- document.body.classList.remove("mock-desktop","mock-immersive");
- const st=lmState,host=lmIsHost();
- const seated=st.order.filter(Boolean).length;
- $("#mockBody").innerHTML=`
- <div class="room-panel">
-  <div class="room-note"><b>Live Mock lobby</b> · Host ${esc(st.host)} · ${seated} of 10 seated ·
-   ${st.bots?"Bots fill empty slots":"Bots off, host assigns empty slots"} ·
-   ${st.timerSec?st.timerSec+" sec per pick":"No timer"}${st.status==="expired"?" · Expired":""}</div>
-  <div class="room-btns">
-   <input class="search" id="lmLink" readonly value="${esc(lmShareLink())}" style="flex:1;min-width:220px">
-   <button class="btn ghost" id="lmCopyBtn">Copy share link</button></div>
-  ${st.order.map((m,i)=>`<div class="lm-row">
-   <span class="avatar">${esc(m?m[0].toUpperCase():"?")}</span>
-   <span class="who"><b>Spot ${i+1} · ${esc(m||"Open")}</b>
-   <span>${m===st.host?"Host":m?"Seated":"Anyone can sit here"}</span></span>
-   ${st.status==="lobby"&&(!m||m===me.u)?`<button class="btn ghost" data-lm-seat="${i}">${m===me.u?"Leave seat":"Sit here"}</button>`:""}
-  </div>`).join("")}
-  <div class="room-btns" style="margin-top:10px">
-   ${host&&st.status==="lobby"?'<button class="btn" id="lmStartBtn">Start live mock</button>':""}
-   ${host&&st.status==="lobby"?`<label class="room-toggle"><input type="checkbox" id="lmBotsToggle" ${st.bots?"checked":""}> Bots fill empty slots</label>`:""}
-   ${host?'<button class="btn ghost" id="lmDeleteBtn">Delete mock</button>':""}
-   <button class="btn ghost" id="lmLeaveBtn">Leave lobby</button>
-   <span class="status" id="lmLobbyStatus"></span></div>
- </div>`;
- const cp=$("#lmCopyBtn");if(cp)cp.onclick=async()=>{
-  const inp=$("#lmLink");inp.select();
-  try{await navigator.clipboard.writeText(inp.value);}catch(e){document.execCommand("copy");}
-  cp.textContent="Copied";};
- $$("#mockBody [data-lm-seat]").forEach(b=>b.onclick=()=>lmSeat(+b.dataset.lmSeat));
- const sb=$("#lmStartBtn");if(sb)sb.onclick=lmStart;
- const bt=$("#lmBotsToggle");if(bt)bt.onchange=async()=>{
-  await lmWrite(s=>{if(s.host!==me.u||s.status!=="lobby")return false;s.bots=bt.checked;});
-  lmSync();lmRenderLobby();};
- const db=$("#lmDeleteBtn");if(db)db.onclick=lmDelete;
- const lb=$("#lmLeaveBtn");if(lb)lb.onclick=lmExit;}
+ showTab("mock");
+ mockRenderAll();}
 async function lmSeat(seat){
  const st=await lmWrite(s=>{
   if(s.status!=="lobby")return false;
   const cur=s.order.indexOf(me.u);
   if(cur===seat){if(me.u===s.host)return false;s.order[seat]=null;return;}
-  if(s.order[seat])return false;
+  if(s.order[seat]){
+   if(cur<0)return false;
+   const other=s.order[seat];s.order[seat]=me.u;s.order[cur]=other;return;}
   if(cur>=0)s.order[cur]=null;
   s.order[seat]=me.u;});
- if(st){lmState=st;lmSync();lmRenderLobby();
+ if(st){lmState=st;lmSync();mockRenderAll();
   await lmUpdateIndex(lmSummary(st));}}
 async function lmStart(){
  const st=await lmWrite(s=>{
@@ -5458,23 +5526,24 @@ function lmSettingsHtml(){
  const st=lmState,host=lmIsHost();
  return`<div class="room-settingswrap" id="mockSettingsWrap">
  <div class="room-settings" role="dialog" aria-modal="true" aria-label="Live mock settings">
- <button class="x" id="mockSettingsX" aria-label="Close settings">×</button>
- <div class="rs-nav"><div class="rs-title">Live Mock</div>
+ <button class="room-setx" id="mockSettingsX" aria-label="Close settings">×</button>
+ <div class="room-setnav"><div class="rs-title">Live Mock</div>
   <button class="on">General</button></div>
- <div class="rs-body">
+ <div class="room-setbody">
   <h3>Live Mock settings</h3>
+  <div class="sub">Host controls and share link</div>
   <div class="rs-row"><span>Host</span><b>${esc(st.host)}</b></div>
   <div class="rs-row"><span>Status</span><b>${esc(st.status)} · ${mockFilled()} of 130 picks</b></div>
-  <div class="rs-row"><span>Share link</span><input class="search" readonly value="${esc(lmShareLink())}" style="flex:1"></div>
+  <div class="rs-row"><span>Share link</span><div class="rs-share"><input id="lmSettingsLink" readonly value="${esc(lmShareLink())}" aria-label="Live mock share link"><button class="btn ghost" id="lmSettingsCopyBtn" style="width:auto;flex:0 0 auto">Copy link</button></div></div>
   ${host?`<div class="rs-btns">
    ${st.status==="live"?'<button class="btn ghost" id="lmPauseBtn">Pause</button>':""}
    ${st.status==="paused"?'<button class="btn" id="lmPauseBtn">Resume</button>':""}
    <button class="btn ghost" id="lmForceBtn">Force auto-pick</button>
    <button class="btn ghost" id="lmUndoBtn">Undo last pick</button>
    <button class="btn ghost" id="lmResetBtn">Reset to lobby</button>
-   <button class="btn ghost" id="lmDeleteBtn2">Delete mock</button></div>`
-  :'<div class="rs-note">Only the host can pause, assign, change or undo picks.</div>'}
-  <div class="rs-btns"><button class="btn ghost" id="lmExitBtn">Leave live mock</button></div>
+   <button class="btn ghost danger" id="lmDeleteBtn2">Delete mock</button>
+   <button class="btn ghost" id="lmExitBtn">Leave live mock</button></div>`
+  :'<div class="rs-note">Only the host can pause, assign, change or undo picks.</div><div class="rs-btns"><button class="btn ghost" id="lmExitBtn">Leave live mock</button></div>'}
   <div class="rs-note">Empty slots: host clicks to assign. Filled picks: host right-clicks or long-presses to change, undo or remove.</div>
  </div></div></div>`;}
 async function lmView(id){
