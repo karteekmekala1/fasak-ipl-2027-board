@@ -1855,12 +1855,128 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
 .room-cell.empty.assign:focus-visible,.mock-cell.empty.assign:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .room-cell.empty .assign-plus,.mock-cell.empty .assign-plus{display:block;font-size:15px;line-height:1.1;font-weight:700;color:var(--accent);opacity:.75}
 @media(max-width:760px){.room-changewrap{padding:0;align-items:flex-end}.room-change{max-height:92dvh;border-radius:20px 20px 0 0}.room-pickmenu{width:min(258px,calc(100vw - 24px))}}
+
+/* ===== Team Management (Sleeper structure) ===== */
+nav.tabs{overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:0 0 auto;min-width:64px}
+body.locked .gearwrap{display:none!important}
+.gearwrap{position:relative;display:flex;align-items:center}
+.gearbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+ color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.gearbtn:hover{color:var(--ink)}
+.gearbtn svg{width:19px;height:19px}
+.gearmenu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:210;min-width:230px;
+ background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px}
+.gearmenu.on{display:block}
+.gearmenu button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);
+ font:inherit;font-size:14px;font-weight:650;padding:11px 12px;border-radius:9px;cursor:pointer}
+.gearmenu button:hover{background:var(--card2)}
+.tm-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px}
+.tm-head h2{margin:0;font-size:22px}
+.tm-head .sub{color:var(--muted);font-size:13px;font-weight:600}
+.tm-head .sp{flex:1}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.tm-grid{grid-template-columns:1fr}}
+.tm-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.tm-panel h3{margin:0 0 10px;font-size:15px}
+.tm-stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tm-stat{flex:1 1 90px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.tm-stat small{display:block;color:var(--muted);font-size:10.5px;font-weight:750;text-transform:uppercase;letter-spacing:.6px}
+.tm-stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.tm-row{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tm-row:last-child{border-bottom:0}
+.tm-row .ava{width:36px;height:36px;flex:0 0 auto}
+.tm-row .main{flex:1;min-width:0}
+.tm-row .nm{font-size:14px;font-weight:720;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.tm-row .meta{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.tm-row .num{text-align:right;font-variant-numeric:tabular-nums}
+.tm-row .num b{font-size:14px}
+.tm-row .num small{display:block;color:var(--muted);font-size:10.5px;font-weight:650}
+.tm-row.sel{background:var(--card2);border-radius:10px;outline:1px solid var(--accent)}
+.tm-row.empty-slot{opacity:.55}
+.tm-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;
+ background:var(--chip);color:var(--muted);vertical-align:1px}
+.tm-badge.cap{background:var(--accent);color:var(--accent-ink)}
+.tm-badge.vc{background:var(--sky);color:var(--sky-i)}
+.tm-badge.fa{background:var(--mint);color:var(--mint-i)}
+.tm-badge.block{background:var(--butter);color:var(--butter-i)}
+.tm-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tm-mini{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:9px;
+ padding:6px 10px;font:inherit;font-size:12px;font-weight:720;cursor:pointer}
+.tm-mini:hover{border-color:var(--accent)}
+.tm-mini.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.tm-mini:disabled{opacity:.45;cursor:not-allowed}
+.tm-note{color:var(--muted);font-size:13px;font-weight:600;line-height:1.5}
+.tm-msg{font-size:13px;font-weight:700;margin:8px 0}
+.tm-msg.err{color:var(--bad)}
+.tm-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tm-table th{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);
+ text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tm-table th.l,.tm-table td.l{text-align:left}
+.tm-table td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:13.5px;font-weight:650}
+.tm-table tr.playoff td{background:var(--card2)}
+.tm-table tr.me-row td{color:var(--accent)}
+.tm-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.tm-tools .search{flex:1 1 180px}
+.tm-tools select,.tm-field select,.tm-field input{padding:10px 12px;border-radius:11px;border:1px solid var(--line);
+ background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.tm-field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tm-field:last-child{border-bottom:0}
+.tm-field .lab{font-size:14px;font-weight:680}
+.tm-field .lab small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
+.tm-field input,.tm-field select{flex:0 0 170px;max-width:46%}
+.tm-field input:disabled,.tm-field select:disabled{opacity:.65}
+.tm-sec{margin:16px 0 4px;font-size:12px;font-weight:820;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.tm-check{display:flex;align-items:center;gap:9px;padding:7px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.tm-check:last-child{border-bottom:0}
+.tm-check .ava{width:30px;height:30px}
+.tm-check .main{flex:1;min-width:0}
+.tm-check .nm{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-check .meta{font-size:11px;color:var(--muted);font-weight:600}
+.tm-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:6px 0 12px}
+.tm-vs .big{font-size:26px;font-weight:820;font-variant-numeric:tabular-nums}
+.tm-vs .who{font-size:13px;font-weight:750}
+.tm-vs .mid{color:var(--muted);font-weight:800;font-size:12px}
+.tm-modalwrap{display:none;position:fixed;inset:0;z-index:300;background:rgba(4,8,18,.62);
+ align-items:center;justify-content:center;padding:16px}
+.tm-modalwrap.on{display:flex}
+.tm-modal{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;
+ width:min(680px,100%);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden}
+.tm-modal .m-head{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.tm-modal .m-head h3{margin:0;font-size:18px;flex:1}
+.tm-modal .m-head .sub{color:var(--muted);font-size:12.5px;font-weight:600;margin-top:2px}
+.tm-modal .m-body{overflow-y:auto;padding:8px 18px 16px;-webkit-overflow-scrolling:touch}
+.tm-modal .m-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tm-x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);
+ color:var(--ink);font-size:18px;cursor:pointer;flex:0 0 auto}
+@media(max-width:760px){.tm-modalwrap{padding:0;align-items:flex-end}.tm-modal{border-radius:20px 20px 0 0;max-height:94dvh}}
+.tm-activity{font-size:13px;font-weight:600;padding:8px 2px;border-bottom:1px solid var(--line)}
+.tm-activity:last-child{border-bottom:0}
+.tm-activity small{color:var(--muted);display:block;font-size:11.5px;margin-top:1px}
+
+@media(max-width:760px){
+ .tm-row{flex-wrap:wrap}
+ .tm-row .main{flex:1 1 52%}
+ .tm-row .tm-btns{flex:1 1 100%;justify-content:flex-end;margin-top:2px}
+ .tm-mini{padding:7px 12px}
+}
 </style>
+
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
 <div class="topwrap"><header class="top">
 <button type="button" class="brand-home brand-left" data-go-home aria-label="Fasak IPL HQ, go to Home"><img class="brand-mark" src="data:image/webp;base64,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" alt="" width="58" height="61"></button>
 <div class="brand-center"><h1><button type="button" class="brand-home brand-title" data-go-home aria-label="Fasak IPL HQ, go to Home">Fasak IPL <span class="hl">HQ</span></button></h1><button type="button" class="brand-home brand-sub" data-go-home tabindex="-1" aria-hidden="true">Fantasy Cricket League</button></div>
-<div class="header-right"><div class="whorow" id="whoRow">
+<div class="header-right"><div class="gearwrap">
+<button type="button" class="gearbtn" id="gearBtn" aria-haspopup="menu" aria-expanded="false" aria-label="League settings menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+<div class="gearmenu" id="gearMenu" role="menu">
+<button data-gear="settings" role="menuitem">League Settings</button>
+<button data-gear="scoring" role="menuitem">Scoring</button>
+<button data-gear="rules" role="menuitem">Rules</button>
+<button data-gear="draft-results" role="menuitem">Draft Results</button>
+<button data-gear="previous" role="menuitem">Previous Leagues</button>
+<button data-gear="commissioner" role="menuitem">Commissioner Tools</button>
+<button data-gear="pin" role="menuitem">PIN Reset</button>
+</div></div><div class="whorow" id="whoRow">
 <div class="who" id="whoBox"><button type="button" id="avatarBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu"><span class="who-av" id="whoAv" aria-hidden="true">?</span><b id="whoName">Login</b><span class="who-chev" aria-hidden="true">▾</span></button>
 <div class="avatar-menu" id="avatarMenu" role="menu">
 <button id="switchBtn" role="menuitem" aria-label="Login with name and PIN">Login</button>
@@ -1869,7 +1985,12 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
 </div></div></div></div></header>
 <nav class="tabs" aria-label="League">
 <button data-main="home" class="on">Home</button>
+<button data-main="team">Team</button>
+<button data-main="matchup">Matchup</button>
 <button data-group="league" aria-expanded="false" aria-controls="subnav">League<span class="chev">▾</span></button>
+<button data-main="players">Players</button>
+<button data-main="trades">Trades</button>
+<button data-main="scores">Scores</button>
 <button data-group="draft" aria-expanded="false" aria-controls="subnav">Draft<span class="chev">▾</span></button>
 <button data-main="news">News</button>
 <button data-main="chat">Chat</button>
@@ -1878,6 +1999,13 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
 
 <div id="lockedScreen" aria-label="Locked"><div class="lock-card"><h2>League members only</h2><p>Login with your name and PIN to enter Fasak IPL HQ.</p><button type="button" class="btn" id="lockedLoginBtn">Login</button></div></div>
 <section class="tab on" id="tab-home"><div id="homeBody"></div></section>
+
+<section class="tab" id="tab-team"><div id="tmTeam"></div></section>
+<section class="tab" id="tab-matchup"><div id="tmMatchup"></div></section>
+<section class="tab" id="tab-league"><div id="tmLeague"></div></section>
+<section class="tab" id="tab-players"><div id="tmPlayers"></div></section>
+<section class="tab" id="tab-trades"><div id="tmTrades"></div></section>
+<section class="tab" id="tab-scores"><div id="tmScores"></div></section>
 
 <section class="tab" id="tab-board">
 <div id="viewBanner"></div>
@@ -2024,6 +2152,10 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
 <div class="pmodalwrap" id="newsModalWrap" aria-hidden="true"><div class="pmodal news-modal" role="dialog" aria-modal="true" aria-label="News story">
 <button class="pmodalx" id="newsModalX" aria-label="Close news story">×</button>
 <div class="pmodalbody" id="newsModalBody"></div></div></div>
+<div class="tm-modalwrap" id="tmModalWrap" aria-hidden="true"><div class="tm-modal" role="dialog" aria-modal="true" aria-label="League dialog">
+<div class="m-head"><div style="flex:1"><h3 id="tmModalTitle"></h3><div class="sub" id="tmModalSub"></div></div>
+<button class="tm-x" id="tmModalX" aria-label="Close dialog">×</button></div>
+<div class="m-body" id="tmModalBody"></div><div class="m-foot" id="tmModalFoot"></div></div></div>
 <div class="room-pickmenu" id="roomPickMenu" role="menu" aria-hidden="true"></div>
 <div class="room-changewrap" id="lmViewWrap" aria-hidden="true"><div class="room-change" style="width:min(980px,100%)" role="dialog" aria-modal="true" aria-label="Previous mock">
 <div class="ch-head"><h3 id="lmViewTitle">Previous mock</h3><div class="sub" id="lmViewSub"></div><button class="x" id="lmViewX" aria-label="Close previous mock">×</button></div>
@@ -2181,13 +2313,15 @@ $("#refreshBtn").onclick=doRefresh;
  document.addEventListener("touchcancel",reset,{passive:true});
 })();
 /* tabs: top nav, always visible. History = segmented toggle, Past Leagues default. */
-const TAB_SECTIONS={home:["home"],stats:["stats"],board:["board"],mock:["mock"],room:["room"],
+const TAB_SECTIONS={home:["home"],team:["team"],matchup:["matchup"],league:["league"],
+ players:["players"],trades:["trades"],scores:["scores"],stats:["stats"],board:["board"],
+ mock:["mock"],mocklive:["mock"],mockprev:["mock"],room:["room"],
  squads:["squads"],history:["history","past"],news:["news"],chat:["chat"],drafthist:["history","draft"],past:["history","past"]};
 let histView="past";
 function renderHistSeg(){$$("[data-hist]").forEach(b=>{const on=b.dataset.hist===histView;
  b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");});}
-const NAV_GROUPS={league:[["stats","Stats"],["squads","Squads"],["history","History"]],
- draft:[["board","Board"],["room","Draft Room"],["mock","Mock"]]};
+const NAV_GROUPS={league:[["league","Standings"],["stats","Stats"],["squads","Squads"],["history","History"]],
+ draft:[["board","Board"],["room","Draft Room"],["mock","Mock"],["mocklive","Live Mock"],["mockprev","Previous Mocks"]]};
 let currentTab="home",openGroup=null;
 function groupOf(t){return Object.keys(NAV_GROUPS).find(g=>NAV_GROUPS[g].some(x=>x[0]===t))||null;}
 function renderNav(){
@@ -2201,7 +2335,10 @@ function renderNav(){
  if(openGroup&&NAV_GROUPS[openGroup]){
   sub.innerHTML=NAV_GROUPS[openGroup].map(([t,label])=>`<button data-subtab="${t}" class="${t===currentTab?"on":""}">${label}</button>`).join("");
   sub.classList.add("on");
-  $$("#subnav button").forEach(b=>b.onclick=()=>showTab(b.dataset.subtab));
+  $$("#subnav button").forEach(b=>b.onclick=()=>{showTab(b.dataset.subtab);
+   if(b.dataset.subtab==="mocklive"||b.dataset.subtab==="mockprev"){
+    const t=document.getElementById(b.dataset.subtab==="mocklive"?"lmSetup":"lmPrevWrap");
+    if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),60);}});
  }else{sub.innerHTML="";sub.classList.remove("on");}}
 function showTab(t){
  if(typeof me!=="undefined"&&!me){if(typeof openLogin==="function")openLogin();return;}
@@ -2213,14 +2350,16 @@ function showTab(t){
  renderHistSeg();
  $$("section.tab").forEach(s=>s.classList.toggle("on",secs.includes(s.id.replace("tab-",""))));
  renderNav();if(nav!=="room"){document.body.classList.remove("room-immersive");document.body.classList.remove("room-desktop");}
- if(nav!=="mock"){document.body.classList.remove("mock-immersive");document.body.classList.remove("mock-desktop");}
- if(nav==="mock"){if(window.__mockLive&&typeof mockRenderAll==="function")mockRenderAll();
+ if(nav!=="mock"&&nav!=="mocklive"&&nav!=="mockprev"){document.body.classList.remove("mock-immersive");document.body.classList.remove("mock-desktop");}
+ if(nav==="mock"||nav==="mocklive"||nav==="mockprev"){if(window.__mockLive&&typeof mockRenderAll==="function")mockRenderAll();
   if(typeof lmLoadIndex==="function")lmLoadIndex();}
+ if(typeof TM_TABS!=="undefined"&&TM_TABS.includes(nav)&&typeof tmOnShow==="function")tmOnShow();
  window.scrollTo(0,0);syncTopbar();if(window.__chatDockReady)updateChatDock();if(nav==="room"&&typeof roomOnShow==="function")roomOnShow();if(nav==="home"&&typeof renderHome==="function")renderHome();}
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{
  if(b.dataset.main){showTab(b.dataset.main);return;}
- openGroup=openGroup===b.dataset.group?null:b.dataset.group;
- renderNav();syncTopbar();});
+ if(openGroup===b.dataset.group&&groupOf(currentTab)===b.dataset.group){
+  openGroup=null;renderNav();syncTopbar();return;}
+ showTab(NAV_GROUPS[b.dataset.group][0][0]);});
 renderNav();
 $$("[data-hist]").forEach(b=>b.onclick=()=>{histView=b.dataset.hist;showTab("history");});
 /* banner/title/logo clickable everywhere -> Home (native buttons: click, Enter, Space) */
@@ -2245,6 +2384,7 @@ function setMe(m){me=m;$("#whoBox").style.display="flex";$("#whoRow").classList.
  applyAuthGate();syncTopbar();const hw=$("#homeWho");if(hw)hw.textContent=m?m.u:"Login";
  if(typeof renderHome==="function")renderHome();if(typeof renderChat==="function")renderChat();
  if(m&&typeof fetchChat==="function")fetchChat();if(m&&typeof fetchRoom==="function"){fetchRoom();roomLoadQueue();}
+ if(m&&typeof tmLoad==="function")tmLoad();
  if(m&&typeof lmOpen==="function"){const pend=sessionStorage.getItem("fasakipl-pending-mock");
   if(pend){sessionStorage.removeItem("fasakipl-pending-mock");setTimeout(()=>lmOpen(pend),50);}}}
 /* name + PIN auth. PIN stored only as PBKDF2 hash in shared store. */
@@ -3619,7 +3759,8 @@ async function fetchRoom(){
  const _prevPicks=roomState&&roomState.picks?roomState.picks.length:-1;
  roomState=d;
  if(changed&&d&&d.picks&&_prevPicks>=0&&d.picks.length>_prevPicks){roomPickAlert(d);}roomSyncMsg=d?"Live sync · updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"}):"";
- if(changed){renderRoom();if(currentTab==="home"&&typeof renderHome==="function")renderHome();}else roomRenderSync();
+ if(changed){renderRoom();if(currentTab==="home"&&typeof renderHome==="function")renderHome();
+  if(typeof TM_TABS!=="undefined"&&TM_TABS.includes(currentTab)&&typeof tmRenderAll==="function")tmRenderAll();}else roomRenderSync();
  if(d&&d.status==="lobby")roomFetchReady();
  roomMaybeAuto();}
 async function writeRoom(mutator){
@@ -5057,6 +5198,770 @@ setInterval(lmPoll,2000);
  if(me&&pending){sessionStorage.removeItem("fasakipl-pending-mock");
   setTimeout(()=>lmOpen(pending),50);}
 })();
+
+
+/* ===== Team Management: Sleeper structure, CricBattle features =====
+   Rosters derive from the real Draft Room picks; trades / waivers /
+   commissioner edits materialize per-manager roster overrides in one
+   versioned league/state record (same casual MantleDB grade as draft). */
+const TM_TABS=["team","matchup","league","players","trades","scores"];
+const TM_RANGES={WK:[1,2],BAT:[2,6],AR:[1,4],BOWL:[2,6]};
+let tmState=null,tmLoaded=false,tmBusy=false,tmMsg="",tmMsgErr=false;
+let tmWeek=1,tmSwapSel=null,tmAutoPreview=null;
+let tmPoolQ="",tmPoolRole="ALL",tmPoolSort="proj",tmPoolFilter="all";
+let tmTradePartner=null,tmTradeGive=new Set(),tmTradeGet=new Set(),tmCounterOf=null;
+const tmMgrs=()=>DATA.members.map(m=>m.u);
+const tmTeamName=u=>{const m=DATA.members.find(x=>x.u===u);return m?ownerFull(m.t):u;};
+const tmIsComm=()=>!!(me&&me.u==="karteek");
+function tmDefaultSettings(){return{leagueName:"Fasak IPL 27",lineupLock:"30 min before match",
+ faabBudget:200,waiverDay:"Wednesday",waiverTime:"8:00 PM PT",tradeDeadline:"TBD",
+ playoffTeams:4,captainMult:2,vcMult:1.5,momPoints:"TBD (30 or 50)",
+ economySr:"TBD",draftTimer:"Commissioner sets in Draft Room"};}
+function tmDefaultState(){return{v:0,settings:tmDefaultSettings(),teams:{},trades:[],bids:[],activity:[],audit:[]};}
+function tmTeam(st,u){st.teams=st.teams||{};if(!st.teams[u])st.teams[u]={};
+ const t=st.teams[u];t.tradeBlock=t.tradeBlock||[];t.faabSpent=t.faabSpent||0;return t;}
+function tmSettings(st){return{...tmDefaultSettings(),...((st||tmState||{}).settings||{})};}
+async function tmFetchRaw(){
+ try{const r=await fetch(API+"/league/state",{cache:"no-store"});
+  if(r.status===404)return tmDefaultState();
+  if(!r.ok)return undefined;
+  const d=await r.json();return d&&typeof d==="object"?{...tmDefaultState(),...d}:tmDefaultState();
+ }catch(e){return undefined;}}
+async function tmLoad(){
+ if(!me)return;
+ const d=await tmFetchRaw();
+ if(d!==undefined){tmState=d;tmLoaded=true;}
+ if(TM_TABS.includes(currentTab))tmRenderAll();}
+async function tmWrite(mutator){
+ if(tmBusy||!me)return false;tmBusy=true;
+ try{
+  for(let attempt=0;attempt<6;attempt++){
+   const latest=await tmFetchRaw();
+   if(latest===undefined){tmSetMsg("Sync failed. Try again.",true);return false;}
+   const st=JSON.parse(JSON.stringify(latest));
+   const out=mutator(st);
+   if(out&&out.error){tmSetMsg(out.error,true);tmState=latest;tmRenderAll();return false;}
+   const check=await tmFetchRaw();
+   if(check===undefined)continue;
+   if((check.v||0)!==(latest.v||0))continue;
+   st.v=(latest.v||0)+1;st.updatedAt=new Date().toISOString();st.updatedBy=me.u;
+   const r=await fetch(API+"/league/state",{method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify(st)});
+   if(!r.ok)throw new Error(r.status);
+   tmState=st;tmLoaded=true;tmRenderAll();return true;}
+  tmSetMsg("Busy, refreshed. Try again.",true);await tmLoad();return false;
+ }catch(e){tmSetMsg("Save failed. Try again.",true);return false;}
+ finally{tmBusy=false;}}
+function tmSetMsg(m,err){tmMsg=m||"";tmMsgErr=!!err;
+ const el=document.querySelector("[data-tm-msg]");if(el){el.textContent=tmMsg;el.className="tm-msg"+(err?" err":"");}}
+function tmActivity(st,text){st.activity=(st.activity||[]).slice(-59);
+ st.activity.push({text,by:me?me.u:"",ts:new Date().toISOString()});}
+function tmAudit(st,text){st.audit=(st.audit||[]).slice(-79);
+ st.audit.push({text,by:me?me.u:"",ts:new Date().toISOString()});}
+/* rosters */
+function tmDraftRoster(u){
+ if(!roomState||!roomState.picks)return[];
+ return roomState.picks.filter(x=>x.mgr===u).slice()
+  .sort((a,b)=>(a.pick||0)-(b.pick||0)).map(x=>x.name).filter(n=>mockByName[n]);}
+function tmRosterNames(st,u){
+ const t=(st.teams||{})[u]||{};
+ const names=Array.isArray(t.rosterOverride)?t.rosterOverride:tmDraftRoster(u);
+ return names.filter(n=>mockByName[n]);}
+function tmRoster(st,u){return tmRosterNames(st,u).map(n=>mockByName[n]);}
+function tmOwnerMap(st){const m={};tmMgrs().forEach(u=>tmRosterNames(st,u).forEach(n=>m[n]=u));return m;}
+function tmCounts(players){const c={WK:0,BAT:0,AR:0,BOWL:0};players.forEach(p=>{if(c[p.role]!=null)c[p.role]++;});return c;}
+function tmLegalXI(players){
+ if(players.length!==11)return "XI needs 11 players, has "+players.length;
+ const c=tmCounts(players);
+ for(const r of MOCK_ROLES){const[lo,hi]=TM_RANGES[r];
+  if(c[r]<lo)return r+" needs at least "+lo+" in XI";
+  if(c[r]>hi)return r+" max "+hi+" in XI";}
+ return "";}
+function tmBestXINames(roster){
+ const best=mockBestXI(roster);
+ if(best)return roster.filter((_,i)=>best.picked.has(i)).map(p=>p.name);
+ return roster.slice().sort((a,b)=>b.proj-a.proj).slice(0,Math.min(11,roster.length)).map(p=>p.name);}
+function tmLineup(st,u){
+ const roster=tmRoster(st,u),names=roster.map(p=>p.name);
+ const t=(st.teams||{})[u]||{};
+ let xi=Array.isArray(t.xi)?t.xi.filter(n=>names.includes(n)):[];
+ if(xi.length!==Math.min(11,names.length)||new Set(xi).size!==xi.length)xi=tmBestXINames(roster);
+ const xiPlayers=xi.map(n=>mockByName[n]);
+ const bench=roster.filter(p=>!xi.includes(p.name));
+ let captain=t.captain&&xi.includes(t.captain)?t.captain:null;
+ let vc=t.vc&&xi.includes(t.vc)&&t.vc!==captain?t.vc:null;
+ const byProj=xiPlayers.slice().sort((a,b)=>b.proj-a.proj);
+ if(!captain&&byProj[0])captain=byProj[0].name;
+ if(!vc){const cand=byProj.find(p=>p.name!==captain);vc=cand?cand.name:null;}
+ return{roster,xi:xiPlayers,bench,captain,vc};}
+function tmXIProj(st,u){
+ const L=tmLineup(st,u),s=tmSettings(st);
+ let total=L.xi.reduce((a,p)=>a+p.proj,0);
+ const cap=mockByName[L.captain],vc=mockByName[L.vc];
+ if(cap)total+=cap.proj*((+s.captainMult||2)-1);
+ if(vc)total+=vc.proj*((+s.vcMult||1.5)-1);
+ return Math.round(total);}
+function tmStandings(st){
+ return tmMgrs().map(u=>({u,w:0,l:0,pf:0,pa:0,proj:tmXIProj(st,u),
+  squad:tmRoster(st,u).reduce((a,p)=>a+p.proj,0),
+  faab:tmSettings(st).faabBudget-(((st.teams||{})[u]||{}).faabSpent||0)}))
+  .sort((a,b)=>b.proj-a.proj||b.squad-a.squad);}
+/* round-robin schedule, circle method, 9 weeks */
+function tmSchedule(){
+ const mgrs=tmMgrs(),weeks=[];let arr=mgrs.slice();
+ for(let w=0;w<9;w++){const pairs=[];
+  for(let i=0;i<5;i++)pairs.push([arr[i],arr[9-i]]);
+  weeks.push(pairs);arr=[arr[0],arr[9],...arr.slice(1,9)];}
+ return weeks;}
+function tmOpponent(week,u){
+ const pairs=tmSchedule()[week-1]||[];
+ for(const[a,b]of pairs){if(a===u)return b;if(b===u)return a;}
+ return null;}
+function tmDraftNote(){
+ if(!roomState)return "Draft not created yet. Rosters fill from the Draft Room once picks are made.";
+ const n=roomState.picks?roomState.picks.length:0;
+ if(roomState.status==="complete")return "Draft complete. Manage your XI, trades and waivers here.";
+ return "Draft "+roomState.status+" · "+n+" of 130 picks in. Rosters update live from the Draft Room.";}
+/* shared row */
+function tmPlayerRow(p,opts){
+ opts=opts||{};
+ const badges=(opts.badges||[]).map(([t,c])=>` <span class="tm-badge ${c||""}">${esc(t)}</span>`).join("");
+ return `<div class="tm-row${opts.sel?" sel":""}" ${opts.attrs||""}>
+  ${avatarHtml(p.name,p.team,"ava")}
+  <div class="main"><div class="nm" data-tm-player="${esc(p.name)}">${esc(p.name)}${badges}</div>
+  <div class="meta">${esc(p.role)} · ${esc(p.team)}${opts.meta?" · "+esc(opts.meta):""}</div></div>
+  <div class="num"><b>${p.proj}</b><small>proj</small></div>
+  ${opts.actions||""}</div>`;}
+function tmHead(title,sub,extra){
+ return `<div class="tm-head"><div><h2>${esc(title)}</h2><div class="sub">${esc(sub)}</div></div>
+  <div class="sp"></div>${extra||""}</div>
+  <div class="tm-msg${tmMsgErr?" err":""}" data-tm-msg>${esc(tmMsg)}</div>`;}
+function tmWeekSel(){
+ return `<div class="chips">${[1,2,3,4,5,6,7,8,9].map(w=>
+  `<button class="chip${w===tmWeek?" on":""}" data-tm-week="${w}">W${w}</button>`).join("")}</div>`;}
+/* ===== Team ===== */
+function tmRenderTeam(){
+ const el=$("#tmTeam");if(!el||!me)return;
+ const st=tmState||tmDefaultState(),u=me.u,L=tmLineup(st,u);
+ const standings=tmStandings(st),rank=standings.findIndex(x=>x.u===u)+1;
+ const opp=tmOpponent(tmWeek,u),t=tmTeam(JSON.parse(JSON.stringify(st)),u);
+ const block=new Set(((st.teams||{})[u]||{}).tradeBlock||[]);
+ const counts=tmCounts(L.xi);
+ const legal=tmLegalXI(L.xi);
+ const row=(p,inXI)=>{
+  const badges=[];
+  if(p.name===L.captain)badges.push(["C 2x","cap"]);
+  if(p.name===L.vc)badges.push(["VC 1.5x","vc"]);
+  if(block.has(p.name))badges.push(["Trade block","block"]);
+  const acts=`<div class="tm-btns">
+   ${inXI?`<button class="tm-mini${p.name===L.captain?" on":""}" data-tm-cap="${esc(p.name)}">C</button>
+   <button class="tm-mini${p.name===L.vc?" on":""}" data-tm-vc="${esc(p.name)}">VC</button>`:""}
+   <button class="tm-mini" data-tm-swap="${esc(p.name)}">${tmSwapSel===p.name?"Selected":"Swap"}</button>
+   <button class="tm-mini${block.has(p.name)?" on":""}" data-tm-block="${esc(p.name)}">Block</button></div>`;
+  return tmPlayerRow(p,{badges,actions:acts,sel:tmSwapSel===p.name});};
+ let preview="";
+ if(tmAutoPreview){
+  const cur=new Set(L.xi.map(p=>p.name));
+  const inn=tmAutoPreview.filter(n=>!cur.has(n)),out=[...cur].filter(n=>!tmAutoPreview.includes(n));
+  preview=`<div class="tm-panel"><h3>Auto best XI preview</h3>
+   <div class="tm-note">${inn.length?("In: "+inn.map(esc).join(", ")+"<br>Out: "+out.map(esc).join(", ")):"Already your best XI."}</div>
+   <div class="tm-btns" style="margin-top:10px"><button class="btn small" id="tmAutoSave">Save best XI</button>
+   <button class="btn ghost small" id="tmAutoCancel">Cancel</button></div></div>`;}
+ el.innerHTML=tmHead(tmTeamName(u),u+" · "+tmDraftNote(),
+  `<button class="btn ghost small" id="tmAutoBtn">Auto best XI</button>`)
+ +`<div class="tm-stats">
+   <div class="tm-stat"><small>Record</small><b>0-0</b></div>
+   <div class="tm-stat"><small>Proj rank</small><b>#${rank}</b></div>
+   <div class="tm-stat"><small>XI proj</small><b>${tmXIProj(st,u).toLocaleString()}</b></div>
+   <div class="tm-stat"><small>FAAB left</small><b>${tmSettings(st).faabBudget-(((st.teams||{})[u]||{}).faabSpent||0)}</b></div>
+   <div class="tm-stat"><small>Next matchup</small><b style="font-size:14px">W${tmWeek} vs ${esc(opp||"—")}</b></div></div>`
+ +preview
+ +`<div class="tm-panel"><h3>Starting XI · ${MOCK_ROLES.map(r=>r+" "+counts[r]).join(" · ")}</h3>
+   <div class="tm-note">${legal?esc(legal):"Legal XI"} · WK 1–2 · BAT 2–6 · AR 1–4 · BOWL 2–6 · Lock: ${esc(tmSettings(st).lineupLock)}. Tap Swap on a starter, then Swap on a bench player.</div>
+   ${L.xi.length?L.xi.map(p=>row(p,true)).join(""):'<div class="tm-note">No players yet. Your squad appears here as draft picks are made.</div>'}
+   ${Array.from({length:Math.max(0,11-L.xi.length)}).map(()=>'<div class="tm-row empty-slot"><div class="main"><div class="nm">Empty XI slot</div><div class="meta">Fills from your draft picks</div></div></div>').join("")}
+  </div>
+  <div class="tm-panel"><h3>Bench (${L.bench.length})</h3>
+   ${L.bench.length?L.bench.map(p=>row(p,false)).join(""):'<div class="tm-note">Bench empty.</div>'}</div>`;
+ const auto=$("#tmAutoBtn");if(auto)auto.onclick=()=>{tmAutoPreview=tmBestXINames(L.roster);tmRenderTeam();};
+ const as=$("#tmAutoSave");if(as)as.onclick=async()=>{
+  const xi=tmAutoPreview;tmAutoPreview=null;
+  await tmWrite(s=>{const tt=tmTeam(s,u);tt.xi=xi;
+   if(!xi.includes(tt.captain))tt.captain=null;
+   if(!xi.includes(tt.vc)||tt.vc===tt.captain)tt.vc=null;
+   tmActivity(s,u+" set auto best XI");return{};});
+  tmSetMsg("Best XI saved.");tmRenderAll();};
+ const ac=$("#tmAutoCancel");if(ac)ac.onclick=()=>{tmAutoPreview=null;tmRenderTeam();};
+ el.querySelectorAll("[data-tm-cap]").forEach(b=>b.onclick=()=>tmSetCapVc("captain",b.dataset.tmCap));
+ el.querySelectorAll("[data-tm-vc]").forEach(b=>b.onclick=()=>tmSetCapVc("vc",b.dataset.tmVc));
+ el.querySelectorAll("[data-tm-block]").forEach(b=>b.onclick=()=>tmToggleBlock(b.dataset.tmBlock));
+ el.querySelectorAll("[data-tm-swap]").forEach(b=>b.onclick=()=>tmSwapTap(b.dataset.tmSwap));
+ tmBindPlayerClicks(el);}
+async function tmSetCapVc(kind,name){
+ const u=me.u;
+ const ok=await tmWrite(st=>{const L=tmLineup(st,u);
+  if(!L.xi.some(p=>p.name===name))return{error:"Captain and VC must be in your XI."};
+  const t=tmTeam(st,u);
+  if(kind==="captain"){if(t.vc===name)t.vc=t.captain&&t.captain!==name?t.captain:null;t.captain=name;}
+  else{if(t.captain===name)return{error:"Captain cannot also be VC."};t.vc=name;}
+  tmActivity(st,u+" set "+(kind==="captain"?"captain ":"VC ")+name);return{};});
+ if(ok)tmSetMsg((kind==="captain"?"Captain: ":"VC: ")+name);tmRenderAll();}
+async function tmToggleBlock(name){
+ const u=me.u;
+ const ok=await tmWrite(st=>{const t=tmTeam(st,u);
+  const i=t.tradeBlock.indexOf(name);
+  if(i>=0)t.tradeBlock.splice(i,1);else t.tradeBlock.push(name);
+  tmActivity(st,u+(i>=0?" removed ":" put ")+name+(i>=0?" from trade block":" on trade block"));
+  return{};});
+ if(ok)tmSetMsg("Trade block updated.");tmRenderAll();}
+async function tmSwapTap(name){
+ const st=tmState||tmDefaultState(),u=me.u,L=tmLineup(st,u);
+ const inXI=L.xi.some(p=>p.name===name);
+ if(!tmSwapSel){tmSwapSel=name;tmSetMsg("Selected "+name+". Tap Swap on a "+(inXI?"bench":"starter")+" player.");tmRenderTeam();return;}
+ if(tmSwapSel===name){tmSwapSel=null;tmSetMsg("");tmRenderTeam();return;}
+ const selInXI=L.xi.some(p=>p.name===tmSwapSel);
+ if(selInXI===inXI){tmSwapSel=name;tmSetMsg("Selected "+name+". Now tap Swap on the other side.");tmRenderTeam();return;}
+ const outName=selInXI?tmSwapSel:name,inName=selInXI?name:tmSwapSel;
+ const newXI=L.xi.map(p=>p.name===outName?inName:p.name);
+ const why=tmLegalXI(newXI.map(n=>mockByName[n]));
+ if(why){tmSetMsg("Illegal XI: "+why+". Swap not saved.",true);tmSwapSel=null;tmRenderTeam();return;}
+ tmSwapSel=null;
+ const ok=await tmWrite(s=>{const cur=tmLineup(s,u);
+  const xi=cur.xi.map(p=>p.name===outName?inName:p.name);
+  const w=tmLegalXI(xi.map(n=>mockByName[n]));if(w)return{error:"Illegal XI: "+w};
+  const t=tmTeam(s,u);t.xi=xi;
+  if(t.captain===outName)t.captain=inName;
+  if(t.vc===outName)t.vc=inName;
+  tmActivity(s,u+" swapped "+inName+" in for "+outName);return{};});
+ if(ok)tmSetMsg(inName+" in, "+outName+" to bench.");tmRenderAll();}
+/* ===== Matchup + Scores ===== */
+function tmMatchupCard(st,a,b,full){
+ const La=tmLineup(st,a),Lb=tmLineup(st,b);
+ const pa=tmXIProj(st,a),pb=tmXIProj(st,b);
+ let h=`<div class="tm-panel"><div class="tm-vs">
+  <div><div class="who">${esc(a)}${a===(me&&me.u)?" (you)":""}</div><div class="big">${pa.toLocaleString()}</div>
+  <div class="tm-note">XI proj · C ${esc(La.captain||"—")}</div></div>
+  <div class="mid">VS<br><span class="tm-badge">Preseason</span></div>
+  <div><div class="who">${esc(b)}${b===(me&&me.u)?" (you)":""}</div><div class="big">${pb.toLocaleString()}</div>
+  <div class="tm-note">XI proj · C ${esc(Lb.captain||"—")}</div></div></div>`;
+ if(full){
+  const rows=Math.max(La.xi.length,Lb.xi.length);
+  h+=`<div class="tm-grid"><div><h3>${esc(a)} XI</h3>${La.xi.map(p=>tmPlayerRow(p,{badges:p.name===La.captain?[["C 2x","cap"]]:p.name===La.vc?[["VC 1.5x","vc"]]:[]})).join("")||'<div class="tm-note">No XI yet.</div>'}</div>
+  <div><h3>${esc(b)} XI</h3>${Lb.xi.map(p=>tmPlayerRow(p,{badges:p.name===Lb.captain?[["C 2x","cap"]]:p.name===Lb.vc?[["VC 1.5x","vc"]]:[]})).join("")||'<div class="tm-note">No XI yet.</div>'}</div></div>
+  <div class="tm-note" style="margin-top:10px">Players remaining: ${La.xi.length} vs ${Lb.xi.length} · Captain impact included in XI proj (C 2x, VC 1.5x). Live points start with the season scoring feed.</div>`;}
+ return h+"</div>";}
+function tmRenderMatchup(){
+ const el=$("#tmMatchup");if(!el||!me)return;
+ const st=tmState||tmDefaultState(),opp=tmOpponent(tmWeek,me.u);
+ el.innerHTML=tmHead("Matchup","Week "+tmWeek+" · preseason schedule, no results yet",tmWeekSel())
+  +(opp?tmMatchupCard(st,me.u,opp,true):'<div class="tm-panel tm-note">No matchup this week.</div>');
+ tmBindWeeks(el);tmBindPlayerClicks(el);}
+function tmRenderScores(){
+ const el=$("#tmScores");if(!el||!me)return;
+ const st=tmState||tmDefaultState(),pairs=tmSchedule()[tmWeek-1]||[];
+ el.innerHTML=tmHead("Scores","Week "+tmWeek+" · all matchups · preseason projections",tmWeekSel())
+  +pairs.map(([a,b])=>tmMatchupCard(st,a,b,false)).join("");
+ tmBindWeeks(el);tmBindPlayerClicks(el);}
+function tmBindWeeks(el){el.querySelectorAll("[data-tm-week]").forEach(b=>b.onclick=()=>{
+ tmWeek=+b.dataset.tmWeek;tmRenderAll();});}
+/* ===== League ===== */
+function tmRenderLeague(){
+ const el=$("#tmLeague");if(!el||!me)return;
+ const st=tmState||tmDefaultState(),rows=tmStandings(st);
+ const sched=tmSchedule();
+ el.innerHTML=tmHead("League","Fasak IPL 27 · preseason standings by XI projection · "+tmDraftNote())
+ +`<div class="tm-panel"><h3>Standings</h3><div style="overflow-x:auto"><table class="tm-table">
+   <thead><tr><th class="l"># Manager</th><th>W</th><th>L</th><th>PF</th><th>PA</th><th>XI Proj</th><th>FAAB</th></tr></thead>
+   <tbody>${rows.map((r,i)=>`<tr class="${i<tmSettings(st).playoffTeams?"playoff":""}${r.u===me.u?" me-row":""}">
+    <td class="l">${i+1}. ${esc(r.u)} <span class="tm-badge">${esc(tmTeamName(r.u))}</span></td>
+    <td>${r.w}</td><td>${r.l}</td><td>${r.pf}</td><td>${r.pa}</td><td><b>${r.proj.toLocaleString()}</b></td><td>${r.faab}</td></tr>`).join("")}
+   </tbody></table></div>
+   <div class="tm-note">Top ${tmSettings(st).playoffTeams} highlighted: playoff spots. Records start 0-0, nothing invented.</div></div>
+  <div class="tm-panel"><h3>Schedule</h3>
+   ${sched.map((pairs,w)=>`<div class="tm-sec">Week ${w+1}</div>`+pairs.map(([a,b])=>
+    `<div class="tm-row"><div class="main"><div class="nm">${esc(a)} vs ${esc(b)}</div></div>
+     <div class="num"><b>${tmXIProj(st,a).toLocaleString()} – ${tmXIProj(st,b).toLocaleString()}</b><small>XI proj</small></div></div>`).join("")).join("")}
+  </div>
+  <div class="tm-panel"><h3>Playoff bracket</h3>
+   <div class="tm-note">Top 4 after the league stage: Qualifier 1 (1 vs 2), Eliminator (3 vs 4), Qualifier 2, Final. Seeds set from final standings.</div>
+   <div class="tm-row"><div class="main"><div class="nm">Qualifier 1</div><div class="meta">Seed 1 vs Seed 2</div></div></div>
+   <div class="tm-row"><div class="main"><div class="nm">Eliminator</div><div class="meta">Seed 3 vs Seed 4</div></div></div>
+   <div class="tm-row"><div class="main"><div class="nm">Qualifier 2</div><div class="meta">Q1 loser vs Eliminator winner</div></div></div>
+   <div class="tm-row"><div class="main"><div class="nm">Final</div><div class="meta">Q1 winner vs Q2 winner</div></div></div></div>
+  <div class="tm-panel"><h3>Members</h3>
+   ${DATA.members.map(m=>`<div class="tm-row"><div class="main"><div class="nm">${esc(m.u)}${m.u===me.u?" (you)":""}${m.u==="karteek"?' <span class="tm-badge cap">Commissioner</span>':""}</div>
+    <div class="meta">${esc(ownerFull(m.t))}</div></div>
+    <div class="num"><b>${tmRosterNames(st,m.u).length}/13</b><small>squad</small></div></div>`).join("")}</div>
+  <div class="tm-panel"><h3>Activity</h3>
+   ${(st.activity||[]).slice().reverse().map(a=>`<div class="tm-activity">${esc(a.text)}<small>${new Date(a.ts).toLocaleString()}</small></div>`).join("")||'<div class="tm-note">No activity yet. Trades, waivers and lineup moves show here.</div>'}</div>`;}
+/* ===== Players + Waivers ===== */
+function tmRenderPlayers(){
+ const el=$("#tmPlayers");if(!el||!me)return;
+ const st=tmState||tmDefaultState(),owners=tmOwnerMap(st);
+ const myBids=(st.bids||[]).filter(b=>b.mgr===me.u&&b.status==="pending");
+ const budget=tmSettings(st).faabBudget-(((st.teams||{})[me.u]||{}).faabSpent||0);
+ const pendingMine=myBids.reduce((a,b)=>a+b.amount,0);
+ let list=mockPool.slice();
+ if(tmPoolRole!=="ALL")list=list.filter(p=>p.role===tmPoolRole);
+ if(tmPoolFilter==="fa")list=list.filter(p=>!owners[p.name]);
+ if(tmPoolFilter==="block")list=list.filter(p=>owners[p.name]&&(((st.teams||{})[owners[p.name]]||{}).tradeBlock||[]).includes(p.name));
+ if(tmPoolQ)list=list.filter(p=>p.name.toLowerCase().includes(tmPoolQ.toLowerCase()));
+ const key={proj:p=>p.proj,avg:p=>p.avg26??-1,pts26:p=>p.pts26??-1}[tmPoolSort]||(p=>p.proj);
+ list.sort((a,b)=>key(b)-key(a));
+ list=list.slice(0,80);
+ el.innerHTML=tmHead("Players","Free agents, owners and trade block · FAAB budget "+budget+" left"+(pendingMine?" · "+pendingMine+" in pending bids":""))
+ +`<div class="tm-tools"><input class="search" id="tmPoolSearch" placeholder="Search player…" value="${esc(tmPoolQ)}">
+   <select id="tmPoolSort" aria-label="Sort players">
+    <option value="proj"${tmPoolSort==="proj"?" selected":""}>Proj</option>
+    <option value="avg"${tmPoolSort==="avg"?" selected":""}>2026 Avg</option>
+    <option value="pts26"${tmPoolSort==="pts26"?" selected":""}>2026 Pts</option></select></div>
+  <div class="tm-tools"><div class="chips">${["ALL",...MOCK_ROLES].map(r=>
+   `<button class="chip${tmPoolRole===r?" on":""}" data-tm-role="${r}">${r}</button>`).join("")}</div>
+   <div class="chips">${[["all","All"],["fa","Free agents"],["block","Trade block"]].map(([v,l])=>
+   `<button class="chip${tmPoolFilter===v?" on":""}" data-tm-filter="${v}">${l}</button>`).join("")}</div></div>
+  <div class="tm-panel">${list.length?list.map(p=>{
+   const owner=owners[p.name];
+   const onBlock=owner&&(((st.teams||{})[owner]||{}).tradeBlock||[]).includes(p.name);
+   const badges=owner?(onBlock?[["Trade block","block"]]:[]):[["Free agent","fa"]];
+   const meta=owner?("Owned by "+owner):"Free agent";
+   const acts=owner===me.u?'<span class="tm-badge">Your player</span>'
+    :owner?`<button class="tm-mini" data-tm-tradefor="${esc(p.name)}" data-owner="${esc(owner)}">Trade</button>`
+    :`<button class="tm-mini" data-tm-bid="${esc(p.name)}">FAAB bid</button>`;
+   return tmPlayerRow(p,{badges,meta,actions:acts});}).join("")
+   :'<div class="tm-note">No players match.</div>'}</div>
+  <div class="tm-panel"><h3>My pending bids</h3>
+   ${myBids.length?myBids.map(b=>`<div class="tm-row"><div class="main"><div class="nm">${esc(b.player)}</div>
+    <div class="meta">Bid ${b.amount} · drop ${esc(b.drop||"none")} · ${new Date(b.ts).toLocaleString()}</div></div>
+    <button class="tm-mini" data-tm-bidcancel="${esc(b.id)}">Cancel</button></div>`).join("")
+   :'<div class="tm-note">No pending bids. Waivers process '+esc(tmSettings(st).waiverDay)+" "+esc(tmSettings(st).waiverTime)+'.</div>'}
+  </div>
+  <div class="tm-panel"><h3>Waiver results</h3>
+   ${(st.bids||[]).filter(b=>b.status!=="pending").slice().reverse().slice(0,20).map(b=>
+    `<div class="tm-row"><div class="main"><div class="nm">${esc(b.player)}</div>
+     <div class="meta">${esc(b.mgr)} · bid ${b.amount} · ${esc(b.status)}${b.drop?" · dropped "+esc(b.drop):""}</div></div></div>`).join("")
+   ||'<div class="tm-note">No processed waivers yet.</div>'}</div>`;
+ const s=$("#tmPoolSearch");if(s)s.oninput=()=>{tmPoolQ=s.value;const pos=s.selectionStart;tmRenderPlayers();
+  const n=$("#tmPoolSearch");if(n){n.focus();n.setSelectionRange(pos,pos);}};
+ const so=$("#tmPoolSort");if(so)so.onchange=()=>{tmPoolSort=so.value;tmRenderPlayers();};
+ el.querySelectorAll("[data-tm-role]").forEach(b=>b.onclick=()=>{tmPoolRole=b.dataset.tmRole;tmRenderPlayers();});
+ el.querySelectorAll("[data-tm-filter]").forEach(b=>b.onclick=()=>{tmPoolFilter=b.dataset.tmFilter;tmRenderPlayers();});
+ el.querySelectorAll("[data-tm-bid]").forEach(b=>b.onclick=()=>tmOpenBid(b.dataset.tmBid));
+ el.querySelectorAll("[data-tm-tradefor]").forEach(b=>b.onclick=()=>{
+  tmTradePartner=b.dataset.owner;tmTradeGet=new Set([b.dataset.tmTradefor]);tmTradeGive=new Set();tmCounterOf=null;
+  showTab("trades");});
+ el.querySelectorAll("[data-tm-bidcancel]").forEach(b=>b.onclick=async()=>{
+  const ok=await tmWrite(st2=>{const bid=(st2.bids||[]).find(x=>x.id===b.dataset.tmBidcancel);
+   if(!bid||bid.mgr!==me.u||bid.status!=="pending")return{error:"Bid no longer pending."};
+   bid.status="cancelled";tmActivity(st2,me.u+" cancelled bid on "+bid.player);return{};});
+  if(ok)tmSetMsg("Bid cancelled.");tmRenderAll();});
+ tmBindPlayerClicks(el);}
+function tmOpenBid(player){
+ const st=tmState||tmDefaultState();
+ const budget=tmSettings(st).faabBudget-(((st.teams||{})[me.u]||{}).faabSpent||0);
+ const roster=tmRoster(st,me.u);
+ tmOpenModal("FAAB bid · "+player,
+  "Blind bid from your "+budget+" remaining budget. Processed "+tmSettings(st).waiverDay+" "+tmSettings(st).waiverTime+".",
+  `<div class="tm-field"><div class="lab">Bid amount<small>0 to ${budget}</small></div>
+    <input id="tmBidAmt" type="number" min="0" max="${budget}" value="1"></div>
+   <div class="tm-field"><div class="lab">Drop player<small>Required if squad is full (13)</small></div>
+    <select id="tmBidDrop"><option value="">No drop</option>
+    ${roster.map(p=>`<option value="${esc(p.name)}">${esc(p.name)} (${p.role})</option>`).join("")}</select></div>
+   <div class="tm-msg err" id="tmBidErr"></div>`,
+  `<button class="btn ghost small" data-tm-close>Cancel</button>
+   <button class="btn small" id="tmBidSend">Submit bid</button>`);
+ $("#tmBidSend").onclick=async()=>{
+  const amount=Math.floor(+$("#tmBidAmt").value),drop=$("#tmBidDrop").value;
+  const err=m=>{$("#tmBidErr").textContent=m;};
+  if(!Number.isFinite(amount)||amount<0)return err("Enter a valid bid.");
+  const ok=await tmWrite(s=>{
+   const owners=tmOwnerMap(s);
+   if(owners[player])return{error:player+" is now owned by "+owners[player]+"."};
+   const left=tmSettings(s).faabBudget-(((s.teams||{})[me.u]||{}).faabSpent||0);
+   const pending=(s.bids||[]).filter(b=>b.mgr===me.u&&b.status==="pending").reduce((a,b)=>a+b.amount,0);
+   if(amount>left-pending)return{error:"Bid exceeds budget left after pending bids ("+(left-pending)+")."};
+   const mine=tmRosterNames(s,me.u);
+   if(mine.length>=13&&!drop)return{error:"Squad full. Pick a player to drop."};
+   if(drop&&!mine.includes(drop))return{error:"Drop player not on your squad."};
+   s.bids=(s.bids||[]).slice(-99);
+   s.bids.push({id:"b"+Date.now().toString(36)+Math.floor(Math.random()*999),mgr:me.u,player,amount,drop:drop||null,status:"pending",ts:new Date().toISOString()});
+   tmActivity(s,me.u+" placed a waiver bid");return{};});
+  if(ok){tmCloseModal();tmSetMsg("Bid submitted on "+player+".");tmRenderAll();}
+  else err(tmMsg||"Could not submit bid.");};}
+/* ===== Trades ===== */
+function tmTradeSummary(t){
+ return t.from+" sends "+t.give.join(", ")+" to "+t.to+" for "+t.get.join(", ");}
+function tmRenderTrades(){
+ const el=$("#tmTrades");if(!el||!me)return;
+ const st=tmState||tmDefaultState();
+ if(!tmTradePartner||tmTradePartner===me.u)tmTradePartner=tmMgrs().find(u=>u!==me.u);
+ const myRoster=tmRoster(st,me.u),theirRoster=tmRoster(st,tmTradePartner);
+ const check=(p,set,side)=>`<label class="tm-check"><input type="checkbox" data-tm-${side}="${esc(p.name)}" ${set.has(p.name)?"checked":""}>
+  ${avatarHtml(p.name,p.team,"ava")}<span class="main"><span class="nm">${esc(p.name)}</span>
+  <span class="meta" style="display:block">${p.role} · ${esc(p.team)} · proj ${p.proj}</span></span></label>`;
+ const pending=(st.trades||[]).filter(t=>t.status==="pending");
+ const mine=pending.filter(t=>t.from===me.u||t.to===me.u);
+ const history=(st.trades||[]).filter(t=>t.status!=="pending").slice().reverse().slice(0,20);
+ const blockRows=tmMgrs().flatMap(u=>(((st.teams||{})[u]||{}).tradeBlock||[])
+  .map(n=>({u,p:mockByName[n]})).filter(x=>x.p));
+ el.innerHTML=tmHead("Trades","Propose, counter, accept instantly · no veto · deadline "+tmSettings(st).tradeDeadline)
+ +`<div class="tm-panel"><h3>${tmCounterOf?"Counter offer":"New trade"}</h3>
+   <div class="tm-tools"><label class="tm-note">Trade with</label>
+    <select id="tmTradePartner">${tmMgrs().filter(u=>u!==me.u).map(u=>
+     `<option value="${esc(u)}"${u===tmTradePartner?" selected":""}>${esc(u)}</option>`).join("")}</select></div>
+   <div class="tm-grid">
+    <div><div class="tm-sec">You send</div>${myRoster.length?myRoster.map(p=>check(p,tmTradeGive,"give")).join(""):'<div class="tm-note">Your squad is empty until the draft.</div>'}</div>
+    <div><div class="tm-sec">${esc(tmTradePartner)} sends</div>${theirRoster.length?theirRoster.map(p=>check(p,tmTradeGet,"get")).join(""):'<div class="tm-note">Their squad is empty until the draft.</div>'}</div>
+   </div>
+   <div class="tm-btns" style="margin-top:12px"><button class="btn small" id="tmTradeSend">Send offer</button>
+   ${tmCounterOf?'<button class="btn ghost small" id="tmTradeCancelCounter">Cancel counter</button>':""}</div></div>
+  <div class="tm-panel"><h3>Pending offers</h3>
+   ${mine.length?mine.map(t=>`<div class="tm-row"><div class="main">
+     <div class="nm">${esc(tmTradeSummary(t))}</div>
+     <div class="meta">${new Date(t.ts).toLocaleString()}${t.parentId?" · counter":""}</div></div>
+     <div class="tm-btns">${t.to===me.u?`<button class="tm-mini on" data-tm-accept="${esc(t.id)}">Accept</button>
+      <button class="tm-mini" data-tm-reject="${esc(t.id)}">Reject</button>
+      <button class="tm-mini" data-tm-counter="${esc(t.id)}">Counter</button>`
+     :`<button class="tm-mini" data-tm-reject="${esc(t.id)}">Withdraw</button>`}</div></div>`).join("")
+   :'<div class="tm-note">No pending offers involving you.</div>'}
+   ${pending.filter(t=>t.from!==me.u&&t.to!==me.u).length?`<div class="tm-sec">Around the league</div>`+
+    pending.filter(t=>t.from!==me.u&&t.to!==me.u).map(t=>
+     `<div class="tm-row"><div class="main"><div class="nm">${esc(tmTradeSummary(t))}</div></div></div>`).join(""):""}
+  </div>
+  <div class="tm-panel"><h3>Trade block</h3>
+   ${blockRows.length?blockRows.map(({u,p})=>tmPlayerRow(p,{badges:[["Trade block","block"]],
+     meta:"Owned by "+u,actions:u===me.u?"":`<button class="tm-mini" data-tm-tradefor="${esc(p.name)}" data-owner="${esc(u)}">Trade</button>`})).join("")
+   :'<div class="tm-note">Nobody on the trade block. Toggle Block on your Team page.</div>'}</div>
+  <div class="tm-panel"><h3>Trade history</h3>
+   ${history.length?history.map(t=>`<div class="tm-row"><div class="main">
+     <div class="nm">${esc(tmTradeSummary(t))}</div>
+     <div class="meta">${esc(t.status)} · ${new Date(t.ts).toLocaleString()}</div></div></div>`).join("")
+   :'<div class="tm-note">No completed trades yet.</div>'}</div>`;
+ const sel=$("#tmTradePartner");if(sel)sel.onchange=()=>{tmTradePartner=sel.value;tmTradeGet=new Set();tmRenderTrades();};
+ el.querySelectorAll("[data-tm-give]").forEach(c=>c.onchange=()=>{c.checked?tmTradeGive.add(c.dataset.tmGive):tmTradeGive.delete(c.dataset.tmGive);});
+ el.querySelectorAll("[data-tm-get]").forEach(c=>c.onchange=()=>{c.checked?tmTradeGet.add(c.dataset.tmGet):tmTradeGet.delete(c.dataset.tmGet);});
+ const send=$("#tmTradeSend");if(send)send.onclick=tmSendTrade;
+ const cc=$("#tmTradeCancelCounter");if(cc)cc.onclick=()=>{tmCounterOf=null;tmTradeGive=new Set();tmTradeGet=new Set();tmRenderTrades();};
+ el.querySelectorAll("[data-tm-accept]").forEach(b=>b.onclick=()=>tmResolveTrade(b.dataset.tmAccept,true));
+ el.querySelectorAll("[data-tm-reject]").forEach(b=>b.onclick=()=>tmResolveTrade(b.dataset.tmReject,false));
+ el.querySelectorAll("[data-tm-counter]").forEach(b=>b.onclick=()=>{
+  const t=(tmState.trades||[]).find(x=>x.id===b.dataset.tmCounter);if(!t)return;
+  tmCounterOf=t.id;tmTradePartner=t.from;
+  tmTradeGive=new Set(t.get);tmTradeGet=new Set(t.give);tmRenderTrades();window.scrollTo(0,0);});
+ el.querySelectorAll("[data-tm-tradefor]").forEach(b=>b.onclick=()=>{
+  tmTradePartner=b.dataset.owner;tmTradeGet=new Set([b.dataset.tmTradefor]);tmTradeGive=new Set();tmRenderTrades();window.scrollTo(0,0);});
+ tmBindPlayerClicks(el);}
+async function tmSendTrade(){
+ const give=[...tmTradeGive],get=[...tmTradeGet],to=tmTradePartner;
+ if(!give.length||!get.length){tmSetMsg("Pick at least one player on each side.",true);tmRenderTrades();return;}
+ const ok=await tmWrite(st=>{
+  const mine=tmRosterNames(st,me.u),theirs=tmRosterNames(st,to);
+  if(!give.every(n=>mine.includes(n)))return{error:"A player you offered is no longer on your squad."};
+  if(!get.every(n=>theirs.includes(n)))return{error:"A player you asked for is no longer on "+to+"'s squad."};
+  if(tmCounterOf){const orig=(st.trades||[]).find(t=>t.id===tmCounterOf);
+   if(orig&&orig.status==="pending")orig.status="countered";}
+  st.trades=(st.trades||[]).slice(-99);
+  st.trades.push({id:"t"+Date.now().toString(36)+Math.floor(Math.random()*999),
+   from:me.u,to,give,get,status:"pending",parentId:tmCounterOf||null,ts:new Date().toISOString()});
+  tmActivity(st,me.u+" sent a trade offer to "+to);return{};});
+ if(ok){tmTradeGive=new Set();tmTradeGet=new Set();tmCounterOf=null;tmSetMsg("Offer sent to "+to+".");}
+ tmRenderAll();}
+function tmApplyTrade(st,t){
+ const a=tmRosterNames(st,t.from),b=tmRosterNames(st,t.to);
+ if(!t.give.every(n=>a.includes(n))||!t.get.every(n=>b.includes(n)))
+  return "Players moved since the offer. Trade cannot complete.";
+ const ta=tmTeam(st,t.from),tb=tmTeam(st,t.to);
+ ta.rosterOverride=a.filter(n=>!t.give.includes(n)).concat(t.get);
+ tb.rosterOverride=b.filter(n=>!t.get.includes(n)).concat(t.give);
+ [ta,tb].forEach(tt=>{
+  tt.tradeBlock=(tt.tradeBlock||[]).filter(n=>tt.rosterOverride.includes(n));
+  if(tt.xi)tt.xi=tt.xi.filter(n=>tt.rosterOverride.includes(n));
+  if(tt.captain&&!tt.rosterOverride.includes(tt.captain))tt.captain=null;
+  if(tt.vc&&!tt.rosterOverride.includes(tt.vc))tt.vc=null;});
+ return "";}
+async function tmResolveTrade(id,accept){
+ const ok=await tmWrite(st=>{
+  const t=(st.trades||[]).find(x=>x.id===id);
+  if(!t||t.status!=="pending")return{error:"Offer no longer pending."};
+  if(accept){
+   if(t.to!==me.u)return{error:"Only "+t.to+" can accept this offer."};
+   const why=tmApplyTrade(st,t);if(why)return{error:why};
+   t.status="accepted";t.resolvedAt=new Date().toISOString();
+   tmActivity(st,"Trade accepted: "+tmTradeSummary(t));
+  }else{
+   if(t.to!==me.u&&t.from!==me.u)return{error:"Not your offer."};
+   t.status=t.from===me.u?"withdrawn":"rejected";t.resolvedAt=new Date().toISOString();
+   tmActivity(st,me.u+" "+t.status+" a trade offer");}
+  return{};});
+ if(ok)tmSetMsg(accept?"Trade accepted. Rosters updated.":"Offer closed.");
+ tmRenderAll();}
+/* ===== Gear menu + modals ===== */
+function tmOpenModal(title,sub,body,foot){
+ $("#tmModalTitle").textContent=title;
+ $("#tmModalSub").textContent=sub||"";
+ $("#tmModalBody").innerHTML=body;
+ $("#tmModalFoot").innerHTML=foot||'<button class="btn ghost small" data-tm-close>Close</button>';
+ const w=$("#tmModalWrap");w.classList.add("on");w.setAttribute("aria-hidden","false");
+ document.body.classList.add("pmodal-open");
+ $$("#tmModalWrap [data-tm-close]").forEach(b=>b.onclick=tmCloseModal);
+ const x=$("#tmModalX");if(x)x.focus({preventScroll:true});}
+function tmCloseModal(){
+ const w=$("#tmModalWrap");w.classList.remove("on");w.setAttribute("aria-hidden","true");
+ document.body.classList.remove("pmodal-open");}
+function tmField(lab,small,control){
+ return `<div class="tm-field"><div class="lab">${esc(lab)}${small?`<small>${esc(small)}</small>`:""}</div>${control}</div>`;}
+function tmSettingsModal(){
+ const st=tmState||tmDefaultState(),s=tmSettings(st),comm=tmIsComm();
+ const dis=comm?"":"disabled";
+ const inp=(key,val,type)=>`<input data-tm-set="${key}" type="${type||"text"}" value="${esc(val)}" ${dis}>`;
+ const sel=(key,opts)=>`<select data-tm-set="${key}" ${dis}>${opts.map(o=>
+  `<option value="${esc(o)}"${String(s[key])===String(o)?" selected":""}>${esc(o)}</option>`).join("")}</select>`;
+ const body=`
+  <div class="tm-sec">General</div>
+  ${tmField("League name","",inp("leagueName",s.leagueName))}
+  ${tmField("Managers","10 · snake draft · no keepers",inp("managers","10","number").replace('data-tm-set="managers"','disabled'))}
+  <div class="tm-sec">Roster</div>
+  ${tmField("Squad size","XI 11 + 2 bench",'<input value="13" disabled>')}
+  ${tmField("Starting XI","WK 1–2 · BAT 2–6 · AR 1–4 · BOWL 2–6",'<input value="11" disabled>')}
+  <div class="tm-sec">Captain VC</div>
+  ${tmField("Captain multiplier","",inp("captainMult",s.captainMult,"number"))}
+  ${tmField("Vice-captain multiplier","",inp("vcMult",s.vcMult,"number"))}
+  <div class="tm-sec">Scoring</div>
+  ${tmField("Man of the match","Discrepancy to confirm: 30 earlier vs 50 in CricBattle breakdown",sel("momPoints",["TBD (30 or 50)","30","50"]))}
+  ${tmField("Economy / strike-rate bands","Exact bands to confirm",inp("economySr",s.economySr))}
+  <div class="tm-sec">Draft</div>
+  ${tmField("Draft format","13 rounds · first 4 rounds one each WK / BAT / BOWL / AR",'<input value="Snake" disabled>')}
+  ${tmField("Pick timer","Set in Draft Room settings",inp("draftTimer",s.draftTimer))}
+  <div class="tm-sec">Waivers FAAB</div>
+  ${tmField("FAAB budget","Blind bidding",inp("faabBudget",s.faabBudget,"number"))}
+  ${tmField("Waiver day","",sel("waiverDay",["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]))}
+  ${tmField("Waiver time","",inp("waiverTime",s.waiverTime))}
+  <div class="tm-sec">Trades</div>
+  ${tmField("Trade review","Instant accept, no veto",'<input value="Instant" disabled>')}
+  ${tmField("Trade deadline","",inp("tradeDeadline",s.tradeDeadline))}
+  <div class="tm-sec">Schedule Playoffs</div>
+  ${tmField("League stage","9 round-robin weeks",'<input value="9 weeks" disabled>')}
+  ${tmField("Playoff teams","Q1 · Eliminator · Q2 · Final",inp("playoffTeams",s.playoffTeams,"number"))}
+  <div class="tm-sec">Lineup Lock</div>
+  ${tmField("Lineup lock","CricBattle style deadline",sel("lineupLock",["30 min before match","Weekly","Manual"]))}
+  <div class="tm-sec">Commissioner</div>
+  ${tmField("Commissioner","PIN reset, roster edits, waiver processing in Commissioner Tools",'<input value="karteek" disabled>')}
+  ${comm?'<div class="tm-note" style="margin-top:10px">You can edit these. Changes save for the whole league.</div>'
+        :'<div class="tm-note" style="margin-top:10px">Read only. Commissioner can edit.</div>'}`;
+ tmOpenModal("League Settings","Fasak IPL 27 · "+(comm?"commissioner editing":"read only"),body,
+  `<button class="btn ghost small" data-tm-close>Close</button>
+   ${comm?'<button class="btn small" id="tmSettingsSave">Save settings</button>':""}`);
+ const save=$("#tmSettingsSave");
+ if(save)save.onclick=async()=>{
+  const vals={};
+  $$("#tmModalBody [data-tm-set]").forEach(el=>{vals[el.dataset.tmSet]=el.value;});
+  const ok=await tmWrite(st2=>{
+   if(!tmIsComm())return{error:"Commissioner only."};
+   const cur=tmSettings(st2);
+   ["leagueName","lineupLock","waiverDay","waiverTime","tradeDeadline","momPoints","economySr","draftTimer"]
+    .forEach(k=>{if(vals[k]!=null)cur[k]=String(vals[k]).slice(0,60);});
+   ["faabBudget","playoffTeams"].forEach(k=>{const n=Math.floor(+vals[k]);
+    if(Number.isFinite(n)&&n>0)cur[k]=n;});
+   ["captainMult","vcMult"].forEach(k=>{const n=+vals[k];
+    if(Number.isFinite(n)&&n>=1&&n<=3)cur[k]=n;});
+   st2.settings=cur;tmAudit(st2,"League settings updated");
+   tmActivity(st2,"League settings updated by commissioner");return{};});
+  if(ok){tmCloseModal();tmSetMsg("League settings saved.");tmRenderAll();}};}
+function tmScoringModal(){
+ const s=tmSettings(tmState||tmDefaultState());
+ const rows=[["Run","1.5"],["Four bonus","+1"],["Six bonus","+3"],["Fifty","+15"],["Hundred","+30"],
+  ["Duck","-5"],["Wicket","40"],["3 wickets","+20"],["5 wickets","+50"],["Maiden over","20"],
+  ["Bowled / LBW bonus","+10"],["Catch","10"],["Stumping","15"],["Direct run out","20"],
+  ["Playing XI","10"],["Impact player","5"],
+  ["Captain","x"+s.captainMult],["Vice-captain","x"+s.vcMult],
+  ["Man of the match",s.momPoints+" — TBD, confirm 30 or 50"],
+  ["Economy / strike-rate bands",s.economySr+" — TBD"]];
+ tmOpenModal("Scoring","CricBattle scoring · TBD items flagged",
+  rows.map(([a,b])=>tmField(a,"",`<input value="${esc(b)}" disabled>`)).join(""),
+  '<button class="btn ghost small" data-tm-close>Close</button>'+
+  (tmIsComm()?'<button class="btn small" id="tmScoreEdit">Edit in League Settings</button>':""));
+ const e=$("#tmScoreEdit");if(e)e.onclick=tmSettingsModal;}
+function tmRulesModal(){
+ const s=tmSettings(tmState||tmDefaultState());
+ const items=[
+  ["League","10 managers, snake draft, 13 rounds, no keepers. Commissioner: karteek."],
+  ["Squad","13 players: starting XI of 11 plus 2 bench."],
+  ["Starting XI","WK 1–2, BAT 2–6, AR 1–4, BOWL 2–6."],
+  ["First 4 rounds","Exactly one WK, one BAT, one BOWL and one AR in any order. Round 5 onward, any role."],
+  ["Captain VC","Captain scores x"+s.captainMult+", vice-captain x"+s.vcMult+". Both must be in your XI and different players."],
+  ["Lineup lock",s.lineupLock+"."],
+  ["Waivers","Blind FAAB bidding, budget "+s.faabBudget+", processed "+s.waiverDay+" "+s.waiverTime+"."],
+  ["Trades","Unlimited, instant accept, no veto. Deadline: "+s.tradeDeadline+"."],
+  ["Schedule","9 round-robin weeks, then top "+s.playoffTeams+" playoffs: Qualifier 1, Eliminator, Qualifier 2, Final."],
+  ["Scoring","See Scoring. MOM and economy/strike-rate bands still TBD."],
+  ["Governance","Commissioner decision is final. Rule changes by majority before the draft."]];
+ tmOpenModal("Rules","Fasak IPL 27 constitution summary",
+  items.map(([a,b])=>`<div class="tm-field"><div class="lab">${esc(a)}<small>${esc(b)}</small></div></div>`).join(""),
+  '<button class="btn ghost small" data-tm-close>Close</button>');}
+function tmDraftResultsModal(){
+ const picks=roomState&&roomState.picks?roomState.picks.slice().sort((a,b)=>a.pick-b.pick):[];
+ const body=picks.length?picks.map(x=>{
+   const p=mockByName[x.name]||{role:"",team:""};
+   return `<div class="tm-row"><div class="main"><div class="nm" data-tm-player="${esc(x.name)}">${esc(x.name)}</div>
+    <div class="meta">${esc(p.role)} · ${esc(p.team)} · ${esc(x.mgr||"")}</div></div>
+    <div class="num"><b>${Math.floor((x.pick-1)/10)+1}.${((x.pick-1)%10)+1}</b><small>pick ${x.pick}</small></div></div>`;}).join("")
+  :'<div class="tm-note">No draft picks yet. Results appear here once the Draft Room draft starts.</div>';
+ tmOpenModal("Draft Results",picks.length+" of 130 picks · Fasak IPL 27",body,
+  '<button class="btn ghost small" data-tm-close>Close</button><button class="btn small" id="tmGoRoom">Open Draft Room</button>');
+ $("#tmGoRoom").onclick=()=>{tmCloseModal();showTab("room");};
+ tmBindPlayerClicks($("#tmModalBody"));}
+function tmPreviousModal(){
+ const past=DATA.past||{};
+ const years=Object.keys(past).sort().reverse();
+ const body=years.length?years.map(y=>{
+   const d=past[y]||{};
+   const champ=d.champion||(d.standings&&d.standings[0]&&(d.standings[0].manager||d.standings[0].team))||"";
+   return `<div class="tm-row"><div class="main"><div class="nm">Fasak IPL ${esc(y)}</div>
+    <div class="meta">${champ?"Champion: "+esc(champ):"See History for standings and playoffs"}</div></div></div>`;}).join("")
+  :'<div class="tm-note">Past seasons live in History.</div>';
+ tmOpenModal("Previous Leagues","Champions and past seasons",body,
+  '<button class="btn ghost small" data-tm-close>Close</button><button class="btn small" id="tmGoHistory">Open History</button>');
+ $("#tmGoHistory").onclick=()=>{tmCloseModal();showTab("history");};}
+function tmCommModal(){
+ if(!tmIsComm()){tmOpenModal("Commissioner Tools","Commissioner only",
+  '<div class="tm-note">Only karteek can use commissioner tools.</div>');return;}
+ const st=tmState||tmDefaultState(),owners=tmOwnerMap(st);
+ const pending=(st.bids||[]).filter(b=>b.status==="pending");
+ const lastTrade=(st.trades||[]).slice().reverse().find(t=>t.status==="accepted");
+ const fas=mockPool.filter(p=>!owners[p.name]).slice(0,60);
+ tmOpenModal("Commissioner Tools","Rosters, waivers, trades, PINs, audit",
+  `<div class="tm-sec">Waivers</div>
+   <div class="tm-note">${pending.length} pending bid(s). Highest bid per player wins, ties go to the earlier bid. Bids are casual-league grade on the current backend, not sealed-proof.</div>
+   <div class="tm-btns" style="margin:8px 0"><button class="btn small" id="tmProcessWaivers" ${pending.length?"":"disabled"}>Process waivers now</button></div>
+   <div class="tm-sec">Edit roster</div>
+   ${tmField("Manager","",`<select id="tmCommMgr">${tmMgrs().map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join("")}</select>`)}
+   ${tmField("Add free agent","",`<select id="tmCommAdd"><option value="">None</option>${fas.map(p=>`<option value="${esc(p.name)}">${esc(p.name)} (${p.role})</option>`).join("")}</select>`)}
+   ${tmField("Drop player","From selected manager",'<select id="tmCommDrop"><option value="">None</option></select>')}
+   <div class="tm-btns" style="margin:8px 0"><button class="btn small" id="tmCommRosterSave">Apply roster edit</button></div>
+   <div class="tm-sec">Trades</div>
+   <div class="tm-note">${lastTrade?esc(tmTradeSummary(lastTrade)):"No accepted trade to reverse."}</div>
+   <div class="tm-btns" style="margin:8px 0"><button class="btn ghost small" id="tmReverseTrade" ${lastTrade?"":"disabled"}>Reverse last accepted trade</button></div>
+   <div class="tm-sec">PIN Reset</div>
+   ${tmField("Manager","They choose a new PIN next login",`<select id="tmPinMgr">${tmMgrs().filter(u=>u!=="karteek").map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join("")}</select>`)}
+   <div class="tm-btns" style="margin:8px 0"><button class="btn ghost small" id="tmPinReset">Reset PIN</button><span class="tm-note" id="tmPinStatus"></span></div>
+   <div class="tm-sec">Audit</div>
+   ${(st.audit||[]).slice().reverse().slice(0,20).map(a=>
+    `<div class="tm-activity">${esc(a.text)}<small>${esc(a.by)} · ${new Date(a.ts).toLocaleString()}</small></div>`).join("")
+    ||'<div class="tm-note">No commissioner actions yet.</div>'}`,
+  '<button class="btn ghost small" data-tm-close>Close</button>');
+ const mgrSel=$("#tmCommMgr"),dropSel=$("#tmCommDrop");
+ const fillDrop=()=>{const names=tmRosterNames(tmState||tmDefaultState(),mgrSel.value);
+  dropSel.innerHTML='<option value="">None</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");};
+ mgrSel.onchange=fillDrop;fillDrop();
+ $("#tmProcessWaivers").onclick=tmProcessWaivers;
+ $("#tmCommRosterSave").onclick=async()=>{
+  const mgr=mgrSel.value,add=$("#tmCommAdd").value,drop=dropSel.value;
+  if(!add&&!drop){tmSetMsg("Pick a player to add or drop.",true);return;}
+  const ok=await tmWrite(s=>{
+   if(!tmIsComm())return{error:"Commissioner only."};
+   const owners2=tmOwnerMap(s);
+   if(add&&owners2[add])return{error:add+" is owned by "+owners2[add]+"."};
+   const t=tmTeam(s,mgr);let roster=tmRosterNames(s,mgr).slice();
+   if(drop){if(!roster.includes(drop))return{error:drop+" not on "+mgr+"'s squad."};
+    roster=roster.filter(n=>n!==drop);}
+   if(add){if(roster.length>=13)return{error:"Squad full. Drop a player too."};roster.push(add);}
+   t.rosterOverride=roster;
+   t.tradeBlock=(t.tradeBlock||[]).filter(n=>roster.includes(n));
+   if(t.xi)t.xi=t.xi.filter(n=>roster.includes(n));
+   if(t.captain&&!roster.includes(t.captain))t.captain=null;
+   if(t.vc&&!roster.includes(t.vc))t.vc=null;
+   tmAudit(s,"Roster edit "+mgr+": "+(add?"add "+add:"")+(add&&drop?", ":"")+(drop?"drop "+drop:""));
+   tmActivity(s,"Commissioner roster edit for "+mgr);return{};});
+  if(ok){tmCloseModal();tmSetMsg("Roster updated for "+mgr+".");tmRenderAll();}};
+ const rev=$("#tmReverseTrade");
+ if(rev)rev.onclick=async()=>{
+  const ok=await tmWrite(s=>{
+   if(!tmIsComm())return{error:"Commissioner only."};
+   const t=(s.trades||[]).slice().reverse().find(x=>x.status==="accepted");
+   if(!t)return{error:"No accepted trade to reverse."};
+   const back={from:t.to,to:t.from,give:t.get,get:t.give};
+   const why=tmApplyTrade(s,back);if(why)return{error:why};
+   t.status="reversed";tmAudit(s,"Reversed trade: "+tmTradeSummary(t));
+   tmActivity(s,"Commissioner reversed a trade");return{};});
+  if(ok){tmCloseModal();tmSetMsg("Trade reversed.");tmRenderAll();}};
+ $("#tmPinReset").onclick=async()=>{
+  const target=$("#tmPinMgr").value;
+  if(!confirm("Reset PIN for "+target+"? They choose a new PIN next login."))return;
+  try{const r=await fetch(API+"/users/"+slug(target),{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({u:target,reset:true,reset_by:"karteek",reset_at:new Date().toISOString()})});
+   if(!r.ok)throw new Error(r.status);
+   $("#tmPinStatus").textContent="PIN reset for "+target;
+   tmWrite(s=>{tmAudit(s,"PIN reset for "+target);return{};});
+  }catch(e){$("#tmPinStatus").textContent="Reset failed";}};}
+async function tmProcessWaivers(){
+ const ok=await tmWrite(st=>{
+  if(!tmIsComm())return{error:"Commissioner only."};
+  const pending=(st.bids||[]).filter(b=>b.status==="pending")
+   .sort((a,b)=>b.amount-a.amount||String(a.ts).localeCompare(String(b.ts)));
+  if(!pending.length)return{error:"No pending bids."};
+  const wonPlayers=new Set();
+  pending.forEach(b=>{
+   if(wonPlayers.has(b.player)){b.status="lost";return;}
+   const owners=tmOwnerMap(st);
+   const t=tmTeam(st,b.mgr);
+   const left=tmSettings(st).faabBudget-(t.faabSpent||0);
+   let roster=tmRosterNames(st,b.mgr).slice();
+   if(owners[b.player]||b.amount>left||(roster.length>=13&&!b.drop)||
+      (b.drop&&!roster.includes(b.drop))){b.status="lost";return;}
+   if(b.drop)roster=roster.filter(n=>n!==b.drop);
+   roster.push(b.player);t.rosterOverride=roster;t.faabSpent=(t.faabSpent||0)+b.amount;
+   t.tradeBlock=(t.tradeBlock||[]).filter(n=>roster.includes(n));
+   if(t.xi)t.xi=t.xi.filter(n=>roster.includes(n));
+   if(t.captain&&!roster.includes(t.captain))t.captain=null;
+   if(t.vc&&!roster.includes(t.vc))t.vc=null;
+   b.status="won";wonPlayers.add(b.player);
+   tmActivity(st,b.mgr+" won "+b.player+" for "+b.amount+" FAAB"+(b.drop?", dropped "+b.drop:""));});
+  tmAudit(st,"Waivers processed ("+pending.length+" bids)");return{};});
+ if(ok){tmCloseModal();tmSetMsg("Waivers processed.");tmRenderAll();}}
+function tmPinModal(){
+ if(!tmIsComm()){tmOpenModal("PIN Reset","Commissioner only",
+  '<div class="tm-note">Forgot your PIN? Ask karteek to reset it, then choose a new PIN at login.</div>');return;}
+ tmCommModal();
+ setTimeout(()=>{const b=$("#tmModalBody");if(b)b.scrollTop=b.scrollHeight;},30);}
+/* ===== wiring ===== */
+function tmBindPlayerClicks(el){
+ if(!el)return;
+ el.querySelectorAll("[data-tm-player]").forEach(n=>n.onclick=()=>{
+  const p=mockByName[n.dataset.tmPlayer];
+  if(p)openPlayerModal(p.name,p.team,p.role+" · "+p.team,{board:p});});}
+function tmRenderAll(){
+ if(!me)return;
+ tmRenderTeam();tmRenderMatchup();tmRenderLeague();
+ tmRenderPlayers();tmRenderTrades();tmRenderScores();}
+function tmOnShow(){tmRenderAll();tmLoad();}
+(function tmInit(){
+ const gearBtn=$("#gearBtn"),gearMenu=$("#gearMenu");
+ if(gearBtn&&gearMenu){
+  gearBtn.onclick=e=>{e.stopPropagation();
+   const on=gearMenu.classList.toggle("on");
+   gearBtn.setAttribute("aria-expanded",on?"true":"false");};
+  document.addEventListener("click",e=>{
+   if(!gearMenu.contains(e.target)){gearMenu.classList.remove("on");
+    gearBtn.setAttribute("aria-expanded","false");}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){gearMenu.classList.remove("on");tmCloseModal();}});
+  gearMenu.querySelectorAll("[data-gear]").forEach(b=>b.onclick=()=>{
+   gearMenu.classList.remove("on");
+   const k=b.dataset.gear;
+   const open=()=>{if(k==="settings")tmSettingsModal();
+    else if(k==="scoring")tmScoringModal();
+    else if(k==="rules")tmRulesModal();
+    else if(k==="draft-results")tmDraftResultsModal();
+    else if(k==="previous")tmPreviousModal();
+    else if(k==="commissioner")tmCommModal();
+    else if(k==="pin")tmPinModal();};
+   if(tmLoaded)open();else tmLoad().then(open);});}
+ const wrap=$("#tmModalWrap");
+ if(wrap)wrap.addEventListener("click",e=>{if(e.target===wrap)tmCloseModal();});
+ const x=$("#tmModalX");if(x)x.onclick=tmCloseModal;
+ setInterval(()=>{if(me&&!document.hidden&&TM_TABS.includes(currentTab))tmLoad();},15000);
+})();
+window.__tm={get state(){return tmState;},load:tmLoad,render:tmRenderAll,
+ lineup:u=>tmLineup(tmState||tmDefaultState(),u),schedule:tmSchedule};
 
 renderDraftControls();renderDraft();renderSquads();renderPast();renderHome();renderChat();syncTopbar();
 const savedUser=localStorage.getItem("fasakipl-user");
