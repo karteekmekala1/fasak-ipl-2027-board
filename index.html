@@ -2186,6 +2186,104 @@ section.tab{padding-top:14px}
  .tm-panel{padding:13px 14px;margin:10px 0}
  .tm-grid{gap:10px}
 }
+
+/* ===== League mode + calmer Home Dec 21 ===== */
+body.league-mode nav.tabs,body.league-mode #subnav{display:none!important}
+body.league-mode .brand-sub{display:none}
+body.league-mode header.top{min-height:52px;padding:7px 0 6px}
+body.league-mode .brand-mark{width:38px;height:40px;flex-basis:38px}
+body.league-mode section.tab{padding-top:12px}
+.ipl27-head{gap:12px}
+.ipl27-back{width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid rgba(143,182,225,.28);
+ background:rgba(255,255,255,.06);color:#dff8f2;display:grid;place-items:center;cursor:pointer;padding:0}
+.ipl27-back:hover{background:rgba(0,217,181,.14);color:#fff}
+.ipl27-back svg{width:19px;height:19px}
+[data-theme=light] .ipl27-back{background:rgba(255,255,255,.72);color:#075e50;border-color:#b9d8e8}
+[data-theme=light] .ipl27-back:hover{background:#d9f5ee;color:#073b34}
+/* Team spacing: one rhythm everywhere */
+#tab-ipl2027 .tm-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 12px;margin:2px 0 12px}
+#tab-ipl2027 .tm-head .sp{display:none}
+#tab-ipl2027 .tm-head>div:first-child{min-width:0}
+#tab-ipl2027 .tm-head .sub{max-width:680px}
+#tab-ipl2027 .tm-head .btn{justify-self:end;align-self:start;white-space:nowrap}
+#tab-ipl2027 .tm-msg:empty{display:none}
+#tab-ipl2027 .tm-stats{gap:8px;margin:0 0 12px}
+#tab-ipl2027 .tm-stat{min-height:62px;padding:9px 8px;border-radius:13px}
+#tab-ipl2027 .tm-stat small{margin-bottom:4px;line-height:1.2}
+#tab-ipl2027 .tm-stat b{line-height:1.15;overflow-wrap:anywhere}
+#tab-ipl2027 .tm-panel{margin:0 0 12px;padding:15px 16px;border-radius:15px}
+#tab-ipl2027 .tm-panel h3{margin:0 0 11px}
+#tab-ipl2027 .tm-capgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#tab-ipl2027 .tm-capfield label{margin-bottom:7px}
+#tab-ipl2027 .tm-capfield select{height:43px;padding:9px 30px 9px 10px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#tab-ipl2027 .tm-row{min-height:56px;padding:8px 6px;gap:11px}
+#tab-ipl2027 .tm-row .num{min-width:48px}
+#tab-ipl2027 .tm-btns{align-items:center}
+#tab-ipl2027 .ipl27-tabs{margin-bottom:12px}
+#tab-ipl2027 .ipl27-tabs button{display:flex;align-items:center;justify-content:center;text-align:center}
+/* Home: fewer competing boxes, more air */
+#homeBody{max-width:920px;margin:0 auto}
+#homeBody .home-head{padding:6px 2px 16px;gap:13px}
+#homeBody .home-logo{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+#homeBody .home-head h2{font-size:24px}
+#homeBody .home-status{gap:14px;margin-bottom:14px}
+#homeBody .home-card{padding:17px;border-radius:16px;box-shadow:none}
+#homeBody .home-status .home-card{background:linear-gradient(145deg,rgba(18,42,82,.88),rgba(10,47,61,.72));border-color:rgba(0,217,181,.22)}
+[data-theme=light] #homeBody .home-status .home-card{background:linear-gradient(145deg,#f4f8ff,#eaf7f2);border-color:#c8ddef}
+#homeBody .home-card .big{font-size:19px;margin-top:2px}
+#homeBody .home-card .sub2{margin:4px 0 14px}
+#homeBody .home-status .home-card .btn{flex:1 1 calc(50% - 4px);width:auto;min-width:0;margin:0 8px 0 0}
+#homeBody .home-status .home-card .btn:last-child{margin-right:0}
+#homeBody .home-status .home-card .btn:only-of-type{flex-basis:100%;margin-right:0}
+#homeBody .home-cols{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:14px}
+#homeBody .home-cols>div{display:grid;gap:14px;align-content:start}
+#homeBody .home-cols>div>.home-card{margin:0!important}
+#homeBody .home-cols .home-card,#homeBody .home-yourboard{background:rgba(13,25,48,.62);border-color:rgba(143,182,225,.18)}
+[data-theme=light] #homeBody .home-cols .home-card,[data-theme=light] #homeBody .home-yourboard{background:rgba(255,255,255,.78);border-color:#d7e4f2}
+#homeBody .home-h{margin-bottom:10px}
+#homeBody .home-row{min-height:50px;padding:8px 2px}
+#homeBody .home-news-grid{gap:8px;margin-bottom:4px}
+#homeBody .home-news-card{padding:11px 12px;border-radius:12px;box-shadow:none}
+#homeBody .home-yourboard{margin-top:14px;align-items:center}
+#homeBody .home-yourboard .lab,#homeBody .home-yourboard .big,#homeBody .home-yourboard .sub2{flex-basis:auto}
+#homeBody .home-yourboard .lab{flex:1 1 100%}
+#homeBody .home-yourboard .big{flex:1 1 auto}
+#homeBody .home-yourboard .sub2{flex:1 1 100%;margin:2px 0 12px}
+#homeBody .home-yourboard .btn{flex:0 0 auto;margin-left:auto}
+@media(max-width:760px){
+ body.league-mode header.top{min-height:50px;padding:7px 0 6px}
+ body.league-mode .brand-mark{width:35px;height:37px;flex-basis:35px}
+ body.league-mode section.tab{padding-top:10px}
+ .ipl27-head{padding:12px;gap:10px;margin-bottom:10px}
+ .ipl27-back{width:36px;height:36px;flex-basis:36px;border-radius:10px}
+ #tab-ipl2027 .ipl27-tabs{margin-bottom:10px}
+ #tab-ipl2027 .ipl27-tabs button{font-size:11.9px;letter-spacing:-.28px;padding:11px 0 9px}
+ #tab-ipl2027 .tm-head{margin-bottom:10px}
+ #tab-ipl2027 .tm-head h2{font-size:18px}
+ #tab-ipl2027 .tm-head .sub{font-size:12px;line-height:1.45}
+ #tab-ipl2027 .tm-head .btn{padding-left:11px;padding-right:11px}
+ #tab-ipl2027 .tm-stats{gap:8px;margin-bottom:10px}
+ #tab-ipl2027 .tm-stat{min-height:60px;padding:8px 5px}
+ #tab-ipl2027 .tm-panel{padding:13px 12px;margin-bottom:10px;border-radius:14px}
+ #tab-ipl2027 .tm-capgrid{gap:9px}
+ #tab-ipl2027 .tm-capfield select{height:42px;font-size:12.3px;padding:8px 24px 8px 7px}
+ #tab-ipl2027 .tm-row{min-height:54px;padding:8px 3px;gap:9px}
+ #tab-ipl2027 .tm-row{flex-wrap:nowrap}#tab-ipl2027 .tm-row .main{flex:1 1 auto;min-width:0}#tab-ipl2027 .tm-row .num{min-width:42px}#tab-ipl2027 .tm-row .tm-btns{flex:0 0 auto;justify-content:flex-end}
+ #tab-ipl2027 .tm-row .tm-btns .tm-mini{flex:none;min-width:64px;max-width:none}
+ #homeBody .home-head{padding:2px 0 13px}
+ #homeBody .home-logo{width:41px;height:41px;flex-basis:41px}
+ #homeBody .home-head h2{font-size:22px}
+ #homeBody .home-status{gap:10px;margin-bottom:10px}
+ #homeBody .home-card{padding:14px;border-radius:15px}
+ #homeBody .home-status .home-card .btn{flex:1 1 calc(50% - 4px);width:auto;margin:0 8px 0 0}
+ #homeBody .home-status .home-card .btn:last-child{margin-right:0}
+ #homeBody .home-status .home-card .btn:only-of-type{flex-basis:100%;margin-right:0}
+ #homeBody .home-cols{grid-template-columns:1fr;gap:10px}
+ #homeBody .home-cols>div{gap:10px}
+ #homeBody .home-yourboard{margin-top:10px}
+ #homeBody .home-yourboard .btn{flex-basis:100%;width:100%;margin-left:0}
+}
+@media(max-width:380px){#tab-ipl2027 .ipl27-tabs button{font-size:11.4px}}
 </style>
 
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
@@ -2212,7 +2310,7 @@ section.tab{padding-top:14px}
 <section class="tab on" id="tab-home"><div id="homeBody"></div></section>
 
 <section class="tab" id="tab-ipl2027">
-<div class="ipl27-head"><div><h2>IPL 2027</h2><div class="sub">Fasak IPL 27 · team management</div></div><div class="sp"></div><div class="gearwrap">
+<div class="ipl27-head"><button type="button" class="ipl27-back" data-go-home aria-label="Back to Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div><h2>IPL 2027</h2><div class="sub">Fasak IPL 27 · team management</div></div><div class="sp"></div><div class="gearwrap">
 <button type="button" class="gearbtn" id="gearBtn" aria-haspopup="menu" aria-expanded="false" aria-label="League settings menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 <div class="gearmenu" id="gearMenu" role="menu">
 <button data-gear="settings" role="menuitem">League Settings</button>
@@ -2583,7 +2681,7 @@ function showTab(t){
  if(t==="past")histView="past";if(t==="drafthist")histView="draft";
  if(IPL27_VIEWS.includes(t))ipl27View=t;if(t==="league")ipl27View="standings";
  const nav=(t==="drafthist"||t==="past")?"history":((IPL27_VIEWS.includes(t)||t==="league")?"ipl2027":t);
- currentTab=nav;openGroup=groupOf(nav);
+ currentTab=nav;openGroup=groupOf(nav);document.body.classList.toggle("league-mode",nav==="ipl2027");
  const secs=nav==="history"?["history",histView]:(TAB_SECTIONS[nav]||[nav]);
  renderHistSeg();renderIpl27Tabs();
  $$("section.tab").forEach(s=>s.classList.toggle("on",secs.includes(s.id.replace("tab-",""))));
@@ -5612,14 +5710,7 @@ function tmRenderTeam(){
    <div class="tm-stat"><small>XI proj</small><b>${tmXIProj(st,u).toLocaleString()}</b></div>
    <div class="tm-stat"><small>FAAB left</small><b>${tmSettings(st).faabBudget-(((st.teams||{})[u]||{}).faabSpent||0)}</b></div>
    <div class="tm-stat"><small>Next matchup</small><b style="font-size:13.5px">W${tmWeek} vs ${esc(opp||"—")}</b></div></div>`
- +`<div class="tm-panel"><h3>Captain and Vice Captain</h3>
-   <div class="tm-capgrid">
-    <div class="tm-capfield"><label for="tmCaptainSel">Captain · 2x</label>
-     <select id="tmCaptainSel" ${L.xi.length?"":"disabled"}>${capOpts(L.captain,null)||'<option value="">No XI yet</option>'}</select></div>
-    <div class="tm-capfield"><label for="tmVcSel">Vice Captain · 1.5x</label>
-     <select id="tmVcSel" ${L.xi.length>1?"":"disabled"}>${capOpts(L.vc,L.captain)||'<option value="">No XI yet</option>'}</select></div>
-   </div>
-   <div class="tm-note tm-offseason" style="margin-top:9px">Offseason projected XI. No lineup lock until the season starts.</div></div>`
+
  +preview
  +`<div class="tm-panel"><h3>Projected XI · ${MOCK_ROLES.map(r=>r+" "+counts[r]).join(" · ")}</h3>
    <div class="tm-note">${legal?esc(legal):"Legal XI"} · WK 1–2 · BAT 2–6 · AR 1–4 · BOWL 2–6. Tap Swap on a starter, then Swap on a bench player.</div>
@@ -5627,7 +5718,15 @@ function tmRenderTeam(){
    ${Array.from({length:Math.max(0,11-L.xi.length)}).map(()=>'<div class="tm-row empty-slot"><div class="main"><div class="nm">Empty XI slot</div><div class="meta">Fills from your draft picks</div></div></div>').join("")}
   </div>
   <div class="tm-panel"><h3>Bench (${L.bench.length})</h3>
-   ${L.bench.length?L.bench.map(p=>row(p,false)).join(""):'<div class="tm-note">Bench empty.</div>'}</div>`;
+   ${L.bench.length?L.bench.map(p=>row(p,false)).join(""):'<div class="tm-note">Bench empty.</div>'}</div>`
+ +`<div class="tm-panel"><h3>Captain and Vice Captain</h3>
+   <div class="tm-capgrid">
+    <div class="tm-capfield"><label for="tmCaptainSel">Captain · 2x</label>
+     <select id="tmCaptainSel" ${L.xi.length?"":"disabled"}>${capOpts(L.captain,null)||'<option value="">No XI yet</option>'}</select></div>
+    <div class="tm-capfield"><label for="tmVcSel">Vice Captain · 1.5x</label>
+     <select id="tmVcSel" ${L.xi.length>1?"":"disabled"}>${capOpts(L.vc,L.captain)||'<option value="">No XI yet</option>'}</select></div>
+   </div>
+   <div class="tm-note tm-offseason" style="margin-top:9px">Offseason projected XI. No lineup lock until the season starts.</div></div>`;
  const auto=$("#tmAutoBtn");if(auto)auto.onclick=()=>{tmAutoPreview=tmBestXINames(L.roster);tmRenderTeam();};
  const as=$("#tmAutoSave");if(as)as.onclick=async()=>{
   const xi=tmAutoPreview;tmAutoPreview=null;
