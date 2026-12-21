@@ -1515,13 +1515,21 @@ header.top h1{text-align:center}
  .room-table .starbtn{padding:3px 2px}
 }
 
+#tab-mock.mock-lobby .mock-head,#tab-mock.mock-lobby .mock-setup{display:none}
+.lm-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line,#223);border-radius:12px;margin:8px 0;background:rgba(255,255,255,.02)}
+.lm-row .avatar{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#31456e;color:#fff;font-weight:800;flex:0 0 auto}
+.lm-row .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;align-items:flex-start}
+.lm-row .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-row .who span{color:var(--muted,#93a4c3);font-size:12.5px}
+.lm-row .status{text-align:right}
 /* ===== Draft room mobile: Sleeper sheet Dec 18 ===== */
 @media(max-width:760px){
- body.room-immersive{overflow:hidden;overscroll-behavior:none}
- body.room-immersive .topwrap,body.room-immersive #foot,body.room-immersive #chatDock{display:none!important}
- #tab-room.on{position:fixed;inset:0;z-index:60;width:auto;left:0;transform:none;background:var(--rm-bg);display:flex;flex-direction:column;margin:0;padding:0}
- #tab-room .room-head{display:none}
- #roomBody{display:flex;flex-direction:column;flex:1;min-height:0}
+ body.room-immersive,body.mock-immersive{overflow:hidden;overscroll-behavior:none}
+ body.room-immersive .topwrap,body.room-immersive #foot,body.room-immersive #chatDock,
+ body.mock-immersive .topwrap,body.mock-immersive #foot,body.mock-immersive #chatDock{display:none!important}
+ #tab-room.on,#tab-mock.on.mock-live{position:fixed;inset:0;z-index:60;width:auto;left:0;transform:none;background:var(--rm-bg);display:flex;flex-direction:column;margin:0;padding:0}
+ #tab-room .room-head,#tab-mock.mock-live .mock-head,#tab-mock.mock-live .mock-setup{display:none}
+ #roomBody,#mockBody{display:flex;flex-direction:column;flex:1;min-height:0}
  .room-mtop{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 6px;background:var(--rm-panel);border-bottom:1px solid var(--rm-line)}
  .room-mtop .x,.room-mtop .gear{width:36px;height:36px;flex:0 0 auto;border-radius:50%;background:var(--rm-panel2);border:1px solid var(--rm-line);color:var(--ink);font-size:17px;display:flex;align-items:center;justify-content:center}
  .room-mtop .ttl{flex:1;min-width:0;text-align:center}
@@ -1691,11 +1699,12 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
 
 /* ===== Desktop Draft Room: Sleeper app layout Dec 20 ===== */
 @media(min-width:761px){
- body.room-desktop{overflow:hidden;overscroll-behavior:none}
- body.room-desktop .topwrap,body.room-desktop #foot,body.room-desktop #chatDock{display:none!important}
- #tab-room.on{position:fixed;inset:0;z-index:60;width:auto;left:0;transform:none;background:var(--rm-bg);display:flex;flex-direction:column;margin:0;padding:0}
- #tab-room .room-head{display:none}
- #roomBody{flex:1;min-height:0;display:flex;flex-direction:column}
+ body.room-desktop,body.mock-desktop{overflow:hidden;overscroll-behavior:none}
+ body.room-desktop .topwrap,body.room-desktop #foot,body.room-desktop #chatDock,
+ body.mock-desktop .topwrap,body.mock-desktop #foot,body.mock-desktop #chatDock{display:none!important}
+ #tab-room.on,#tab-mock.on.mock-live{position:fixed;inset:0;z-index:60;width:auto;left:0;transform:none;background:var(--rm-bg);display:flex;flex-direction:column;margin:0;padding:0}
+ #tab-room .room-head,#tab-mock.mock-live .mock-head,#tab-mock.mock-live .mock-setup{display:none}
+ #roomBody,#mockBody{flex:1;min-height:0;display:flex;flex-direction:column}
  .room-dmain{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 10px 10px;gap:8px}
  .room-dmain.lobby{overflow:hidden}
  .room-lobbyscroll{flex:0 1 46%;min-height:180px;overflow:auto}
@@ -1841,6 +1850,10 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
 .room-change .ch-row .meta{font-size:11px;font-weight:600;color:#9fb0cc;margin-top:1px}
 .room-change .ch-row .proj{font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
 .room-change .ch-empty{padding:22px;text-align:center;color:#9fb0cc;font-size:13px;font-weight:600}
+.room-cell.empty.assign,.mock-cell.empty.assign{cursor:pointer;-webkit-touch-callout:none}
+.room-cell.empty.assign:hover,.mock-cell.empty.assign:hover{background:rgba(45,212,191,.08);color:var(--accent)}
+.room-cell.empty.assign:focus-visible,.mock-cell.empty.assign:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.room-cell.empty .assign-plus,.mock-cell.empty .assign-plus{display:block;font-size:15px;line-height:1.1;font-weight:700;color:var(--accent);opacity:.75}
 @media(max-width:760px){.room-changewrap{padding:0;align-items:flex-end}.room-change{max-height:92dvh;border-radius:20px 20px 0 0}.room-pickmenu{width:min(258px,calc(100vw - 24px))}}
 </style>
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
@@ -1894,20 +1907,20 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
 <section class="tab" id="tab-mock">
 <div class="mock-head"><div><h2>Mock Draft</h2><div class="mock-sub">10 managers · 13 rounds · snake · first 4 rounds one each WK / BAT / BOWL / AR</div></div>
 <div class="mock-controls"><label class="status">Timer <select id="mockTimerSel"><option value="0">Off</option><option value="30">30 sec</option><option value="60">60 sec</option><option value="90">90 sec</option></select></label>
-<button class="btn ghost small" id="mockPauseBtn" disabled>Pause</button>
-<button class="btn ghost small" id="mockUndoBtn" disabled>Undo</button>
-<button class="btn ghost small" id="mockResetBtn">Reset</button></div></div>
+</div></div>
 <div class="mock-setup" id="mockSetup"><h3>Pick your draft spot</h3><div class="note">Choose 1–10, or Random. Bots fill the other nine spots.</div>
 <div class="spotrow" id="mockSpots"></div>
 <button class="btn" id="mockStartBtn" disabled>Start mock draft</button> <span class="status" id="mockSpotStatus"></span></div>
-<div class="mock-clock" id="mockClock" style="display:none"></div>
-<div class="mock-boardwrap" id="mockBoardWrap" style="display:none"><div class="mock-board" id="mockBoard"></div></div>
-<div class="mock-lower" id="mockLower" style="display:none">
-<div class="mock-panel"><div class="mock-pooltools"><input class="search" id="mockSearch" placeholder="Find player…"><div class="chips" id="mockChips"></div></div>
-<div class="mock-tablewrap"><table class="mock-table" id="mockPool"></table></div></div>
-<div class="mock-panel"><div class="mock-sidetabs"><button data-side="queue" class="on">QUEUE</button><button data-side="roster">ROSTER</button></div>
-<div class="mock-side" id="mockSide"></div></div></div>
-<div id="mockFinal"></div>
+<div class="mock-setup" id="lmSetup"><h3>Live Mock with friends</h3>
+<div class="note">Start a live mock, share the link, league members login and sit in any open slot. Bots can fill empty slots.</div>
+<label class="room-toggle"><input type="checkbox" id="lmBots" checked> Bots fill empty slots</label>
+<div class="room-btns" style="margin-top:8px">
+<button class="btn" id="lmCreateBtn">Start live mock</button>
+<input class="search" id="lmJoinInput" placeholder="Mock ID or share link" style="flex:1;min-width:180px">
+<button class="btn ghost" id="lmJoinBtn">Join</button>
+<span class="status" id="lmStatus"></span></div></div>
+<div class="mock-setup" id="lmPrevWrap"><h3>Previous Mocks</h3><div id="lmPrev"><div class="note">Loading previous mocks…</div></div></div>
+<div id="mockBody"></div>
 </section>
 
 <section class="tab" id="tab-history">
@@ -2012,6 +2025,9 @@ nav.tabs button .chev{font-size:13px;margin-left:6px;opacity:.9;vertical-align:-
 <button class="pmodalx" id="newsModalX" aria-label="Close news story">×</button>
 <div class="pmodalbody" id="newsModalBody"></div></div></div>
 <div class="room-pickmenu" id="roomPickMenu" role="menu" aria-hidden="true"></div>
+<div class="room-changewrap" id="lmViewWrap" aria-hidden="true"><div class="room-change" style="width:min(980px,100%)" role="dialog" aria-modal="true" aria-label="Previous mock">
+<div class="ch-head"><h3 id="lmViewTitle">Previous mock</h3><div class="sub" id="lmViewSub"></div><button class="x" id="lmViewX" aria-label="Close previous mock">×</button></div>
+<div class="ch-list" id="lmViewBody"></div></div></div>
 <div class="room-changewrap" id="roomChangeWrap" aria-hidden="true"><div class="room-change" role="dialog" aria-modal="true" aria-label="Change pick">
 <div class="ch-head"><h3 id="roomChangeTitle">Change pick</h3><div class="sub" id="roomChangeSub"></div><button class="x" id="roomChangeX" aria-label="Close change pick">×</button></div>
 <div class="ch-tools"><input id="roomChangeSearch" placeholder="Search replacement player…" autocomplete="off"></div>
@@ -2154,7 +2170,7 @@ function doRefresh(){const b=$("#refreshBtn");if(b){b.classList.add("spinning");
 $("#refreshBtn").onclick=doRefresh;
 /* pull down to refresh: top of page only, never over modals/sheets/board drag */
 (function(){const ptr=$("#ptr"),txt=$("#ptrText");if(!ptr)return;let startX=0,startY=0,pull=0,tracking=false,active=false;
- function blocked(t){return document.body.classList.contains("room-immersive")||document.body.classList.contains("board-dragging")||document.body.classList.contains("pmodal-open")||document.body.classList.contains("sheet-open")||document.querySelector(".pmodalwrap.on,.sheetwrap.on")||(t&&t.closest&&t.closest(".draghandle,.pmodal,.sheet,input,textarea,select"));}
+ function blocked(t){return (document.body.classList.contains("room-immersive")||document.body.classList.contains("mock-immersive"))||document.body.classList.contains("board-dragging")||document.body.classList.contains("pmodal-open")||document.body.classList.contains("sheet-open")||document.querySelector(".pmodalwrap.on,.sheetwrap.on")||(t&&t.closest&&t.closest(".draghandle,.pmodal,.sheet,input,textarea,select"));}
  function reset(){tracking=false;active=false;pull=0;ptr.classList.remove("show","ready");ptr.style.transform="translate(-50%,-64px)";txt.textContent="Pull to refresh";}
  document.addEventListener("touchstart",e=>{if(e.touches.length!==1||blocked(e.target))return;const ov=$("#loginOverlay");if(window.scrollY>0)return;if(document.body.classList.contains("locked")&&ov&&ov.scrollTop>0)return;const t=e.touches[0];if(t.clientY>260)return;startX=t.clientX;startY=t.clientY;pull=0;tracking=true;active=false;},{passive:true});
  document.addEventListener("touchmove",e=>{if(!tracking||e.touches.length!==1)return;const t=e.touches[0],dy=t.clientY-startY,dx=t.clientX-startX;
@@ -2197,6 +2213,9 @@ function showTab(t){
  renderHistSeg();
  $$("section.tab").forEach(s=>s.classList.toggle("on",secs.includes(s.id.replace("tab-",""))));
  renderNav();if(nav!=="room"){document.body.classList.remove("room-immersive");document.body.classList.remove("room-desktop");}
+ if(nav!=="mock"){document.body.classList.remove("mock-immersive");document.body.classList.remove("mock-desktop");}
+ if(nav==="mock"){if(window.__mockLive&&typeof mockRenderAll==="function")mockRenderAll();
+  if(typeof lmLoadIndex==="function")lmLoadIndex();}
  window.scrollTo(0,0);syncTopbar();if(window.__chatDockReady)updateChatDock();if(nav==="room"&&typeof roomOnShow==="function")roomOnShow();if(nav==="home"&&typeof renderHome==="function")renderHome();}
 $$("nav.tabs button").forEach(b=>b.onclick=()=>{
  if(b.dataset.main){showTab(b.dataset.main);return;}
@@ -2225,7 +2244,9 @@ function setMe(m){me=m;$("#whoBox").style.display="flex";$("#whoRow").classList.
  $("#switchBtn").setAttribute("aria-label",m?("Logged in as "+m.u+". Switch manager"):"Login with name and PIN");
  applyAuthGate();syncTopbar();const hw=$("#homeWho");if(hw)hw.textContent=m?m.u:"Login";
  if(typeof renderHome==="function")renderHome();if(typeof renderChat==="function")renderChat();
- if(m&&typeof fetchChat==="function")fetchChat();if(m&&typeof fetchRoom==="function"){fetchRoom();roomLoadQueue();}}
+ if(m&&typeof fetchChat==="function")fetchChat();if(m&&typeof fetchRoom==="function"){fetchRoom();roomLoadQueue();}
+ if(m&&typeof lmOpen==="function"){const pend=sessionStorage.getItem("fasakipl-pending-mock");
+  if(pend){sessionStorage.removeItem("fasakipl-pending-mock");setTimeout(()=>lmOpen(pend),50);}}}
 /* name + PIN auth. PIN stored only as PBKDF2 hash in shared store. */
 async function pinHash(pin,saltHex){
  const enc=new TextEncoder();
@@ -2631,7 +2652,8 @@ function renderStats(){
 $("#statSearch").addEventListener("input",renderStats);
 /* draft */
 let draftYear="2026",draftExpanded=null;
-function renderDraftControls(){chips($("#draftYear"),["2026","2025"],draftYear,v=>{draftYear=v;draftExpanded=null;renderDraftControls();renderDraft();});
+function renderDraftControls(){chips($("#draftYear"),["2026","2025"],draftYear,v=>{draftYear=v;draftExpanded=null;
+renderDraftControls();renderDraft();});
  const sel=$("#draftMgr");sel.innerHTML='<option value="">All managers</option>'+
   DATA.members.map(m=>`<option>${esc(m.u)}</option>`).join("");}
 function renderDraft(){
@@ -2837,27 +2859,36 @@ const MOCK_ROLES=["WK","BAT","AR","BOWL"];
 const mockPool=(DATA.mock_pool||[]).slice();
 const mockByName={};mockPool.forEach(p=>mockByName[p.name]=p);
 let mockSpotChoice=null,mockSpot=null,mockManagers=[],mockPicks=[],mockQueue=[],mockRole="ALL",mockSide="queue",mockSort={key:"rank",dir:1};
-let mockStarted=false,mockPaused=false,mockTimer=null,mockTimeLeft=0,mockBotTimer=null;
+let mockStarted=false,mockPaused=false,mockTimer=null,mockTimeLeft=0,mockBotTimer=null,mockTeamView=null,mockModalWasPaused=null,mockMtab="players",mockSheetSnap="half",mockSheetDragged=false,mockSettingsOpen=false,mockScrollMem={};
+let mockMode="solo",lmState=null,lmId=null,lmBusy=false,lmDriveKey="",lmIndex=[];
+let mockPane=localStorage.getItem("fasakipl-mock-pane")||"split";if(!["split","full","collapsed"].includes(mockPane))mockPane="split";
 const mockShort=n=>{const w=n.split(" ");return w.length>1?w[0][0]+". "+w.slice(1).join(" "):n;};
 function mockMgrAtPick(i){const r=Math.floor(i/10),c=i%10;return r%2===0?c:9-c;}
 function mockRound(i){return Math.floor(i/10)+1;}
+function mockSlotOf(x,i){return x&&x.pick?x.pick-1:i;}
+function mockPickAt(idx){return mockPicks.find((x,i)=>mockSlotOf(x,i)===idx)||null;}
+function mockFilled(){return mockPicks.length;}
+function mockFirstEmpty(){for(let i=0;i<130;i++)if(!mockPickAt(i))return i;return 130;}
 function mockDrafted(){return new Set(mockPicks.map(x=>x.name));}
-function mockRoster(mi){return mockPicks.filter(x=>x.mgr===mi).map(x=>mockByName[x.name]);}
+function mockRoster(mi){return mockPicks.filter(x=>x.mgr===mi).slice().sort((a,b)=>a.pick-b.pick).map(x=>mockByName[x.name]).filter(Boolean);}
 function mockRoleCounts(mi){const c={WK:0,BAT:0,AR:0,BOWL:0};mockRoster(mi).forEach(p=>c[p.role]++);return c;}
-function mockFirst4Roles(mi){return mockPicks.filter(x=>x.mgr===mi&&x.round<=4).map(x=>mockByName[x.name].role);}
-function mockLegal(p,mi,round){
+function mockFirst4Roles(mi){return mockPicks.filter(x=>x.mgr===mi&&Math.floor((x.pick-1)/10)<4).map(x=>mockByName[x.name].role);}
+function mockLegal(p,mi,round,slotIdx){
  if(mockDrafted().has(p.name))return "Drafted";
  const counts=mockRoleCounts(mi),caps={WK:2,BAT:6,AR:4,BOWL:6};
  if(counts[p.role]>=caps[p.role])return p.role+" cap reached";
  if(round<=4&&mockFirst4Roles(mi).includes(p.role))return "Role taken in first 4";
- const picksLeft=13-mockRoster(mi).length;
  const after={...counts};after[p.role]++;
  const mins={WK:1,BAT:2,AR:1,BOWL:2};
  let need=0;MOCK_ROLES.forEach(r=>need+=Math.max(0,mins[r]-after[r]));
- if(need>picksLeft-1)return "Must fill XI minimums";
- if(round<=4){const taken=new Set([...mockFirst4Roles(mi),p.role]);if(4-taken.size>4-round)return "Must complete first 4";}
+ let emptyMine=0,emptyFirst4=0;
+ for(let i=0;i<130;i++){if(i===slotIdx||mockPickAt(i))continue;
+  if(mockMgrAtPick(i)===mi){emptyMine++;if(i<40)emptyFirst4++;}}
+ if(need>emptyMine)return "Must fill XI minimums";
+ const taken=new Set(mockFirst4Roles(mi));if(round<=4)taken.add(p.role);
+ if(4-taken.size>emptyFirst4)return "Must complete first 4";
  return "";}
-function mockCurrentMgr(){return mockPicks.length>=130?null:mockMgrAtPick(mockPicks.length);}
+function mockCurrentMgr(){const i=mockFirstEmpty();return i>=130?null:mockMgrAtPick(i);}
 function mockIsUserTurn(){return mockStarted&&mockCurrentMgr()===mockSpot;}
 function mockRenderSpots(){
  $("#mockSpots").innerHTML=[1,2,3,4,5,6,7,8,9,10,"random"].map(v=>
@@ -2872,24 +2903,27 @@ function mockStart(){
  const bots=DATA.members.map(m=>m.u).filter(u=>u!==meName).sort(()=>Math.random()-.5);
  mockManagers=[];let bi=0;
  for(let i=0;i<10;i++)mockManagers.push(i===mockSpot?meName:bots[bi++]);
- mockPicks=[];mockStarted=true;mockPaused=false;
- $("#mockSetup").style.display="none";$("#mockClock").style.display="flex";
- $("#mockBoardWrap").style.display="block";$("#mockLower").style.display="grid";
- $("#mockPauseBtn").disabled=false;$("#mockPauseBtn").textContent="Pause";
+ mockMode="solo";lmState=null;lmId=null;mockPicks=[];mockStarted=true;mockPaused=false;mockTeamView=null;mockSide="queue";mockMtab="players";
+ window.__mockLive=true;
  mockRenderAll();mockAdvance();}
 function mockReset(){
  clearTimeout(mockBotTimer);clearInterval(mockTimer);mockTimer=null;
- mockStarted=false;mockPaused=false;mockPicks=[];mockManagers=[];mockSpot=null;
- $("#mockSetup").style.display="block";$("#mockClock").style.display="none";
- $("#mockBoardWrap").style.display="none";$("#mockLower").style.display="none";$("#mockFinal").innerHTML="";
- $("#mockPauseBtn").disabled=true;$("#mockUndoBtn").disabled=true;mockRenderSpots();}
-function mockMakePick(p,mi){
- mockPicks.push({name:p.name,mgr:mi,round:mockRound(mockPicks.length),pick:mockPicks.length+1});
+ mockStarted=false;mockPaused=false;mockPicks=[];mockManagers=[];mockSpot=null;mockSettingsOpen=false;
+ window.__mockLive=false;
+ document.body.classList.remove("mock-immersive","mock-desktop");
+ const mb=$("#mockBody");if(mb)mb.innerHTML="";
+ const tm=$("#tab-mock");if(tm)tm.classList.remove("mock-live");
+ mockRenderSpots();}
+function mockMakePick(p,mi,slotIdx){
+ const idx=slotIdx==null?mockFirstEmpty():slotIdx;
+ if(idx>=130||mockPickAt(idx))return false;
+ mockPicks.push({name:p.name,mgr:mi,round:mockRound(idx),pick:idx+1});
+ mockPicks.sort((a,b)=>a.pick-b.pick);
  mockQueue=mockQueue.filter(n=>n!==p.name);clearInterval(mockTimer);mockTimer=null;
- mockRenderAll();mockAdvance();}
+ mockRenderAll();mockAdvance();return true;}
 function mockBotChoice(mi){
- const round=mockRound(mockPicks.length);
- const legal=mockPool.filter(p=>!mockLegal(p,mi,round));
+ const idx=mockFirstEmpty(),round=mockRound(idx);
+ const legal=mockPool.filter(p=>!mockLegal(p,mi,round,idx));
  const counts=mockRoleCounts(mi);
  const scored=legal.map(p=>{
   let score=p.proj+Math.random()*170;
@@ -2901,8 +2935,9 @@ function mockBotChoice(mi){
   return {p,score};}).sort((a,b)=>b.score-a.score);
  return scored[0]&&scored[0].p;}
 function mockAdvance(){
+ if(mockMode==="live"){lmMaybeDrive();return;}
  clearTimeout(mockBotTimer);
- if(!mockStarted||mockPaused||mockPicks.length>=130){mockRenderClock();return;}
+ if(!mockStarted||mockPaused||mockFilled()>=130){mockRenderClock();return;}
  const mi=mockCurrentMgr();
  if(mi===mockSpot){mockStartTimer();mockRenderClock();return;}
  mockBotTimer=setTimeout(()=>{if(mockPaused)return;const p=mockBotChoice(mi);if(p)mockMakePick(p,mi);},480);}
@@ -2912,62 +2947,96 @@ function mockStartTimer(){
  mockTimer=setInterval(()=>{if(mockPaused||!mockIsUserTurn())return;mockTimeLeft--;
   mockRenderClock();
   if(mockTimeLeft<=0){clearInterval(mockTimer);
-   const round=mockRound(mockPicks.length);
-   const q=mockQueue.map(n=>mockByName[n]).find(p=>p&&!mockLegal(p,mockSpot,round));
-   const p=q||mockPool.find(x=>!mockLegal(x,mockSpot,round));
+   const idx=mockFirstEmpty(),round=mockRound(idx);
+   const q=mockQueue.map(n=>mockByName[n]).find(p=>p&&!mockLegal(p,mockSpot,round,idx));
+   const p=q||mockPool.find(x=>!mockLegal(x,mockSpot,round,idx));
    if(p)mockMakePick(p,mockSpot);}},1000);}
+function mockIsMobile(){return window.matchMedia("(max-width:760px)").matches;}
+function mockClockText(){
+ if(mockFilled()>=130)return["Done","Draft complete"];
+ if(mockMode==="live"&&lmState){
+  if(lmState.status==="paused")return["Paused","Clock paused"];
+  if(lmState.status==="lobby")return["Lobby","Waiting to start"];
+  if(!lmState.timerSec||!lmState.deadline)return["—",mockIsUserTurn()?"Your pick":"No timer"];
+  return[Math.max(0,Math.ceil((lmState.deadline-Date.now())/1000))+"s",mockIsUserTurn()?"Your pick":"On the clock"];}
+ if(mockPaused)return["Paused","Clock paused"];
+ const secs=+($("#mockTimerSel")?$("#mockTimerSel").value:0);
+ if(!secs||!mockIsUserTurn())return["—",mockIsUserTurn()?"Your pick":"No timer"];
+ return[Math.max(0,mockTimeLeft)+"s","Your pick"];}
 function mockRenderClock(){
- const el=$("#mockClock");if(!mockStarted)return;
- if(mockPicks.length>=130){el.innerHTML=`<span class="big">Draft complete</span><span class="muted">Final rosters below</span>`;return;}
- const i=mockPicks.length,mi=mockCurrentMgr(),round=mockRound(i);
- let until="";for(let j=i;j<130;j++){if(mockMgrAtPick(j)===mockSpot){until=j-i;break;}}
- const f4=MOCK_ROLES.map(r=>`<span class="${mockFirst4Roles(mockSpot).includes(r)?"done":""}">${r}${mockFirst4Roles(mockSpot).includes(r)?" ✓":""}</span>`).join("");
- el.innerHTML=`<span class="big">${mi===mockSpot?"You are on the clock":esc(mockManagers[mi])+" is picking"}</span>
- <span class="muted">Round ${round} · Pick ${round}.${(i%10)+1} · #${i+1} overall · Your spot ${mockSpot+1}${mi===mockSpot?"":" · "+until+" picks until you"}</span>
- <span class="first4">${f4}</span>${mockIsUserTurn()&&+$("#mockTimerSel").value?`<span class="timer">${mockTimeLeft}s</span>`:""}`;
- $("#mockUndoBtn").disabled=!mockPicks.some(x=>x.mgr===mockSpot);}
-function mockRenderBoard(){
- const cur=mockPicks.length;
- let h=mockManagers.map((m,i)=>`<div class="mock-mgr${i===mockSpot?" me":""}${mockCurrentMgr()===i?" onclock":""}">${avatarHtml(m,"", "ava")}<div class="mname">${esc(m)}${i===mockSpot?" (you)":""}</div><div class="note">Spot ${i+1}</div></div>`).join("");
+ const [big,lab]=mockClockText();
+ [["#mockClockBigD","#mockClockLabD"],["#mockClockBigM","#mockClockLabM"]].forEach(([b,l])=>{
+  const be=$(b),le=$(l);if(be)be.textContent=big;if(le)le.textContent=lab;});
+ mockSyncPauseBtn();}
+function mockSyncPauseBtn(){
+ $$("[data-mock-pause]").forEach(b=>{
+  b.innerHTML=roomIcon(mockPaused?"play":"pause")+(mockPaused?"Resume":"Pause");
+  b.classList.toggle("resume",mockPaused);
+  b.setAttribute("aria-label",mockPaused?"Resume mock draft":"Pause mock draft");});}
+function mockPausePill(){
+ if(mockFilled()>=130)return "";
+ if(mockMode==="live"&&!(lmState&&me&&lmState.host===me.u))return "";
+ return `<button class="room-pause-pill${mockPaused?" resume":""}" data-mock-pause aria-label="${mockPaused?"Resume mock draft":"Pause mock draft"}">${roomIcon(mockPaused?"play":"pause")}${mockPaused?"Resume":"Pause"}</button>`;}
+function mockBannerHtml(){
+ const unread=typeof chatUnread==="function"?chatUnread():0;
+ const secs=mockMode==="live"&&lmState?lmState.timerSec:+($("#mockTimerSel")?$("#mockTimerSel").value:0);
+ const timer=secs?secs+" sec per pick":"No timer";
+ return `<div class="room-dbanner">
+  <button class="room-dback" id="mockBackBtn" aria-label="Back to main page" title="Back">${roomIcon("back")}</button>
+  <div class="room-dtitle"><b>Fasak IPL HQ</b><span>${mockMode==="live"?"Live Mock":"Mock Draft"} · ${timer} · 10 teams · 13 rounds · Snake${mockSpot>=0?" · Spot "+(mockSpot+1):" · Spectating"}</span></div>
+  <div class="room-dclock"><div class="big" id="mockClockBigD">—</div><div class="lab" id="mockClockLabD">Mock draft</div></div>
+  ${mockPausePill()}
+  <div class="room-dicons">
+   <button id="mockBellBtn" class="${roomNotify?"on":"off"}" aria-label="Notifications ${roomNotify?"on":"off"}" title="Notifications">${roomIcon(roomNotify?"bell":"bellOff")}${unread?`<span class="bdg">${unread>99?"99+":unread}</span>`:""}</button>
+   <button id="mockSoundBtn" class="${roomSound?"on":"off"}" aria-label="Pick sound ${roomSound?"on":"off"}" title="Pick sound">${roomSound?roomIcon("sound"):roomIcon("soundOff")}</button>
+   <button id="mockThemeBtn" aria-label="Toggle dark light mode" title="Dark / light">${roomIcon(document.documentElement.dataset.theme==="dark"?"sun":"moon")}</button>
+   <button id="mockChatBtn" aria-label="Open draft chat" title="Chat">${roomIcon("chat")}${unread?`<span class="bdg">${unread>99?"99+":unread}</span>`:""}</button>
+   <button id="mockGearBtnD" aria-label="Mock draft settings" title="Mock draft settings">${roomIcon("gear")}</button>
+  </div></div>`;}
+function mockStatusHtml(){
+ const i=mockFirstEmpty(),mi=mockCurrentMgr(),round=mockRound(Math.min(i,129));
+ let until=0;for(let j=i;j<130;j++){if(mockMgrAtPick(j)===mockSpot&&!mockPickAt(j))break;if(!mockPickAt(j))until++;}
+ const f4=mockSpot>=0?MOCK_ROLES.map(r=>`<span class="${mockFirst4Roles(mockSpot).includes(r)?"done":""}">${r}${mockFirst4Roles(mockSpot).includes(r)?" ✓":""}</span>`).join(""):"";
+ return `<span>${mockFilled()>=130?"Draft complete":mockPaused?"Paused · "+esc(mockManagers[mi]||"")+" on the clock":mi===mockSpot?"You are on the clock":esc(mockManagers[mi]||"")+" is picking"}</span>
+ <span class="muted">${mockFilled()>=130?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall · "+mockFilled()+" of 130 in"+(mi===mockSpot?"":" · "+until+" picks until you")}</span>
+ <span class="first4">${f4}</span>
+ ${mockFilled()<130?`<button class="room-autoroll" id="mockAutoRollBtn" title="Auto-pick bots until your turn">Auto-pick until my turn</button>`:""}`;}
+function mockBoardHtml(){
+ const cur=mockFirstEmpty(),on=mockCurrentMgr();
+ let h=mockManagers.map((m,i)=>`<div class="room-mgr${i===mockSpot?" me":""}${on===i?" onclock":""}">${avatarHtml(m,"","ava")}<span class="mgrname">${esc(m)}${i===mockSpot?" (you)":""}</span></div>`).join("");
  for(let r=1;r<=13;r++)for(let c=0;c<10;c++){
-  const pickIdx=(r-1)*10+(r%2===1?c:9-c);
-  const pick=mockPicks[pickIdx];
-  if(!pick){h+=`<div class="mock-cell empty${pickIdx===cur?" next":""}">${r}.${(pickIdx%10)+1}</div>`;continue;}
+  const pickIdx=(r-1)*10+(r%2===1?c:9-c),pick=mockPickAt(pickIdx);
+  if(!pick){const mgr=mockManagers[mockMgrAtPick(pickIdx)];
+   h+=`<div class="room-cell empty assign${pickIdx===cur?" next":""}" data-mock-empty="${pickIdx}" role="button" tabindex="0" title="Assign pick ${r}.${(pickIdx%10)+1} for ${esc(mgr)}" aria-label="Assign pick ${r}.${(pickIdx%10)+1} for ${esc(mgr)}">${r}.${(pickIdx%10)+1}<span class="assign-plus">+</span></div>`;continue;}
   const p=mockByName[pick.name];
-  h+=`<div class="mock-cell"><div class="mock-pick role-${p.role}" data-mock-pick="${esc(p.name)}" role="button" tabindex="0" title="View ${esc(p.name)} stats" aria-label="View ${esc(p.name)} stats">${avatarHtml(p.name,p.team,"ava")}
+  h+=`<div class="room-cell"><div class="room-pick role-${p.role}" data-mock-pick="${esc(p.name)}" data-mock-pick-idx="${pickIdx}" role="button" tabindex="0" title="View ${esc(p.name)} stats" aria-label="View ${esc(p.name)} stats">${avatarHtml(p.name,p.team,"ava")}
    <div class="pinfo"><div class="${pickNameCls(p.name)}">${esc(mockShort(p.name))}</div><div class="pm"><b>${p.role}</b> · ${esc(p.team)}</div></div>
    <span class="pkno">${r}.${(pickIdx%10)+1}</span></div></div>`;}
- $("#mockBoard").innerHTML=h;
- bindBoardPickClicks("#mockBoard [data-mock-pick]",el=>openBoardPlayer(el.dataset.mockPick));
- const bw=$("#mockBoardWrap"),col=mockCurrentMgr()??mockSpot;
- if(bw&&col!=null)bw.scrollLeft=Math.max(0,col*(bw.scrollWidth/10)-bw.clientWidth/2+60);}
-function mockRenderPool(){
- const q=($("#mockSearch").value||"").toLowerCase(),drafted=mockDrafted(),round=mockRound(Math.min(mockPicks.length,129));
+ return `<div class="room-boardwrap" id="mockBoardWrap"><div class="room-board" id="mockBoard">${h}</div></div>`;}
+function mockPoolHtml(searchVal){
+ const drafted=mockDrafted(),curIdx=mockFirstEmpty(),round=mockRound(Math.min(curIdx,129));
  const _mk=mockSort.key,_md=mockSort.dir;
- const rows=mockPool.filter(p=>!drafted.has(p.name)&&(mockRole==="ALL"||p.role===mockRole)&&
-   (!q||p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q)))
+ const rows=mockPool.filter(p=>!drafted.has(p.name)&&(mockRole==="ALL"||p.role===mockRole))
   .slice().sort((a,b)=>{const av=a[_mk],bv=b[_mk];
    if(av==null&&bv==null)return a.rank-b.rank;
    if(av==null)return 1;if(bv==null)return -1;
    return (av-bv)*_md||a.rank-b.rank;}).slice(0,220);
  const _mth=(k,l,cls)=>`<th class="${cls||""} sortable${_mk===k?" on":""}" data-mock-sort="${k}" role="button" tabindex="0" title="Sort by ${l}">${l}${_mk===k?`<span class="sarrow">${_md===1?"▲":"▼"}</span>`:""}</th>`;
- const complete=mockPicks.length>=130;
- $("#mockPool").innerHTML=(complete?`<tr><td colspan="10" class="l mock-complete">Draft complete. Pool locked, final rosters below.</td></tr>`:"")+`<tr>${_mth("rank","RK")}<th class="l">PLAYER</th>${_mth("avg26","AVG","c-stat")}${_mth("gms26","GMS","c-stat")}${_mth("runs26","RUNS","c-stat")}${_mth("wkts26","WKTS","c-stat")}${_mth("proj","PROJ")}${_mth("pts26","2026")}<th></th><th></th></tr>`+
-  rows.map(p=>{const why=mockStarted&&mockPicks.length<130?mockLegal(p,mockSpot,round):"";
+ const complete=mockFilled()>=130;
+ return `<div class="room-card room-poolcard"><div class="room-pooltools">
+ <input class="search" id="mockSearch" placeholder="Find player…" autocomplete="off" value="${esc(searchVal||"")}">
+ <div class="chips" id="mockChips">${["ALL",...MOCK_ROLES].map(r=>{const n=mockPool.filter(p=>!drafted.has(p.name)&&(r==="ALL"||p.role===r)).length;return `<button class="chip${r===mockRole?" on":""}" data-mock-role="${r}">${r} ${n}</button>`;}).join("")}</div></div>
+ <div class="room-tablewrap"><table class="room-table" id="mockPool">
+ <thead><tr>${_mth("rank","RK","c-rk")}<th class="l">PLAYER</th>${_mth("avg26","AVG","c-stat")}${_mth("gms26","GMS","c-stat")}${_mth("runs26","RUNS","c-stat")}${_mth("wkts26","WKTS","c-stat")}${_mth("proj","PROJ","c-num")}${_mth("pts26","2026","c-num")}<th class="c-act"></th><th class="c-draft"></th></tr></thead><tbody>
+ ${rows.map(p=>{const why=mockFilled()<130&&mockSpot>=0?mockLegal(p,mockSpot,round,curIdx):"";
    const can=mockIsUserTurn()&&!mockPaused&&!why;
-   return `<tr class="${why?"blocked":""}"><td>${p.rank}</td>
-   <td class="l"><div class="mock-player">${avatarHtml(p.name,p.team,"ava")}<div><div class="nm">${esc(p.name)}</div>
-   <div class="meta"><span class="pos ${p.role}">${p.role}</span> ${esc(p.team)}${p.tier?" · "+esc(p.tier):""}${why?" · "+esc(why):""}</div></div></div></td>
+   return `<tr class="${why?"blocked":""}" data-mock-row="${esc(p.name.toLowerCase())} ${esc(p.team.toLowerCase())}"><td class="c-rk">${p.rank}</td>
+   <td class="l"><div class="room-player">${avatarHtml(p.name,p.team,"ava")}<div><div class="nm">${esc(p.name)}</div>
+   <div class="meta"><span class="pos ${p.role}">${p.role}</span> ${esc(p.team)}${why?" · "+esc(why):""}</div></div></div></td>
    <td class="c-stat">${p.avg26==null?"—":p.avg26.toFixed(1)}</td><td class="c-stat">${p.gms26??"—"}</td><td class="c-stat">${p.runs26??"—"}</td><td class="c-stat">${p.wkts26??"—"}</td><td class="c-num"><b>${p.proj}</b></td><td class="c-num">${p.pts26??"—"}</td>
    <td class="c-act"><button class="starbtn${mockQueue.includes(p.name)?" on":""}" data-q="${esc(p.name)}" ${complete?"disabled":""} aria-label="Queue ${esc(p.name)}">★</button></td>
-   <td><button class="draftbtn" data-draft="${esc(p.name)}" ${can?"":"disabled"} title="${esc(complete?"Draft complete":why||(mockIsUserTurn()?"":"Not your pick"))}">${complete?"Done":"Draft"}</button></td></tr>`;}).join("");
- $$("#mockPool [data-mock-sort]").forEach(h=>{const go=()=>{const k=h.dataset.mockSort;
-   if(mockSort.key===k)mockSort.dir*=-1;else mockSort={key:k,dir:k==="rank"?1:-1};
-   mockRenderPool();};h.onclick=go;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
- $$("#mockPool [data-q]").forEach(b=>b.onclick=()=>{const n=b.dataset.q;
-  mockQueue=mockQueue.includes(n)?mockQueue.filter(x=>x!==n):[...mockQueue,n];mockRenderPool();mockRenderSide();});
- $$("#mockPool [data-draft]").forEach(b=>b.onclick=()=>{if(mockIsUserTurn())mockMakePick(mockByName[b.dataset.draft],mockSpot);});}
-
+   <td class="c-draft"><button class="draftbtn" data-draft="${esc(p.name)}" ${can?"":"disabled"} title="${esc(complete?"Draft complete":why||(mockIsUserTurn()?"":"Not your pick"))}">${complete?"Done":"Draft"}</button></td></tr>`;}).join("")}
+ </tbody></table></div></div>`;}
 function mockBestXI(roster){
  let best=null;
  const idx=roster.map((_,i)=>i);
@@ -2987,54 +3056,273 @@ function mockNeedsHtml(mi){
  return `<div class="mock-needs">`+MOCK_ROLES.map(r=>{
   const [lo,hi]=ranges[r],cls=c[r]>=lo?"ok":"warn";
   return `<span class="${cls}">${r} ${c[r]} · XI ${lo}–${hi}</span>`;}).join("")+"</div>";}
-function mockRenderSide(){
- $$(".mock-sidetabs button").forEach(b=>b.classList.toggle("on",b.dataset.side===mockSide));
- const el=$("#mockSide");
- if(mockSide==="queue"){
-  const drafted=mockDrafted(),round=mockRound(Math.min(mockPicks.length,129));
-  const items=mockQueue.filter(n=>!drafted.has(n)).map(n=>mockByName[n]).filter(Boolean);
-  el.innerHTML=items.length?items.map((p,i)=>{const why=mockLegal(p,mockSpot,round);
-   return `<div class="mock-qrow">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${i+1}. ${esc(p.name)}</div>
-   <div class="meta">${p.role} · ${esc(p.team)} · Proj ${p.proj}${why?" · "+esc(why):""}</div></div>
-   <button class="draftbtn" data-qdraft="${esc(p.name)}" ${mockIsUserTurn()&&!why&&!mockPaused?"":"disabled"}>Draft</button></div>`;}).join("")
-   :`<div class="mock-empty">No players in your queue<br>Tap ★ in the player pool</div>`;
-  $$("#mockSide [data-qdraft]").forEach(b=>b.onclick=()=>mockMakePick(mockByName[b.dataset.qdraft],mockSpot));
- }else{
-  const roster=mockRoster(mockSpot),counts=mockRoleCounts(mockSpot);
-  const best=mockBestXI(roster);
-  el.innerHTML=mockNeedsHtml(mockSpot)+`<div class="note" style="margin-bottom:8px">Spot ${mockSpot+1} · ${roster.length}/13 · Squad proj ${roster.reduce((a,p)=>a+p.proj,0)}${best?" · Best XI proj "+best.total:""}</div>`+
-   (roster.length?roster.map(p=>`<div class="mock-rrow">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${esc(p.name)}</div>
-    <div class="meta">${p.role} · ${esc(p.team)}</div></div><b>${p.proj}</b></div>`).join("")
-    :`<div class="mock-empty">No picks yet</div>`);}}
-function mockRenderFinal(){
- if(mockPicks.length<130){$("#mockFinal").innerHTML="";return;}
+function mockFinalHtml(){
+ if(mockFilled()<130)return "";
  const teams=mockManagers.map((m,i)=>{const r=mockRoster(i),best=mockBestXI(r);
   return {m,i,r,best,total:r.reduce((a,p)=>a+p.proj,0)};})
   .sort((a,b)=>(b.best?b.best.total:b.total)-(a.best?a.best.total:a.total));
- const row=(p,bench=false)=>`<div class="mock-rrow${bench?" bench":""}">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${esc(p.name)}</div><div class="meta">${p.role} · ${esc(p.team)}</div></div><b>${p.proj}</b></div>`;
- $("#mockFinal").innerHTML=`<h2 class="sec">Final rosters</h2><div class="mock-final">`+teams.map(t=>{
-  const xi=t.best?t.r.filter((_,j)=>t.best.picked.has(j)):[];
-  const bench=t.best?t.r.filter((_,j)=>!t.best.picked.has(j)):[];
-  const c=mockRoleCounts(t.i);
-  return `<div class="mock-panel"><h3>${esc(t.m)}${t.i===mockSpot?" (you)":""}</h3>
-  <div class="total">Best XI proj ${t.best?t.best.total:"—"} · Squad ${t.total} · Spot ${t.i+1}</div>
-  ${mockNeedsHtml(t.i)}<div class="xihead">STARTING XI</div>${xi.map(p=>row(p)).join("")}
-  <div class="xihead">BENCH</div>${bench.map(p=>row(p,true)).join("")}</div>`;}).join("")+"</div>";}
-function mockRenderAll(){mockRenderClock();mockRenderBoard();mockRenderPool();mockRenderSide();mockRenderFinal();}
-$("#mockChips").innerHTML=["ALL",...MOCK_ROLES].map(r=>`<button class="chip${r===mockRole?" on":""}" data-role="${r}">${r}</button>`).join("");
-$$("#mockChips .chip").forEach(b=>b.onclick=()=>{mockRole=b.dataset.role;
- $$("#mockChips .chip").forEach(x=>x.classList.toggle("on",x===b));mockRenderPool();});
-$("#mockSearch").addEventListener("input",mockRenderPool);
-$$(".mock-sidetabs button").forEach(b=>b.onclick=()=>{mockSide=b.dataset.side;mockRenderSide();});
+ return `<div class="room-field" style="margin-top:14px"><span class="lab">Final rosters</span></div>`+teams.map(t=>
+  `<div class="room-qrow"><div class="main"><div class="nm">${esc(t.m)}${t.i===mockSpot?" (you)":""}</div>
+  <div class="meta">Best XI proj ${t.best?t.best.total:"—"} · Squad ${t.total} · Spot ${t.i+1}</div></div></div>`).join("");}
+function mockSideHtml(bare){
+ const drafted=mockDrafted(),curIdx=mockFirstEmpty(),round=mockRound(Math.min(curIdx,129));
+ let body="";
+ if(mockSide==="queue"){
+  const items=mockQueue.filter(n=>!drafted.has(n)).map(n=>mockByName[n]).filter(Boolean);
+  body=`<div class="room-btns" style="margin:0 0 8px;justify-content:space-between"><span class="room-status">AUTO-PICK</span>
+   <button class="room-autoroll" data-mock-autoroll style="margin:0">Auto-pick until my turn</button></div>`
+   +(items.length?items.map((p,i)=>{const why=mockSpot>=0?mockLegal(p,mockSpot,round,curIdx):"Not seated";
+   return `<div class="room-qrow">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${i+1}. ${esc(p.name)}</div>
+   <div class="meta">${p.role} · ${esc(p.team)} · Proj ${p.proj}${why?" · "+esc(why):""}</div></div>
+   <button class="draftbtn" data-qdraft="${esc(p.name)}" ${mockIsUserTurn()&&!why&&!mockPaused?"":"disabled"}>Draft</button></div>`;}).join("")
+   :`<div class="room-empty">No players in your queue<br>Tap ★ in the player pool.<br>Timer auto-pick uses this queue first.</div>`);
+ }else if(mockSide==="chat"){
+  body=`<div class="room-chatpane"><div class="room-chatfeed" id="mockChatFeed">${chatFeedHtml(me&&me.u==="karteek")}</div>
+  <div class="room-chatbar"><input id="mockChatInput" placeholder="Message as ${esc(me?me.u:"")}…" autocomplete="off">
+  <button class="btn small" id="mockChatSend">Send</button></div></div>`;
+ }else{
+  const view=mockTeamView==null?mockSpot:mockTeamView;
+  const roster=mockRoster(view),best=mockBestXI(roster);
+  body=`<div class="room-btns" style="margin:0 0 8px"><select id="mockTeamSel">${mockManagers.map((m,i)=>`<option value="${i}"${i===view?" selected":""}>${esc(m)}${i===mockSpot?" (you)":""}</option>`).join("")}</select>
+  <span class="room-status">${roster.length}/13 · Squad proj ${roster.reduce((a,p)=>a+p.proj,0)}${best?" · Best XI "+best.total:""}</span></div>`
+   +mockNeedsHtml(view)
+   +(roster.length?roster.map(p=>`<div class="room-qrow">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${esc(p.name)}</div>
+    <div class="meta">${p.role} · ${esc(p.team)}</div></div><b>${p.proj}</b></div>`).join("")
+    :`<div class="room-empty">No picks yet</div>`)
+   +mockFinalHtml();
+ }
+ if(bare)return `<div class="room-side">${body}</div>`;
+ return `<div class="room-card room-sidecard"><div class="room-sidetabs">
+ ${[["queue","QUEUE"],["team","TEAM"],["chat","CHAT"]].map(([v,l])=>`<button data-mock-side="${v}" class="${mockSide===v?"on":""}">${l}</button>`).join("")}
+ </div><div class="room-side">${body}</div></div>`;}
+function mockSettingsHtml(){
+ if(!mockSettingsOpen)return "";
+ if(mockMode==="live"&&lmState)return lmSettingsHtml();
+ const secs=+($("#mockTimerSel")?$("#mockTimerSel").value:0);
+ return `<div class="room-settingswrap" id="mockSettingsWrap"><div class="room-settings" role="dialog" aria-modal="true" aria-label="Mock draft settings">
+  <button class="room-setx" id="mockSettingsX" aria-label="Close settings">×</button>
+  <div class="room-setnav"><button class="on">General Settings</button><button data-mock-setnav="roster">Roster Settings</button><button data-mock-setnav="order">Draft Order</button></div>
+  <div class="room-setbody"><h3>Mock Draft Settings</h3><div class="sub">Bots fill the other nine spots · no league sync</div>
+  <div class="room-field"><span class="lab">Draft type</span><div class="room-seg"><div class="on">Snake<small>Default</small></div><div>10<small>Teams</small></div><div>13<small>Rounds</small></div></div></div>
+  <div class="room-field"><label for="mockTimerSel2">Timer per pick</label>
+  <select id="mockTimerSel2">${[0,30,60,90].map(v=>`<option value="${v}"${secs===v?" selected":""}>${v?v+" sec":"Off"}</option>`).join("")}</select></div>
+  <div class="room-field"><span class="lab">Your spot</span><div class="room-seg"><div class="on">Spot ${mockSpot+1}<small>${esc(mockManagers[mockSpot]||"")}</small></div></div></div>
+  <div class="room-btns">
+   <button class="btn ghost small" id="mockUndoBtn" ${mockPicks.some(x=>x.mgr===mockSpot)?"":"disabled"}>Undo my last pick</button>
+   <button class="btn ghost small" id="mockNewBtn">New mock</button>
+   <button class="btn ghost small" id="mockResetBtn">Reset</button>
+  </div>
+  <div class="room-note" style="margin-top:14px">Click any empty slot to assign a player. Right-click or long-press a filled pick to change, undo, or remove it.</div>
+  </div></div></div>`;}
+function mockSheetY(snap){
+ const H=window.innerHeight*0.92;
+ const vis=snap==="full"?H:snap==="min"?64:H*0.58;
+ return Math.max(0,H-vis);}
+function mockApplySheet(animate){
+ const sh=$("#mockSheet");if(!sh)return;
+ sh.classList.toggle("dragging",!animate);
+ sh.style.transform="translateY("+mockSheetY(mockSheetSnap)+"px)";
+ sh.dataset.snap=mockSheetSnap;}
+function mockSetSnap(snap){mockSheetSnap=snap;mockApplySheet(true);}
+function mockSheetPaneHtml(searchVal){
+ if(mockMtab==="queue"){mockSide="queue";return mockSideHtml(true);}
+ if(mockMtab==="team"){mockSide="team";return mockSideHtml(true);}
+ if(mockMtab==="chat"){mockSide="chat";return mockSideHtml(true);}
+ return mockPoolHtml(searchVal);}
+function mockMobileHtml(searchVal){
+ const i=mockFirstEmpty(),round=mockRound(Math.min(i,129)),mi=mockCurrentMgr();
+ const unread=typeof chatUnread==="function"?chatUnread():0;
+ const qn=mockQueue.filter(n=>!mockDrafted().has(n)).length;
+ const tabs=[["players","Players",0],["queue","Queue",qn],["team","Team",0],["chat","Chat",unread]];
+ return `<div class="room-mbanner"><div class="room-mtop">
+  <button class="x" id="mockExitBtn" aria-label="Leave mock draft">${roomIcon("x")}</button>
+  <div class="ttl"><b>${mockFilled()>=130?"Draft complete":mockPaused?"Mock paused":"Mock Draft"}</b>
+  <span>${mockFilled()>=130?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall · "+mockFilled()+" of 130 in"}</span></div>
+  <div class="room-mclock"><div class="big" id="mockClockBigM">—</div><div class="lab" id="mockClockLabM">On the clock</div></div>
+  ${mockPausePill()}
+  <button class="gear" id="mockGearBtn" aria-label="Mock draft settings">${roomIcon("gear")}</button>
+ </div>
+ <div class="room-mstatus">${mockStatusHtml()}</div></div>
+ <div class="room-mboard" id="mockMBoard">${mockBoardHtml()}</div>
+ <div class="room-sheet" id="mockSheet" data-snap="${mockSheetSnap}">
+  <div class="room-sheet-grab" id="mockSheetGrab" role="button" aria-label="Drag to resize panel"><i></i></div>
+  <div class="room-sheet-tabs" id="mockSheetTabs">${tabs.map(([v,l,n])=>`<button data-mock-mtab="${v}" class="${mockMtab===v?"on":""}">${l}${n?`<span class="bdg">${n>99?"99+":n}</span>`:""}</button>`).join("")}</div>
+  <div class="room-sheet-body" id="mockSheetBody">${mockSheetPaneHtml(searchVal)}</div>
+ </div>
+ ${mockSettingsHtml()}`;}
+function mockAutoRoll(){
+ if(mockPaused){mockPaused=false;mockSyncPauseBtn();}
+ let guard=0;
+ const step=()=>{
+  if(!mockStarted||mockPaused||mockFilled()>=130)return;
+  const mi=mockCurrentMgr();
+  if(mi===mockSpot){mockAdvance();return;}
+  const p=mockBotChoice(mi);
+  if(!p)return;
+  mockMakePick(p,mi);
+  if(++guard<140&&mockCurrentMgr()!==mockSpot&&mockFilled()<130)setTimeout(step,60);
+ };
+ step();}
+function bindMock(){
+ bindMockBoardPicks();
+ const on=(sel,fn)=>{$$(sel).forEach(el=>el.onclick=fn);};
+ on("#mockBackBtn",()=>showTab("home"));
+ on("#mockExitBtn",()=>showTab("home"));
+ on("#mockGearBtnD",()=>{mockSettingsOpen=true;mockRenderAll();});
+ on("#mockGearBtn",()=>{mockSettingsOpen=true;mockRenderAll();});
+ on("#mockSettingsX",()=>{mockSettingsOpen=false;mockRenderAll();});
+ on("#lmPauseBtn",async()=>{mockSettingsOpen=false;await lmTogglePause();});
+ on("#lmForceBtn",async()=>{mockSettingsOpen=false;
+  const idx=mockFirstEmpty();if(idx<130)await lmAutoPickSlot(idx,"host-force");});
+ on("#lmUndoBtn",async()=>{mockSettingsOpen=false;await lmUndoLast();});
+ on("#lmResetBtn",async()=>{mockSettingsOpen=false;await lmReset();});
+ on("#lmDeleteBtn2",async()=>{mockSettingsOpen=false;await lmDelete();});
+ on("#lmExitBtn",()=>{mockSettingsOpen=false;lmExit();});
+ const sw=$("#mockSettingsWrap");
+ if(sw)sw.addEventListener("click",e=>{if(e.target===sw){mockSettingsOpen=false;mockRenderAll();}});
+ on("#mockBellBtn",async()=>{roomNotify=!roomNotify;localStorage.setItem("fasakipl-room-notify",roomNotify?"1":"0");
+  if(roomNotify&&"Notification" in window&&Notification.permission==="default"){try{await Notification.requestPermission();}catch(e){}}
+  mockRenderAll();});
+ on("#mockSoundBtn",()=>{roomSound=!roomSound;localStorage.setItem("fasakipl-room-sound",roomSound?"1":"0");if(roomSound)roomBeep();mockRenderAll();});
+ on("#mockThemeBtn",()=>{setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");mockRenderAll();});
+ on("#mockChatBtn",()=>{mockSide="chat";mockMtab="chat";
+  if(mockPane==="full"){mockPane="split";localStorage.setItem("fasakipl-mock-pane",mockPane);}
+  mockRenderAll();});
+ const paneStep=d=>{const order=["collapsed","split","full"];
+  let i=order.indexOf(mockPane)+d;i=Math.max(0,Math.min(2,i));
+  mockPane=order[i];localStorage.setItem("fasakipl-mock-pane",mockPane);mockRenderAll();};
+ on("#mockPaneUp",()=>paneStep(-1));
+ on("#mockPaneDown",()=>paneStep(1));
+ on("[data-mock-pause]",()=>{
+  if(mockMode==="live"){lmTogglePause();return;}
+  mockPaused=!mockPaused;
+  if(mockPaused)clearTimeout(mockBotTimer);
+  mockRenderAll();
+  if(!mockPaused)mockAdvance();});
+ on("#mockAutoRollBtn",()=>mockMode==="live"?lmAutoRoll():mockAutoRoll());
+ on("[data-mock-autoroll]",()=>mockMode==="live"?lmAutoRoll():mockAutoRoll());
+ $$("[data-mock-role]").forEach(b=>b.onclick=()=>{mockRole=b.dataset.mockRole;mockRenderAll();});
+ $$("[data-mock-sort]").forEach(h=>{const go=()=>{const k=h.dataset.mockSort;
+   if(mockSort.key===k)mockSort.dir*=-1;else mockSort={key:k,dir:k==="rank"?1:-1};
+   mockRenderAll();};h.onclick=go;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
+ const search=$("#mockSearch");
+ if(search)search.addEventListener("input",()=>{
+  const q=search.value.toLowerCase();
+  $$("#mockPool [data-mock-row]").forEach(r=>{r.style.display=!q||r.dataset.mockRow.includes(q)?"":"none";});});
+ $$("#mockPool [data-q]").forEach(b=>b.onclick=()=>{const n=b.dataset.q;
+  mockQueue=mockQueue.includes(n)?mockQueue.filter(x=>x!==n):[...mockQueue,n];
+  if(mockMode==="live")lmSaveQueue();
+  mockRenderAll();});
+ $$("#mockPool [data-draft]").forEach(b=>b.onclick=()=>{
+  if(mockMode==="live"){lmMakePick(b.dataset.draft);return;}
+  if(mockIsUserTurn()&&!mockPaused)mockMakePick(mockByName[b.dataset.draft],mockSpot);});
+ $$("[data-qdraft]").forEach(b=>b.onclick=()=>{
+  if(mockMode==="live"){lmMakePick(b.dataset.qdraft);return;}
+  if(mockIsUserTurn()&&!mockPaused)mockMakePick(mockByName[b.dataset.qdraft],mockSpot);});
+ $$("[data-mock-side]").forEach(b=>b.onclick=()=>{mockSide=b.dataset.mockSide;mockRenderAll();});
+ $$("[data-mock-mtab]").forEach(b=>b.onclick=()=>{
+  if(mockSheetDragged)return;
+  const v=b.dataset.mockMtab;
+  if(v===mockMtab&&mockIsMobile()){mockSetSnap(mockSheetSnap==="full"?"half":"full");return;}
+  mockMtab=v;
+  if(["queue","team","chat"].includes(mockMtab))mockSide=mockMtab;
+  if(mockSheetSnap==="min")mockSheetSnap="half";
+  mockRenderAll();});
+ const ts=$("#mockTeamSel");if(ts)ts.onchange=()=>{mockTeamView=+ts.value;mockRenderAll();};
+ const cs=$("#mockChatSend"),ci=$("#mockChatInput");
+ if(cs&&ci){cs.onclick=()=>sendChat(ci);
+  ci.addEventListener("keydown",e=>{if(e.key==="Enter")sendChat(ci);});
+  ci.addEventListener("focus",()=>{if(mockIsMobile())mockSetSnap("full");});}
+ if(mockSide==="chat"&&typeof markChatSeen==="function")markChatSeen();
+ const t2=$("#mockTimerSel2");
+ if(t2)t2.onchange=()=>{const t=$("#mockTimerSel");if(t)t.value=t2.value;
+  if(mockIsUserTurn())mockStartTimer();mockRenderAll();};
+ on("#mockUndoBtn",()=>{clearTimeout(mockBotTimer);clearInterval(mockTimer);
+  const mine=mockPicks.filter(x=>x.mgr===mockSpot);
+  if(mine.length){const cut=Math.max(...mine.map(x=>x.pick-1));
+   mockPicks=mockPicks.filter(x=>x.pick-1<cut);}
+  mockPaused=false;mockSettingsOpen=false;mockRenderAll();mockAdvance();});
+ on("#mockResetBtn",()=>{mockSettingsOpen=false;mockReset();});
+ on("#mockNewBtn",()=>{mockSettingsOpen=false;mockReset();});
+ bindMockSheet();}
+function bindMockSheet(){
+ const sh=$("#mockSheet");if(!sh)return;
+ mockApplySheet(false);
+ let drag=null;
+ const startDrag=(y,x)=>{drag={y0:y,x0:x,base:mockSheetY(mockSheetSnap),cur:mockSheetY(mockSheetSnap),t0:Date.now(),moved:false};
+  sh.classList.add("dragging");};
+ const moveDrag=y=>{if(!drag)return;const dy=y-drag.y0;
+  if(Math.abs(dy)>6)drag.moved=true;
+  const H=window.innerHeight*0.92;
+  drag.cur=Math.min(H-64,Math.max(0,drag.base+dy));
+  sh.style.transform="translateY("+drag.cur+"px)";};
+ const endDrag=()=>{if(!drag)return;
+  const dt=Math.max(1,Date.now()-drag.t0),vel=(drag.cur-drag.base)/dt;
+  const wasMoved=drag.moved,cur=drag.cur;drag=null;
+  mockSheetDragged=wasMoved;
+  if(wasMoved)setTimeout(()=>mockSheetDragged=false,350);
+  const proj=cur+vel*160;let best="half",bd=1e9;
+  ["full","half","min"].forEach(sn=>{const d=Math.abs(mockSheetY(sn)-proj);if(d<bd){bd=d;best=sn;}});
+  mockSetSnap(best);};
+ [$("#mockSheetGrab"),$("#mockSheetTabs")].forEach(el=>{
+  if(!el)return;
+  el.addEventListener("pointerdown",e=>{startDrag(e.clientY,e.clientX);
+   if(el.setPointerCapture&&e.pointerId!==undefined)el.setPointerCapture(e.pointerId);});
+  el.addEventListener("pointermove",e=>{if(drag)moveDrag(e.clientY);});
+  el.addEventListener("pointerup",endDrag);
+  el.addEventListener("pointercancel",endDrag);});
+ const grab=$("#mockSheetGrab");
+ if(grab)grab.onclick=()=>{if(mockSheetDragged)return;
+  mockSetSnap(mockSheetSnap==="min"?"half":mockSheetSnap==="half"?"full":"min");};}
+function mockRenderAll(){
+ const body=$("#mockBody");if(!body||!mockStarted)return;
+ const searchEl=$("#mockSearch"),searchVal=searchEl?searchEl.value:"",searchFocus=document.activeElement===searchEl;
+ const bw0=$("#mockMBoard")||$("#mockBoardWrap");
+ if(bw0)mockScrollMem.board={l:bw0.scrollLeft,t:bw0.scrollTop};
+ const sb0=$("#mockSheetBody");if(sb0)mockScrollMem["sheet:"+mockMtab]=sb0.scrollTop;
+ const pw0=$("#mockBody .room-tablewrap");if(pw0)mockScrollMem.pool=pw0.scrollTop;
+ const sd0=$("#mockBody .room-side");if(sd0)mockScrollMem.side=sd0.scrollTop;
+ const mobile=mockIsMobile()&&currentTab==="mock";
+ const desktop=!mockIsMobile()&&currentTab==="mock";
+ document.body.classList.toggle("mock-immersive",mobile);
+ document.body.classList.toggle("mock-desktop",desktop);
+ const tab=$("#tab-mock");if(tab)tab.classList.add("mock-live");
+ if(mobile){body.innerHTML=mockMobileHtml(searchVal);}
+ else body.innerHTML=mockBannerHtml()+`
+  <div class="room-dstatus">${mockStatusHtml()}</div>
+  <div class="room-dmain" data-pane="${mockPane}">
+   <div class="room-boardpane">${mockBoardHtml()}
+    <div class="room-pane-arrows">
+     <button id="mockPaneUp" aria-label="Raise player pane" title="Raise player pane" ${mockPane==="collapsed"?"disabled":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+     <button id="mockPaneDown" aria-label="Expand board" title="Expand board" ${mockPane==="full"?"disabled":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+    </div></div>
+   <div class="room-lower">${mockPoolHtml(searchVal)}${mockSideHtml(false)}</div>
+  </div>`+mockSettingsHtml();
+ mockRenderClock();bindMock();
+ const sb=$("#mockSheetBody");
+ if(sb&&mockScrollMem["sheet:"+mockMtab]!=null&&mockMtab!=="chat")sb.scrollTop=mockScrollMem["sheet:"+mockMtab];
+ if(sb&&mockMtab==="chat")sb.scrollTop=sb.scrollHeight;
+ const pw=$("#mockBody .room-tablewrap");if(pw&&mockScrollMem.pool!=null)pw.scrollTop=mockScrollMem.pool;
+ const sd=$("#mockBody .room-side");
+ if(sd&&mockScrollMem.side!=null&&mockSide!=="chat")sd.scrollTop=mockScrollMem.side;
+ if(sd&&mockSide==="chat")sd.scrollTop=sd.scrollHeight;
+ const bw=$("#mockMBoard")||$("#mockBoardWrap");
+ if(bw){
+  const filled=mockFilled(),changed=filled!==mockScrollMem.lastFilled;
+  mockScrollMem.lastFilled=filled;
+  if(mockScrollMem.board&&!changed){bw.scrollLeft=mockScrollMem.board.l;bw.scrollTop=mockScrollMem.board.t;}
+  else{const idx=Math.min(mockFirstEmpty(),129),seat=mockMgrAtPick(idx);
+   const inner=bw.querySelector(".room-board");
+   const w=inner?inner.scrollWidth:bw.scrollWidth;
+   bw.scrollLeft=Math.max(0,seat*(w/10)-bw.clientWidth/2+(w/20));
+   bw.scrollTop=Math.max(0,Math.floor(idx/10)*58-bw.clientHeight/2+40);}}
+ if(searchVal){const s=$("#mockSearch");
+  if(s){const q=searchVal.toLowerCase();
+   $$("#mockPool [data-mock-row]").forEach(r=>{r.style.display=r.dataset.mockRow.includes(q)?"":"none";});
+   if(searchFocus){s.focus({preventScroll:true});s.setSelectionRange(s.value.length,s.value.length);}}}}
 $("#mockStartBtn").onclick=mockStart;
-$("#mockResetBtn").onclick=mockReset;
-$("#mockPauseBtn").onclick=()=>{mockPaused=!mockPaused;$("#mockPauseBtn").textContent=mockPaused?"Resume":"Pause";
- if(mockPaused){clearTimeout(mockBotTimer);}else{mockAdvance();}mockRenderAll();};
-$("#mockUndoBtn").onclick=()=>{clearTimeout(mockBotTimer);clearInterval(mockTimer);
- while(mockPicks.length&&mockPicks[mockPicks.length-1].mgr!==mockSpot)mockPicks.pop();
- if(mockPicks.length)mockPicks.pop();mockPaused=false;$("#mockPauseBtn").textContent="Pause";
- mockRenderAll();mockAdvance();};
-$("#mockTimerSel").onchange=()=>{if(mockIsUserTurn())mockStartTimer();mockRenderClock();};
+$("#mockTimerSel").onchange=()=>{if(mockStarted&&mockIsUserTurn())mockStartTimer();mockRenderClock();};
+window.addEventListener("resize",()=>{if(mockStarted&&currentTab==="mock")mockRenderAll();});
 mockRenderSpots();
 
 
@@ -3200,7 +3488,7 @@ function renderChat(){
  const _html=chatFeedHtml(isComm);
  feed.innerHTML=_html;
  const _df=$("#chatDockFeed");if(_df){const _near=_df.scrollHeight-_df.scrollTop-_df.clientHeight<90;_df.innerHTML=_html;if(_near||chatDockOpen)_df.scrollTop=_df.scrollHeight;}
- const _rf=$("#roomChatFeed");if(_rf){const _rb=_rf.closest(".room-sheet-body");const _near=!_rb||_rb.scrollHeight-_rb.scrollTop-_rb.clientHeight<140;_rf.innerHTML=_html;if(_near&&_rb)_rb.scrollTop=_rb.scrollHeight;}
+ const _rf=$("#roomChatFeed")||$("#mockChatFeed");if(_rf){const _rb=_rf.closest(".room-sheet-body");const _near=!_rb||_rb.scrollHeight-_rb.scrollTop-_rb.clientHeight<140;_rf.innerHTML=_html;if(_near&&_rb)_rb.scrollTop=_rb.scrollHeight;}
  document.querySelectorAll("#chatFeed [data-del],#chatDockFeed [data-del],#roomChatFeed [data-del]").forEach(b=>b.onclick=()=>deleteChat(b.dataset.del));
  updateChatDock();
  const inp=$("#chatInput"),send=$("#chatSend"),cl=$("#chatLoginBtn");
@@ -3286,31 +3574,42 @@ const roomIsComm=()=>!!(me&&me.u==="karteek");
 const roomMgrs=()=>DATA.members.map(m=>m.u);
 function roomSeatAt(i){const r=Math.floor(i/10),c=i%10;return r%2===0?c:9-c;}
 function roomRoundOf(i){return Math.floor(i/10)+1;}
-function roomOnClock(st){st=st||roomState;if(!st||!st.order||st.picks.length>=130)return null;return st.order[roomSeatAt(st.picks.length)];}
-function roomRoster(st,mgr){return st.picks.filter(x=>x.mgr===mgr).map(x=>mockByName[x.name]).filter(Boolean);}
+function roomSlotOf(x,i){return x&&x.pick?x.pick-1:i;}
+function roomPickAt(st,idx){if(!st||!st.picks)return null;return st.picks.find((x,i)=>roomSlotOf(x,i)===idx)||null;}
+function roomFilled(st){return st&&st.picks?st.picks.length:0;}
+function roomFirstEmpty(st){if(!st)return 130;for(let i=0;i<130;i++)if(!roomPickAt(st,i))return i;return 130;}
+function roomNormPicks(st){if(!st||!Array.isArray(st.picks))return st;
+ st.picks.forEach((x,i)=>{if(!x.pick)x.pick=i+1;x.round=roomRoundOf(x.pick-1);
+  if(st.order&&st.order[roomSeatAt(x.pick-1)])x.mgr=st.order[roomSeatAt(x.pick-1)];});
+ st.picks.sort((a,b)=>a.pick-b.pick);return st;}
+function roomOnClock(st){st=st||roomState;if(!st||!st.order)return null;const i=roomFirstEmpty(st);return i>=130?null:st.order[roomSeatAt(i)];}
+function roomRoster(st,mgr){return st.picks.filter(x=>x.mgr===mgr).slice().sort((a,b)=>(a.pick||0)-(b.pick||0)).map(x=>mockByName[x.name]).filter(Boolean);}
 function roomCounts(st,mgr){const c={WK:0,BAT:0,AR:0,BOWL:0};roomRoster(st,mgr).forEach(p=>c[p.role]++);return c;}
 function roomFirst4(st,mgr){return st.picks.filter(x=>x.mgr===mgr&&x.round<=4).map(x=>mockByName[x.name]).filter(Boolean).map(p=>p.role);}
-function roomLegal(st,p,mgr,round){
+function roomLegal(st,p,mgr,round,slotIdx){
  if(st.picks.some(x=>x.name===p.name))return "Drafted";
  const counts=roomCounts(st,mgr),caps={WK:2,BAT:6,AR:4,BOWL:6};
  if(counts[p.role]>=caps[p.role])return p.role+" cap reached";
  if(st.first4!==false&&round<=4&&roomFirst4(st,mgr).includes(p.role))return "Role taken in first 4";
- const picksLeft=13-roomRoster(st,mgr).length;
  const after={...counts};after[p.role]++;
  const mins={WK:1,BAT:2,AR:1,BOWL:2};let need=0;
  MOCK_ROLES.forEach(r=>need+=Math.max(0,mins[r]-after[r]));
- if(need>picksLeft-1)return "Must fill XI minimums";
- if(st.first4!==false&&round<=4){const taken=new Set([...roomFirst4(st,mgr),p.role]);if(4-taken.size>4-round)return "Must complete first 4";}
+ let emptyMine=0,emptyFirst4=0;
+ for(let i=0;i<130;i++){if(i===slotIdx||roomPickAt(st,i))continue;
+  if(st.order&&st.order[roomSeatAt(i)]===mgr){emptyMine++;if(i<40)emptyFirst4++;}}
+ if(need>emptyMine)return "Must fill XI minimums";
+ if(st.first4!==false){const taken=new Set(roomFirst4(st,mgr));if(round<=4)taken.add(p.role);
+  if(4-taken.size>emptyFirst4)return "Must complete first 4";}
  return "";}
-function roomBestLegal(st,mgr,round,queue){
- const q=(queue||[]).map(n=>mockByName[n]).find(p=>p&&!roomLegal(st,p,mgr,round));
- return q||mockPool.find(p=>!roomLegal(st,p,mgr,round))||null;}
+function roomBestLegal(st,mgr,round,queue,slotIdx){
+ const q=(queue||[]).map(n=>mockByName[n]).find(p=>p&&!roomLegal(st,p,mgr,round,slotIdx));
+ return q||mockPool.find(p=>!roomLegal(st,p,mgr,round,slotIdx))||null;}
 function roomNextIdxFor(mgr){if(!roomState||!roomState.order)return -1;
- for(let i=roomState.picks.length;i<130;i++)if(roomState.order[roomSeatAt(i)]===mgr)return i;return -1;}
+ for(let i=0;i<130;i++)if(!roomPickAt(roomState,i)&&roomState.order[roomSeatAt(i)]===mgr)return i;return -1;}
 async function roomFetchRaw(){
  try{const r=await fetch(API+"/draft/state",{cache:"no-store"});
   if(r.status===404)return null;if(!r.ok)throw new Error(r.status);
-  const d=await r.json();return d&&d.status&&d.status!=="none"?d:null;
+  const d=await r.json();return d&&d.status&&d.status!=="none"?roomNormPicks(d):null;
  }catch(e){return undefined;}}
 async function fetchRoom(){
  if(!me)return;
@@ -3350,10 +3649,15 @@ async function writeRoom(mutator){
  finally{roomBusy=false;}}
 function roomAudit(st,action){st.audit=(st.audit||[]).slice(-49);st.audit.push({action,by:me.u,ts:new Date().toISOString()});}
 function roomSetDeadline(st){st.deadline=st.timerSec?Date.now()+st.timerSec*1000:null;st.pausedLeft=null;}
-function roomAppendPick(st,p,mgr,source){
- st.picks.push({name:p.name,mgr,round:roomRoundOf(st.picks.length),pick:st.picks.length+1,source,ts:new Date().toISOString()});
- if(st.picks.length>=130){st.status="complete";st.deadline=null;}
- else if(st.status==="live")roomSetDeadline(st);}
+function roomAppendPick(st,p,mgr,source,slotIdx){
+ const idx=slotIdx==null?roomFirstEmpty(st):slotIdx;
+ const wasFirst=idx===roomFirstEmpty(st);
+ if(idx>=130||roomPickAt(st,idx))return false;
+ st.picks.push({name:p.name,mgr,round:roomRoundOf(idx),pick:idx+1,source,ts:new Date().toISOString()});
+ st.picks.sort((a,b)=>a.pick-b.pick);
+ if(roomFilled(st)>=130){st.status="complete";st.deadline=null;}
+ else if(st.status==="live"&&wasFirst)roomSetDeadline(st);
+ return true;}
 async function roomSaveQueue(){
  try{localStorage.setItem("fasakipl-room-queue",JSON.stringify(roomQueue));}catch(e){}
  if(!me)return;
@@ -3389,7 +3693,7 @@ function roomPickAlert(st){const mine=me&&roomOnClock(st)===me.u;if(roomSound)ro
 async function roomMaybeAuto(){
  const st=roomState;
  if(!st||st.status!=="live"||st.autoExpiry===false||!st.deadline||Date.now()<st.deadline||roomAutoBusy||!me)return;
- const key=st.picks.length+":"+st.deadline;
+ const key=roomFirstEmpty(st)+":"+st.deadline;
  if(key===roomAutoKey)return;roomAutoKey=key;roomAutoBusy=true;
  try{
   const mgr=roomOnClock(st);if(!mgr)return;
@@ -3398,10 +3702,10 @@ async function roomMaybeAuto(){
    if(r.ok){const d=await r.json();if(d&&Array.isArray(d.queue))queue=d.queue;}}catch(e){}
   await writeRoom(latest=>{
    if(!latest||latest.status!=="live")return{error:"Draft is not live."};
-   if(latest.picks.length!==st.picks.length)return{error:"Pick already made."};
+   if(roomFirstEmpty(latest)!==roomFirstEmpty(st))return{error:"Pick already made."};
    if(!latest.deadline||Date.now()<latest.deadline)return{error:"Clock still running."};
-   const m2=roomOnClock(latest),round=roomRoundOf(latest.picks.length);
-   const p=roomBestLegal(latest,m2,round,queue);
+   const slot=roomFirstEmpty(latest),m2=roomOnClock(latest),round=roomRoundOf(slot);
+   const p=roomBestLegal(latest,m2,round,queue,slot);
    if(!p)return{error:"No legal player available."};
    roomAppendPick(latest,p,m2,queue.includes(p.name)?"queue":"auto");
    roomAudit(latest,"auto-pick "+p.name+" for "+m2);return true;});
@@ -3565,13 +3869,15 @@ let roomPickMenuIdx=null,roomChangeIdx=null,roomLongTimer=null;
 function roomPickLabel(idx){return roomRoundOf(idx)+"."+((idx%10)+1);}
 function hideRoomPickMenu(){const m=$("#roomPickMenu");if(m){m.classList.remove("on");m.setAttribute("aria-hidden","true");}roomPickMenuIdx=null;}
 function showRoomPickMenu(idx,x,y){
- if(!roomIsComm()||!roomState||!roomState.picks[idx])return;
- const pick=roomState.picks[idx],p=mockByName[pick.name],isLast=idx===roomState.picks.length-1;
+ if(!roomIsComm()||!roomState||!roomPickAt(roomState,idx))return;
+ const pick=roomPickAt(roomState,idx),p=mockByName[pick.name];
+ const maxSlot=Math.max(...roomState.picks.map((z,i)=>roomSlotOf(z,i)));
+ const isLast=idx===maxSlot,undoN=roomState.picks.filter((z,i)=>roomSlotOf(z,i)>=idx).length;
  roomPickMenuIdx=idx;
  const m=$("#roomPickMenu");
  m.innerHTML=`<div class="hd"><b>${esc(pick.name)}</b><span>Pick ${roomPickLabel(idx)} · ${esc(pick.mgr)}${p?" · "+p.role+" · "+esc(p.team):""}</span></div>
  <button data-pick-act="change" role="menuitem">Change pick</button>
- <button data-pick-act="undo" role="menuitem" class="danger">Undo from here<small>${roomState.picks.length-idx} pick${roomState.picks.length-idx===1?"":"s"}</small></button>
+ <button data-pick-act="undo" role="menuitem" class="danger">Undo from here<small>${undoN} pick${undoN===1?"":"s"}</small></button>
  <button data-pick-act="remove" role="menuitem" class="danger" ${isLast?"":"disabled"}>Remove pick${isLast?"":"<small>last pick only</small>"}</button>
  <button data-pick-act="stats" role="menuitem">View player stats</button>
  <button data-pick-act="roster" role="menuitem">View manager roster<small>${esc(pick.mgr)}</small></button>`;
@@ -3582,60 +3888,151 @@ function showRoomPickMenu(idx,x,y){
  $$("#roomPickMenu [data-pick-act]").forEach(b=>b.onclick=()=>roomPickAction(b.dataset.pickAct,idx));
  const first=m.querySelector("button:not(:disabled)");if(first)first.focus({preventScroll:true});}
 function roomReplacementWhy(st,idx,p){
- const pick=st.picks[idx];if(!pick)return "Pick no longer exists";
+ const pick=roomPickAt(st,idx);if(!pick)return "Pick no longer exists";
  if(p.name===pick.name)return "Same player";
- const hypo={...st,picks:st.picks.filter((_,i)=>i!==idx)};
- return roomLegal(hypo,p,pick.mgr,pick.round||roomRoundOf(idx));}
-function closeRoomChange(){const w=$("#roomChangeWrap");w.classList.remove("on");w.setAttribute("aria-hidden","true");roomChangeIdx=null;}
+ const hypo={...st,picks:st.picks.filter((x,i)=>roomSlotOf(x,i)!==idx)};
+ return roomLegal(hypo,p,pick.mgr,pick.round||roomRoundOf(idx),idx);}
+let pickModalCtx=null;
+function mockHoldBots(){if(mockStarted&&mockModalWasPaused===null){mockModalWasPaused=mockPaused;
+ if(!mockPaused){mockPaused=true;clearTimeout(mockBotTimer);mockSyncPauseBtn();}}}
+function mockReleaseBots(){if(mockModalWasPaused===null)return;
+ const was=mockModalWasPaused;mockModalWasPaused=null;
+ if(mockStarted&&!was){mockPaused=false;mockSyncPauseBtn();mockAdvance();}}
+function closeRoomChange(){const w=$("#roomChangeWrap");w.classList.remove("on");w.setAttribute("aria-hidden","true");
+ roomChangeIdx=null;const ctx=pickModalCtx;pickModalCtx=null;
+ if(ctx&&(ctx.kind.startsWith("mock")||ctx.kind.startsWith("lm")))mockReleaseBots();
+ if(window.__lmHeld){window.__lmHeld=false;
+  setTimeout(()=>{if(typeof lmTogglePause==="function"&&lmState&&lmState.status==="paused")lmTogglePause();},80);}}
+function pickModalRows(){
+ const ctx=pickModalCtx;if(!ctx)return null;
+ const q=($("#roomChangeSearch").value||"").toLowerCase();
+ let drafted,whyFn;
+ if(ctx.kind.startsWith("room")){
+  if(!roomState)return null;
+  drafted=new Set(roomState.picks.map(x=>x.name));
+  if(ctx.kind==="room-change")drafted.delete(roomPickAt(roomState,ctx.idx)?.name);
+  whyFn=p=>ctx.kind==="room-change"?roomReplacementWhy(roomState,ctx.idx,p)
+   :roomLegal(roomState,p,roomState.order[roomSeatAt(ctx.idx)],roomRoundOf(ctx.idx),ctx.idx);
+ }else{
+  drafted=mockDrafted();
+  if(ctx.kind==="mock-change"||ctx.kind==="lm-change")drafted.delete(mockPickAt(ctx.idx)?.name);
+  whyFn=p=>(ctx.kind==="mock-change"||ctx.kind==="lm-change")?mockReplacementWhy(ctx.idx,p)
+   :mockLegal(p,mockMgrAtPick(ctx.idx),mockRound(ctx.idx),ctx.idx);
+ }
+ return mockPool.filter(p=>!drafted.has(p.name)&&(!q||p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q)||p.role.toLowerCase()===q))
+  .slice(0,80).map(p=>({p,why:whyFn(p)}));}
 function renderRoomChangeList(){
- const idx=roomChangeIdx,st=roomState;if(idx==null||!st||!st.picks[idx])return;
- const pick=st.picks[idx],q=($("#roomChangeSearch").value||"").toLowerCase();
- const drafted=new Set(st.picks.map(x=>x.name));
- const rows=mockPool.filter(p=>!drafted.has(p.name)&&(!q||p.name.toLowerCase().includes(q)||p.team.toLowerCase().includes(q)||p.role.toLowerCase()===q)).slice(0,80);
- $("#roomChangeList").innerHTML=rows.length?rows.map(p=>{const why=roomReplacementWhy(st,idx,p);
-  return `<button class="ch-row" data-change-to="${esc(p.name)}" ${why?"disabled":""}>${avatarHtml(p.name,p.team,"ava")}
+ const rows=pickModalRows();if(!rows)return;
+ $("#roomChangeList").innerHTML=rows.length?rows.map(({p,why})=>
+  `<button class="ch-row" data-change-to="${esc(p.name)}" ${why?"disabled":""}>${avatarHtml(p.name,p.team,"ava")}
   <span class="main"><span class="nm">${esc(p.name)}</span><div class="meta">${p.role} · ${esc(p.team)} · Rank ${p.rank}${why?" · "+esc(why):""}</div></span>
-  <span class="proj">${p.proj}</span></button>`;}).join("")
+  <span class="proj">${p.proj}</span></button>`).join("")
   :`<div class="ch-empty">No undrafted players match.</div>`;
- $$("#roomChangeList [data-change-to]").forEach(b=>b.onclick=()=>roomChangePick(idx,b.dataset.changeTo));}
-function openRoomChange(idx){
- if(!roomIsComm()||!roomState||!roomState.picks[idx])return;
- const pick=roomState.picks[idx];roomChangeIdx=idx;
- $("#roomChangeTitle").textContent="Change pick "+roomPickLabel(idx);
- $("#roomChangeSub").textContent=pick.mgr+" · replacing "+pick.name+" · old player returns to pool";
- $("#roomChangeSearch").value="";
+ $$("#roomChangeList [data-change-to]").forEach(b=>b.onclick=()=>pickModalChoose(b.dataset.changeTo));}
+function openPickModal(ctx,title,sub,placeholder){
+ pickModalCtx=ctx;roomChangeIdx=ctx.idx;
+ $("#roomChangeTitle").textContent=title;
+ $("#roomChangeSub").textContent=sub;
+ const inp=$("#roomChangeSearch");inp.value="";inp.placeholder=placeholder;
  const w=$("#roomChangeWrap");w.classList.add("on");w.setAttribute("aria-hidden","false");
  renderRoomChangeList();
- setTimeout(()=>$("#roomChangeSearch").focus({preventScroll:true}),30);}
+ setTimeout(()=>inp.focus({preventScroll:true}),30);}
+function openRoomChange(idx){
+ if(!roomIsComm()||!roomState||!roomPickAt(roomState,idx))return;
+ const pick=roomPickAt(roomState,idx);
+ openPickModal({kind:"room-change",idx},"Change pick "+roomPickLabel(idx),
+  pick.mgr+" · replacing "+pick.name+" · old player returns to pool","Search replacement player…");}
+function openRoomAssign(idx){
+ if(!roomIsComm()||!roomState||roomPickAt(roomState,idx))return;
+ const mgr=roomState.order[roomSeatAt(idx)];if(!mgr)return;
+ openPickModal({kind:"room-assign",idx},"Assign pick "+roomPickLabel(idx),
+  mgr+" · choose a player for this empty slot","Search player to assign…");}
+function mockReplacementWhy(idx,p){
+ const pick=mockPickAt(idx);if(!pick)return "Pick no longer exists";
+ if(p.name===pick.name)return "Same player";
+ const saved=mockPicks;
+ mockPicks=mockPicks.filter(x=>x.pick-1!==idx);
+ const why=mockLegal(p,pick.mgr,pick.round||mockRound(idx),idx);
+ mockPicks=saved;return why;}
+function openMockChange(idx){
+ const pick=mockPickAt(idx);if(!pick)return;
+ mockHoldBots();
+ openPickModal({kind:"mock-change",idx},"Change pick "+roomPickLabel(idx),
+  mockManagers[pick.mgr]+" · replacing "+pick.name+" · old player returns to pool","Search replacement player…");}
+function openMockAssign(idx){
+ if(!mockStarted||mockPickAt(idx))return;
+ mockHoldBots();
+ openPickModal({kind:"mock-assign",idx},"Assign pick "+roomPickLabel(idx),
+  mockManagers[mockMgrAtPick(idx)]+" · choose a player for this empty slot","Search player to assign…");}
+function pickModalChoose(newName){
+ const ctx=pickModalCtx;if(!ctx)return;
+ if(ctx.kind==="room-change")roomChangePick(ctx.idx,newName);
+ else if(ctx.kind==="room-assign")roomAssignPick(ctx.idx,newName);
+ else if(ctx.kind==="mock-change")mockChangePick(ctx.idx,newName);
+ else if(ctx.kind==="mock-assign")mockAssignPick(ctx.idx,newName);
+ else if(ctx.kind==="lm-change")lmChangePick(ctx.idx,newName);
+ else if(ctx.kind==="lm-assign")lmAssignPick(ctx.idx,newName);}
+async function roomAssignPick(idx,newName){
+ const st0=roomState;if(!st0||roomPickAt(st0,idx))return;
+ const mgr=st0.order[roomSeatAt(idx)],p=mockByName[newName];if(!mgr||!p)return;
+ const why0=roomLegal(st0,p,mgr,roomRoundOf(idx),idx);
+ if(why0){roomSyncMsg=why0;renderRoom();return;}
+ if(!confirm("Assign pick "+roomPickLabel(idx)+" to "+newName+" for "+mgr+"?"))return;
+ const ok=await writeRoom(st=>{
+  if(!st||roomPickAt(st,idx))return{error:"Slot filled. Board refreshed."};
+  if(st.order[roomSeatAt(idx)]!==mgr)return{error:"Board changed. Review and try again."};
+  const why=roomLegal(st,p,mgr,roomRoundOf(idx),idx);if(why)return{error:why};
+  if(!roomAppendPick(st,p,mgr,"commissioner-assign",idx))return{error:"Slot filled. Board refreshed."};
+  roomAudit(st,"assigned pick "+roomPickLabel(idx)+" "+newName+" ("+mgr+")");return true;});
+ if(ok){closeRoomChange();roomQueue=roomQueue.filter(n=>n!==newName);roomSaveQueue();}}
+function mockAssignPick(idx,newName){
+ const p=mockByName[newName];if(!p||mockPickAt(idx))return;
+ const mi=mockMgrAtPick(idx),why=mockLegal(p,mi,mockRound(idx),idx);
+ if(why)return;
+ if(!confirm("Assign pick "+roomPickLabel(idx)+" to "+newName+" for "+mockManagers[mi]+"?"))return;
+ closeRoomChange();
+ mockMakePick(p,mi,idx);}
+function mockChangePick(idx,newName){
+ const pick=mockPickAt(idx),p=mockByName[newName];if(!pick||!p)return;
+ if(mockReplacementWhy(idx,p))return;
+ if(!confirm("Change pick "+roomPickLabel(idx)+" from "+pick.name+" to "+newName+" for "+mockManagers[pick.mgr]+"?"))return;
+ pick.name=newName;
+ mockQueue=mockQueue.filter(n=>n!==newName);
+ closeRoomChange();mockRenderAll();mockAdvance();}
 async function roomChangePick(idx,newName){
- const st0=roomState,pick0=st0&&st0.picks[idx];if(!pick0)return;
+ const st0=roomState,pick0=st0&&roomPickAt(st0,idx);if(!pick0)return;
  const p=mockByName[newName];if(!p)return;
  const why0=roomReplacementWhy(st0,idx,p);if(why0){roomSyncMsg=why0;renderRoom();return;}
  if(!confirm("Change pick "+roomPickLabel(idx)+" from "+pick0.name+" to "+newName+" for "+pick0.mgr+"?"))return;
  const oldName=pick0.name,mgr=pick0.mgr;
  const ok=await writeRoom(st=>{
-  if(!st||!st.picks[idx]||st.picks[idx].name!==oldName||st.picks[idx].mgr!==mgr)return{error:"Board changed. Review and try again."};
+  const cur=st&&roomPickAt(st,idx);
+  if(!cur||cur.name!==oldName||cur.mgr!==mgr)return{error:"Board changed. Review and try again."};
   const why=roomReplacementWhy(st,idx,p);if(why)return{error:why};
-  st.picks[idx]={...st.picks[idx],name:newName,source:"commissioner-change",ts:new Date().toISOString()};
+  const at=st.picks.indexOf(cur);
+  st.picks[at]={...cur,name:newName,source:"commissioner-change",ts:new Date().toISOString()};
   roomAudit(st,"changed pick "+roomPickLabel(idx)+" "+oldName+" to "+newName+" ("+mgr+")");return true;});
  if(ok){closeRoomChange();roomQueue=roomQueue.filter(n=>n!==newName);roomSaveQueue();}}
 async function roomTruncatePicks(idx,mode){
- const st0=roomState,pick0=st0&&st0.picks[idx];if(!pick0)return;
- if(mode==="remove"&&idx!==st0.picks.length-1){roomSyncMsg="Remove pick is last pick only. Use Undo from here.";renderRoom();return;}
- const n=st0.picks.length-idx;
+ const st0=roomState,pick0=st0&&roomPickAt(st0,idx);if(!pick0)return;
+ const maxSlot=Math.max(...st0.picks.map((x,i)=>roomSlotOf(x,i)));
+ if(mode==="remove"&&idx!==maxSlot){roomSyncMsg="Remove pick is last pick only. Use Undo from here.";renderRoom();return;}
+ const n=st0.picks.filter((x,i)=>roomSlotOf(x,i)>=idx).length;
  const msg=mode==="remove"
-  ?"Remove last pick "+roomPickLabel(idx)+" ("+pick0.name+", "+pick0.mgr+")? Clock returns to this slot and draft pauses."
-  :"Undo from pick "+roomPickLabel(idx)+"? This removes "+n+" pick"+(n===1?"":"s")+" ("+pick0.name+" onward), clock returns here and draft pauses.";
+  ?"Remove last pick "+roomPickLabel(idx)+" ("+pick0.name+", "+pick0.mgr+")? Clock returns to the first empty slot and draft pauses."
+  :"Undo from pick "+roomPickLabel(idx)+"? This removes "+n+" pick"+(n===1?"":"s")+" ("+pick0.name+" onward), clock returns to the first empty slot and draft pauses.";
  if(!confirm(msg))return;
  const expectLen=st0.picks.length,expectName=pick0.name;
  await writeRoom(st=>{
-  if(!st||st.picks.length!==expectLen||!st.picks[idx]||st.picks[idx].name!==expectName)return{error:"Board changed. Review and try again."};
-  if(mode==="remove"&&idx!==st.picks.length-1)return{error:"Remove pick is last pick only."};
-  const removed=st.picks.splice(idx);
+  const cur=st&&roomPickAt(st,idx);
+  if(!st||st.picks.length!==expectLen||!cur||cur.name!==expectName)return{error:"Board changed. Review and try again."};
+  if(mode==="remove"&&idx!==Math.max(...st.picks.map((x,i)=>roomSlotOf(x,i))))return{error:"Remove pick is last pick only."};
+  const removed=st.picks.filter((x,i)=>roomSlotOf(x,i)>=idx);
+  st.picks=st.picks.filter((x,i)=>roomSlotOf(x,i)<idx);
   st.status="paused";st.deadline=null;st.pausedLeft=st.timerSec?st.timerSec*1000:null;
   roomAudit(st,(mode==="remove"?"removed pick ":"undo from pick ")+roomPickLabel(idx)+" ("+removed.map(x=>x.name).join(", ")+")");return true;});}
 function roomPickAction(act,idx){
- const pick=roomState&&roomState.picks[idx];hideRoomPickMenu();if(!pick)return;
+ const pick=roomState&&roomPickAt(roomState,idx);hideRoomPickMenu();if(!pick)return;
  if(act==="change")openRoomChange(idx);
  else if(act==="undo")roomTruncatePicks(idx,"undo");
  else if(act==="remove")roomTruncatePicks(idx,"remove");
@@ -3647,6 +4044,16 @@ function roomPickAction(act,idx){
   renderRoom();}}
 function bindRoomBoardPicks(){
  bindBoardPickClicks("[data-room-pick]",el=>openBoardPlayer(el.dataset.roomPickName));
+ bindBoardPickClicks("[data-room-empty]",el=>openRoomAssign(+el.dataset.roomEmpty));
+ $$("[data-room-empty]").forEach(el=>{
+  const idx=+el.dataset.roomEmpty;
+  el.addEventListener("contextmenu",e=>{if(!roomIsComm())return;
+   e.preventDefault();e.stopPropagation();roomPickSuppressUntil=Date.now()+700;openRoomAssign(idx);});
+  el.addEventListener("pointerdown",e=>{
+   if(!roomIsComm()||e.pointerType==="mouse")return;
+   clearTimeout(roomLongTimer);
+   roomLongTimer=setTimeout(()=>{roomPickSuppressUntil=Date.now()+900;openRoomAssign(idx);},550);});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,()=>clearTimeout(roomLongTimer)));});
  $$("[data-room-pick]").forEach(el=>{
   const idx=+el.dataset.roomPick;
   el.addEventListener("contextmenu",e=>{
@@ -3661,17 +4068,90 @@ function bindRoomBoardPicks(){
   el.addEventListener("pointermove",e=>{
    if(boardPickDown&&Math.hypot(e.clientX-boardPickDown.x,e.clientY-boardPickDown.y)>10)clearTimeout(roomLongTimer);});
  });}
+function hideMockPickMenu(){hideRoomPickMenu();mockReleaseBots();}
+function showMockPickMenu(idx,x,y){
+ const pick=mockPickAt(idx);if(!pick)return;
+ mockHoldBots();
+ const p=mockByName[pick.name];
+ const undoN=mockPicks.filter(z=>z.pick-1>=idx).length;
+ const m=$("#roomPickMenu");
+ m.innerHTML=`<div class="hd"><b>${esc(pick.name)}</b><span>Pick ${roomPickLabel(idx)} · ${esc(mockManagers[pick.mgr])}${p?" · "+p.role+" · "+esc(p.team):""}</span></div>
+ <button data-mock-act="change" role="menuitem">Change pick</button>
+ <button data-mock-act="undo" role="menuitem" class="danger">Undo from here<small>${undoN} pick${undoN===1?"":"s"}</small></button>
+ <button data-mock-act="remove" role="menuitem" class="danger">Remove pick</button>
+ <button data-mock-act="stats" role="menuitem">View player stats</button>
+ <button data-mock-act="roster" role="menuitem">View manager roster<small>${esc(mockManagers[pick.mgr])}</small></button>`;
+ m.classList.add("on");m.setAttribute("aria-hidden","false");
+ const w=m.offsetWidth||238,h=m.offsetHeight||270;
+ m.style.left=Math.max(8,Math.min(x,window.innerWidth-w-8))+"px";
+ m.style.top=Math.max(8,Math.min(y,window.innerHeight-h-8))+"px";
+ $$("#roomPickMenu [data-mock-act]").forEach(b=>b.onclick=()=>mockPickAction(b.dataset.mockAct,idx));
+ const first=m.querySelector("button:not(:disabled)");if(first)first.focus({preventScroll:true});}
+function mockPickAction(act,idx){
+ const pick=mockPickAt(idx);
+ const m=$("#roomPickMenu");m.classList.remove("on");m.setAttribute("aria-hidden","true");
+ if(!pick){mockReleaseBots();return;}
+ if(act==="change"){
+  if(mockMode==="live"){lmHoldForHost();
+   openPickModal({kind:"lm-change",idx},"Change pick "+roomPickLabel(idx),
+    pick.name+" · choose a replacement","Search replacement player…");}
+  else openMockChange(idx);
+  return;}
+ if(act==="stats"){mockReleaseBots();openBoardPlayer(pick.name);return;}
+ if(act==="roster"){mockTeamView=pick.mgr;mockSide="team";mockReleaseBots();mockRenderAll();return;}
+ if(act==="undo"){
+  if(mockMode==="live"){mockReleaseBots();lmUndoFrom(idx);return;}
+  const n=mockPicks.filter(z=>z.pick-1>=idx).length;
+  if(!confirm("Undo from pick "+roomPickLabel(idx)+"? This removes "+n+" pick"+(n===1?"":"s")+".")){mockReleaseBots();return;}
+  mockPicks=mockPicks.filter(z=>z.pick-1<idx);
+  mockReleaseBots();mockRenderAll();mockAdvance();return;}
+ if(act==="remove"){
+  if(mockMode==="live"){mockReleaseBots();lmRemovePick(idx);return;}
+  if(!confirm("Remove pick "+roomPickLabel(idx)+" ("+pick.name+", "+mockManagers[pick.mgr]+")? Slot becomes empty.")){mockReleaseBots();return;}
+  mockPicks=mockPicks.filter(z=>z.pick-1!==idx);
+  mockReleaseBots();mockRenderAll();mockAdvance();return;}
+ mockReleaseBots();}
+function bindMockBoardPicks(){
+ bindBoardPickClicks("#mockBoard [data-mock-pick]",el=>openBoardPlayer(el.dataset.mockPick));
+ bindBoardPickClicks("#mockBoard [data-mock-empty]",el=>{
+  if(mockMode==="live"){if(lmIsHost())openLmAssign(+el.dataset.mockEmpty);return;}
+  openMockAssign(+el.dataset.mockEmpty);});
+ $$("#mockBoard [data-mock-empty]").forEach(el=>{
+  const idx=+el.dataset.mockEmpty;
+  el.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();
+   roomPickSuppressUntil=Date.now()+700;
+   if(mockMode==="live"){if(lmIsHost())openLmAssign(idx);}else openMockAssign(idx);});});
+ $$("#mockBoard [data-mock-pick]").forEach(el=>{
+  const idx=+el.dataset.mockPickIdx;
+  el.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();
+   if(mockMode==="live"&&!lmIsHost())return;
+   roomPickSuppressUntil=Date.now()+700;showMockPickMenu(idx,e.clientX,e.clientY);});
+  el.addEventListener("pointerdown",e=>{
+   if(e.pointerType==="mouse")return;
+   const x=e.clientX,y=e.clientY;clearTimeout(roomLongTimer);
+   roomLongTimer=setTimeout(()=>{if(mockMode==="live"&&!lmIsHost())return;
+    roomPickSuppressUntil=Date.now()+900;showMockPickMenu(idx,x,y);},550);});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,()=>clearTimeout(roomLongTimer)));
+  el.addEventListener("pointermove",e=>{
+   if(boardPickDown&&Math.hypot(e.clientX-boardPickDown.x,e.clientY-boardPickDown.y)>10)clearTimeout(roomLongTimer);});});}
 document.addEventListener("pointerdown",e=>{
  const m=$("#roomPickMenu");
- if(m&&m.classList.contains("on")&&!e.target.closest("#roomPickMenu"))hideRoomPickMenu();},true);
+ if(m&&m.classList.contains("on")&&!e.target.closest("#roomPickMenu")){
+  const wasMock=!!m.querySelector("[data-mock-act]");hideRoomPickMenu();
+  if(wasMock)mockReleaseBots();}},true);
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){hideRoomPickMenu();closeRoomChange();}});
 function roomBoardHtml(st){
- const cur=st.picks.length,on=roomOnClock(st);
+ const cur=roomFirstEmpty(st),on=roomOnClock(st);
  let h=st.order.map((m,i)=>`<div class="room-mgr${me&&m===me.u?" me":""}${on===m?" onclock":""}">${m?avatarHtml(m,"","ava"):""}<span class="mgrname">${m?esc(m)+(me&&m===me.u?" (you)":""):"Open"}</span></div>`).join("");
  for(let r=1;r<=13;r++)for(let c=0;c<10;c++){
-  const idx=(r-1)*10+(r%2===1?c:9-c),pick=st.picks[idx];
-  if(!pick){h+=`<div class="room-cell empty${idx===cur&&st.status!=="complete"?" next":""}">${r}.${(idx%10)+1}</div>`;continue;}
+  const idx=(r-1)*10+(r%2===1?c:9-c),pick=roomPickAt(st,idx);
+  if(!pick){
+   if(roomIsComm()&&st.status!=="lobby"&&st.status!=="complete"){
+    const mgr=st.order[roomSeatAt(idx)];
+    h+=`<div class="room-cell empty assign${idx===cur?" next":""}" data-room-empty="${idx}" role="button" tabindex="0" title="Assign pick ${r}.${(idx%10)+1} for ${esc(mgr||"")}" aria-label="Assign pick ${r}.${(idx%10)+1} for ${esc(mgr||"")}">${r}.${(idx%10)+1}<span class="assign-plus">+</span></div>`;
+   }else h+=`<div class="room-cell empty${idx===cur&&st.status!=="complete"?" next":""}">${r}.${(idx%10)+1}</div>`;
+   continue;}
   const p=mockByName[pick.name];if(!p){h+=`<div class="room-cell empty">${esc(pick.name)}</div>`;continue;}
   h+=`<div class="room-cell"><div class="room-pick role-${p.role}" data-room-pick="${idx}" data-room-pick-name="${esc(p.name)}" role="button" tabindex="0" title="View ${esc(p.name)} stats" aria-label="View ${esc(p.name)} stats">${avatarHtml(p.name,p.team,"ava")}
    <div class="pinfo"><div class="${pickNameCls(p.name)}">${esc(mockShort(p.name))}</div><div class="pm"><b>${p.role}</b> · ${esc(p.team)}</div></div>
@@ -3680,7 +4160,7 @@ function roomBoardHtml(st){
 function roomPoolHtml(st){
  const drafted=new Set(st.picks.map(x=>x.name));
  const myTurn=st.status==="live"&&me&&roomOnClock(st)===me.u;
- const round=roomRoundOf(Math.min(st.picks.length,129));
+ const curIdx=roomFirstEmpty(st),round=roomRoundOf(Math.min(curIdx,129));
  const _sk=roomSort.key,_sd=roomSort.dir;
  const rows=mockPool.filter(p=>!drafted.has(p.name)&&(roomRole==="ALL"||p.role===roomRole))
   .slice().sort((a,b)=>{const av=a[_sk],bv=b[_sk];
@@ -3693,7 +4173,7 @@ function roomPoolHtml(st){
  <div class="chips" id="roomChips">${["ALL",...MOCK_ROLES].map(r=>{const n=mockPool.filter(p=>!drafted.has(p.name)&&(r==="ALL"||p.role===r)).length;return `<button class="chip${r===roomRole?" on":""}" data-room-role="${r}">${r} ${n}</button>`;}).join("")}</div></div>
  <div class="room-tablewrap"><table class="room-table" id="roomPool">
  <thead><tr>${_th("rank","RK","c-rk")}<th class="l">PLAYER</th>${_th("avg26","AVG","c-stat")}${_th("gms26","GMS","c-stat")}${_th("runs26","RUNS","c-stat")}${_th("wkts26","WKTS","c-stat")}${_th("proj","PROJ","c-num")}${_th("pts26","2026","c-num")}<th class="c-act"></th><th class="c-draft"></th></tr></thead><tbody>
- ${rows.map(p=>{const why=me?roomLegal(st,p,me.u,round):"";
+ ${rows.map(p=>{const why=me?roomLegal(st,p,me.u,round,curIdx):"";
    return `<tr class="${why?"blocked":""}" data-room-row="${esc(p.name.toLowerCase())} ${esc(p.team.toLowerCase())}"><td class="c-rk">${p.rank}</td>
    <td class="l"><div class="room-player">${avatarHtml(p.name,p.team,"ava")}<div><div class="nm">${esc(p.name)}</div>
    <div class="meta"><span class="pos ${p.role}">${p.role}</span> ${esc(p.team)}${why?" · "+esc(why):""}</div></div></div></td>
@@ -3704,12 +4184,12 @@ function roomPoolHtml(st){
 function roomSideHtml(st,bare){
  const drafted=new Set(st.picks.map(x=>x.name));
  const myTurn=st.status==="live"&&me&&roomOnClock(st)===me.u;
- const round=roomRoundOf(Math.min(st.picks.length,129));
+ const curIdx=roomFirstEmpty(st),round=roomRoundOf(Math.min(curIdx,129));
  let body="";
  if(roomSide==="queue"){
   const items=roomQueue.filter(n=>!drafted.has(n)).map(n=>mockByName[n]).filter(Boolean);
   body=`<div class="room-btns" style="margin:0 0 8px;justify-content:space-between"><span class="room-status">AUTO-PICK</span>
-   <button class="room-autoroll${roomAutoRoll?" on":""}" id="roomAutoRollBtn" style="margin:0" aria-pressed="${roomAutoRoll}">${roomAutoRoll?"Stop auto-picks":"Auto-pick until my turn"}</button></div>`+(items.length?items.map((p,i)=>{const why=me?roomLegal(st,p,me.u,round):"";
+   <button class="room-autoroll${roomAutoRoll?" on":""}" id="roomAutoRollBtn" style="margin:0" aria-pressed="${roomAutoRoll}">${roomAutoRoll?"Stop auto-picks":"Auto-pick until my turn"}</button></div>`+(items.length?items.map((p,i)=>{const why=me?roomLegal(st,p,me.u,round,curIdx):"";
    return `<div class="room-qrow">${avatarHtml(p.name,p.team,"ava")}<div class="main"><div class="nm">${i+1}. ${esc(p.name)}</div>
    <div class="meta">${p.role} · ${esc(p.team)} · Proj ${p.proj}${why?" · "+esc(why):""}</div></div>
    <span class="mv"><button data-room-qup="${i}" ${i===0?"disabled":""} aria-label="Move up">↑</button><button data-room-qdown="${i}" ${i===items.length-1?"disabled":""} aria-label="Move down">↓</button><button data-room-qdel="${esc(p.name)}" aria-label="Remove">×</button></span>
@@ -3728,7 +4208,7 @@ function roomSideHtml(st,bare){
     <div class="meta">${p.role} · ${esc(p.team)}</div></div><b>${p.proj}</b></div>`).join("")
     :`<div class="room-empty">No picks yet</div>`);
  }else{
-  body=st.picks.length?[...st.picks].reverse().map(x=>{const p=mockByName[x.name];
+  body=st.picks.length?st.picks.slice().sort((a,b)=>b.pick-a.pick).map(x=>{const p=mockByName[x.name];
    return `<div class="room-logrow"><span class="pk">${x.round}.${((x.pick-1)%10)+1}</span>
    <span><b>${esc(x.name)}</b>${p?` <span class="pos ${p.role}">${p.role}</span> ${esc(p.team)}`:""}${x.source&&x.source!=="manual"?` · ${esc(x.source)}`:""}</span>
    <span class="who">${esc(x.mgr)}</span></div>`;}).join("")
@@ -3767,7 +4247,7 @@ function roomSheetPaneHtml(st){
   <button class="btn small" id="roomChatSend">Send</button></div></div>`;}
  return roomPoolHtml(st);}
 function roomMobileHtml(st){
- const on=roomOnClock(st),i=st.picks.length,round=roomRoundOf(Math.min(i,129));
+ const on=roomOnClock(st),i=roomFirstEmpty(st),round=roomRoundOf(Math.min(i,129));
  const myIdx=me?roomNextIdxFor(me.u):-1;
  const unread=typeof chatUnread==="function"?chatUnread():0;
  const qn=roomQueue.filter(n=>!st.picks.some(x=>x.name===n)).length;
@@ -3775,7 +4255,7 @@ function roomMobileHtml(st){
  return `<div class="room-mbanner"><div class="room-mtop">
   <button class="x" id="roomExitBtn" aria-label="Leave draft room">${roomIcon("x")}</button>
   <div class="ttl"><b>${st.status==="complete"?"Draft complete":st.status==="paused"?"Draft paused":"Fasak IPL 27 Draft"}</b>
-  <span>${st.status==="complete"?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall"}</span></div>
+  <span>${st.status==="complete"?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall · "+roomFilled(st)+" of 130 in"}</span></div>
   <div class="room-mclock"><div class="big" id="roomClockBigM">—</div><div class="lab" id="roomClockLabM">On the clock</div></div>
   ${roomPausePill(st)}
   <button class="gear" id="roomGearBtn" aria-label="Draft settings">${roomIcon("gear")}</button>
@@ -3866,13 +4346,13 @@ function renderRoom(){
    <div class="room-lobbyscroll">${roomLobbyHtml(st)}</div>
    <div class="room-lower">${roomPoolHtml(st)}${roomSideHtml(st)}</div></div>`+roomSettingsHtml(st);
  }else{
-  const on=roomOnClock(st),i=st.picks.length,round=roomRoundOf(Math.min(i,129));
+  const on=roomOnClock(st),i=roomFirstEmpty(st),round=roomRoundOf(Math.min(i,129));
   const myIdx=me?roomNextIdxFor(me.u):-1;
   const f4=me?MOCK_ROLES.map(r=>`<span class="${roomFirst4(st,me.u).includes(r)?"done":""}">${r}${roomFirst4(st,me.u).includes(r)?" ✓":""}</span>`).join(""):"";
   if(_immersive){body.innerHTML=roomMobileHtml(st);}
   else body.innerHTML=roomBannerHtml(st)+`
   <div class="room-dstatus"><span>${st.status==="complete"?"Draft complete":st.status==="paused"?"Paused · "+esc(on||"")+" on the clock":on===(me&&me.u)?"You are on the clock":esc(on||"")+" is picking"}</span>
-  <span class="muted">${st.status==="complete"?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall"+(myIdx>i?" · "+(myIdx-i)+" picks until you":"")}</span>
+  <span class="muted">${st.status==="complete"?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall · "+roomFilled(st)+" of 130 in"+(myIdx>i?" · "+(myIdx-i)+" slots until you":"")}</span>
   <span class="first4">${f4}</span><span class="room-status" id="roomSync">${esc(roomSyncMsg)}</span>
   ${st.status!=="complete"?`<button class="room-autoroll${roomAutoRoll?" on":""}" id="roomAutoRollBtnTop" aria-pressed="${roomAutoRoll}">${roomAutoRoll?"Stop auto-picks":"Auto-pick until my turn"}</button>`:""}</div>
   <div class="room-dmain" data-pane="${roomPane}">
@@ -3893,14 +4373,14 @@ function renderRoom(){
  if(_sd&&roomSide==="chat")_sd.scrollTop=_sd.scrollHeight;
  const bw=$("#roomMBoard")||$("#roomBoardWrap");
  if(bw&&st&&st.order){
-  const pickChanged=st.picks.length!==roomLastPickCount;
-  roomLastPickCount=st.picks.length;
+  const pickChanged=roomFilled(st)!==roomLastPickCount;
+  roomLastPickCount=roomFilled(st);
   if(roomScrollMem.board&&!pickChanged){bw.scrollLeft=roomScrollMem.board.l;bw.scrollTop=roomScrollMem.board.t;}
-  else{const seat=roomSeatAt(Math.min(st.picks.length,129));
+  else{const seat=roomSeatAt(Math.min(roomFirstEmpty(st),129));
    const inner=bw.querySelector(".room-board");
    const w=inner?inner.scrollWidth:bw.scrollWidth;
    bw.scrollLeft=Math.max(0,seat*(w/10)-bw.clientWidth/2+(w/20));
-   const row=Math.floor(Math.min(st.picks.length,129)/10);
+   const row=Math.floor(Math.min(roomFirstEmpty(st),129)/10);
    bw.scrollTop=Math.max(0,row*58-bw.clientHeight/2+40);}}
  if(searchVal){const s=$("#roomSearch");if(s){s.value=searchVal;roomFilterPool(searchVal);
   if(searchFocus){s.focus({preventScroll:true});s.setSelectionRange(s.value.length,s.value.length);}}}
@@ -3914,7 +4394,8 @@ async function roomMakePick(name){
  await writeRoom(st=>{
   if(!st||st.status!=="live")return{error:"Draft is not live."};
   if(roomOnClock(st)!==me.u)return{error:"Not your pick anymore. Board refreshed."};
-  const why=roomLegal(st,p,me.u,roomRoundOf(st.picks.length));
+  const slot=roomFirstEmpty(st);
+  const why=roomLegal(st,p,me.u,roomRoundOf(slot),slot);
   if(why)return{error:why};
   roomAppendPick(st,p,me.u,"manual");return true;});
  roomQueue=roomQueue.filter(n=>n!==name);roomSaveQueue();}
@@ -3924,19 +4405,19 @@ async function roomAutoRollRun(){
  try{
   while(roomAutoRoll&&me){
    const st=roomState;
-   if(!st||(st.status!=="live"&&st.status!=="paused")||st.picks.length>=130)break;
+   if(!st||(st.status!=="live"&&st.status!=="paused")||roomFilled(st)>=130)break;
    const mgr=roomOnClock(st);
    if(!mgr||mgr===me.u)break;
    let queue=[];
    try{const r=await fetch(API+"/draft/queues/"+slug(mgr),{cache:"no-store"});
     if(r.ok){const d=await r.json();if(d&&Array.isArray(d.queue))queue=d.queue;}}catch(e){}
-   const expect=st.picks.length,presser=me.u;
+   const expect=roomFirstEmpty(st),presser=me.u;
    const ok=await writeRoom(latest=>{
     if(!latest||(latest.status!=="live"&&latest.status!=="paused"))return{error:"Draft is not live."};
-    if(latest.picks.length!==expect)return{error:"Board changed. Auto-pick stopped."};
+    if(roomFirstEmpty(latest)!==expect||roomPickAt(latest,expect))return{error:"Board changed. Auto-pick stopped."};
     const m2=roomOnClock(latest);
     if(!m2||m2===presser)return{error:"Your turn."};
-    const p=roomBestLegal(latest,m2,roomRoundOf(latest.picks.length),queue);
+    const p=roomBestLegal(latest,m2,roomRoundOf(expect),queue,expect);
     if(!p)return{error:"No legal player available."};
     const wasPaused=latest.status==="paused";latest.status="live";
     roomAppendPick(latest,p,m2,queue.includes(p.name)?"queue":"auto-roll");
@@ -4051,7 +4532,10 @@ function bindRoom(){
   const expect=roomState&&roomState.picks.length;
   await writeRoom(st=>{if(!st||!st.picks.length)return{error:"No pick to undo."};
    if(st.picks.length!==expect)return{error:"Board changed. Review and undo again."};
-   const last=st.picks.pop();st.status=st.status==="complete"?"live":st.status;
+   const maxSlot=Math.max(...st.picks.map((x,i)=>roomSlotOf(x,i)));
+   const last=roomPickAt(st,maxSlot);
+   st.picks=st.picks.filter((x,i)=>roomSlotOf(x,i)!==maxSlot);
+   st.status=st.status==="complete"?"paused":st.status;
    if(st.status==="live")roomSetDeadline(st);
    roomAudit(st,"undo "+last.name+" ("+last.mgr+")");return true;});});
  on("#roomResetBtn",async()=>{if(!confirm("Reset draft to lobby? All picks cleared."))return;
@@ -4067,7 +4551,7 @@ function bindRoom(){
    if(r.ok){const d=await r.json();if(d&&Array.isArray(d.queue))queue=d.queue;}}catch(e){}
   await writeRoom(latest=>{
    if(!latest||(latest.status!=="live"&&latest.status!=="paused"))return{error:"Draft is not live."};
-   const m2=roomOnClock(latest),p=roomBestLegal(latest,m2,roomRoundOf(latest.picks.length),queue);
+   const slot=roomFirstEmpty(latest),m2=roomOnClock(latest),p=roomBestLegal(latest,m2,roomRoundOf(slot),queue,slot);
    if(!p)return{error:"No legal player available."};
    const wasPaused=latest.status==="paused";latest.status="live";
    roomAppendPick(latest,p,m2,queue.includes(p.name)?"queue":"auto");
@@ -4130,6 +4614,450 @@ window.__room={get state(){return roomState;},fetchRoom,writeRoom,renderRoom,set
 /* init */
 $("#foot").textContent="© 2026 Fasak IPL HQ. Private league use only.";
 renderBoardChips();renderBoard();renderStatControls();renderStats();
+/* ===== Live Mock: share link, seat claim, host controls, previous mocks ===== */
+async function apiGet(key){const r=await fetch(API+"/"+key,{cache:"no-store"});
+ if(!r.ok)throw new Error("get "+key);return await r.json();}
+async function apiPost(key,val){const r=await fetch(API+"/"+key,{method:"POST",
+ headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});
+ if(!r.ok)throw new Error("post "+key);return r;}
+function lmIsHost(){return !!(lmState&&me&&lmState.host===me.u);}
+function lmShareLink(id){return location.origin+location.pathname+"?mock="+encodeURIComponent(id||lmId)+"#mock";}
+function lmNewId(){const a="abcdefghjkmnpqrstuvwxyz23456789";let id="";
+ for(let i=0;i<8;i++)id+=a[Math.floor(Math.random()*a.length)];return id;}
+function lmTotals(st){
+ return st.order.map((mgr,seat)=>{
+  const squad=(st.picks||[]).filter(x=>mockMgrAtPick(x.pick-1,st.order)===seat)
+   .map(x=>mockByName[x.name]).filter(Boolean);
+  return{mgr:mgr||("Spot "+(seat+1)),xi:(mockBestXI(squad)||{total:0}).total,
+   squad:squad.reduce((a,p)=>a+p.proj,0)};});}
+function lmSummary(st){
+ const totals=lmTotals(st);
+ const winner=totals.slice().sort((a,b)=>b.xi-a.xi)[0];
+ return{id:st.id,host:st.host,status:st.status,createdAt:st.createdAt,
+  completedAt:st.completedAt||null,
+  managers:st.order.filter(Boolean),
+  winner:st.status==="complete"&&winner?winner.mgr:null,
+  winnerXi:st.status==="complete"&&winner?winner.xi:null,totals};}
+async function lmFetchIndex(){
+ try{const r=await apiGet("mocks/index");
+  if(r&&Array.isArray(r.items))return r;}catch(e){}
+ return{items:[],v:0};}
+async function lmUpdateIndex(entry,remove){
+ for(let attempt=0;attempt<4;attempt++){
+  const idx=await lmFetchIndex();
+  let items=(idx.items||[]).filter(x=>x.id!==entry.id);
+  if(!remove)items.unshift(entry);
+  items=items.slice(0,30);
+  const next={items,v:(idx.v||0)+1};
+  const chk=await lmFetchIndex();
+  if((chk.v||0)!==(idx.v||0))continue;
+  await apiPost("mocks/index",next);
+  lmIndex=items;return true;}
+ return false;}
+async function lmLoadIndex(){
+ const el=$("#lmPrev");if(!el||!me)return;
+ const idx=await lmFetchIndex();lmIndex=idx.items||[];
+ if(!lmIndex.length){el.innerHTML='<div class="note">No live mocks yet. Start one and share the link.</div>';return;}
+ el.innerHTML=lmIndex.map(x=>{
+  const when=new Date(x.completedAt||x.createdAt).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+  const mgrs=(x.managers||[]).join(", ");
+  const right=x.status==="complete"
+   ?`Winner <b>${esc(x.winner||"—")}</b> · XI proj ${Number(x.winnerXi||0).toLocaleString()}`
+   :x.status==="expired"?"Expired":`<button class="btn ghost" data-lm-join="${esc(x.id)}">Join</button>`;
+  return`<div class="lm-row" style="cursor:pointer" data-lm-view="${esc(x.id)}">
+   <span class="avatar">${esc((x.host||"?")[0].toUpperCase())}</span>
+   <span class="who"><b>${esc(x.host||"")}'s mock</b><span>${esc(when)} · ${esc(x.status)} · ${esc(mgrs)}</span></span>
+   <span class="status">${right}</span></div>`;}).join("");
+ $$("#lmPrev [data-lm-join]").forEach(b=>b.onclick=e=>{e.stopPropagation();lmOpen(b.dataset.lmJoin);});
+ $$("#lmPrev [data-lm-view]").forEach(el2=>el2.onclick=()=>lmView(el2.dataset.lmView));}
+async function lmFetch(id){
+ try{const st=await apiGet("mocks/"+id);
+  if(st&&st.id)return st;}catch(e){}
+ return null;}
+async function lmWrite(mutator){
+ if(!lmId)return null;
+ for(let w=0;lmBusy&&w<50;w++)await new Promise(r=>setTimeout(r,100));
+ if(lmBusy)return null;lmBusy=true;
+ try{
+  for(let attempt=0;attempt<4;attempt++){
+   const st=await lmFetch(lmId);
+   if(!st)return null;
+   const v=st.v||0;
+   const out=mutator(st);
+   if(out===false)return st;
+   st.v=v+1;st.updatedAt=Date.now();
+   if((st.picks||[]).length>=130&&st.status!=="complete"){
+    st.status="complete";st.completedAt=Date.now();st.deadline=null;}
+   const chk=await lmFetch(lmId);
+   if(!chk||(chk.v||0)!==v)continue;
+   await apiPost("mocks/"+lmId,st);
+   lmState=st;
+   if(st.status==="complete")await lmUpdateIndex(lmSummary(st));
+   return st;}
+  return null;
+ }finally{lmBusy=false;}}
+function lmAudit(st,action){st.audit=st.audit||[];
+ st.audit.push({action,by:me?me.u:"?",ts:new Date().toISOString()});}
+function lmSync(){
+ if(!lmState)return;
+ const st=lmState;
+ mockMode="live";
+ mockManagers=st.order.map((m,i)=>m||("Open "+(i+1)));
+ mockPicks=(st.picks||[]).slice().sort((a,b)=>a.pick-b.pick)
+  .map(x=>({name:x.name,mgr:mockMgrAtPick(x.pick-1,st.order),pick:x.pick,round:Math.floor((x.pick-1)/10)+1}));
+ mockSpot=me?st.order.indexOf(me.u):-1;
+ mockPaused=st.status==="paused";
+ mockStarted=st.status!=="lobby";
+ window.__mockLive=st.status!=="lobby";
+ $("#tab-mock").classList.toggle("mock-live",st.status!=="lobby");
+ if(st.status!=="lobby")$("#tab-mock").classList.remove("mock-lobby");}
+async function lmOpen(id){
+ if(!me){sessionStorage.setItem("fasakipl-pending-mock",id);return;}
+ lmId=id;
+ const st=await lmFetch(id);
+ const status=$("#lmStatus");
+ if(!st||st.status==="none"){
+  if(status)status.textContent="Mock not found.";
+  lmId=null;return;}
+ lmState=st;
+ if(["lobby","live","paused"].includes(st.status)&&Date.now()-(st.updatedAt||st.createdAt)>7*864e5){
+  st.status="expired";
+  await apiPost("mocks/"+id,{...st,v:(st.v||0)+1,updatedAt:Date.now()});
+  await lmUpdateIndex(lmSummary(st));}
+ lmSync();
+ await lmLoadQueue();
+ showTab("mock");
+ if(st.status==="lobby"||st.status==="expired")lmRenderLobby();
+ else mockRenderAll();
+ lmMaybeDrive();}
+async function lmCreate(){
+ if(!me)return;
+ const id=lmNewId();
+ const st={id,host:me.u,status:"lobby",
+  order:[me.u,null,null,null,null,null,null,null,null,null],
+  bots:!!($("#lmBots")&&$("#lmBots").checked),
+  timerSec:+($("#mockTimerSel")?$("#mockTimerSel").value:0),
+  deadline:null,pausedLeft:null,picks:[],audit:[],
+  createdAt:Date.now(),updatedAt:Date.now(),v:1};
+ lmId=id;lmState=st;
+ await apiPost("mocks/"+id,st);
+ await lmUpdateIndex(lmSummary(st));
+ history.replaceState(null,"","?mock="+id+"#mock");
+ lmSync();showTab("mock");lmRenderLobby();}
+function lmExit(){
+ lmId=null;lmState=null;mockMode="solo";mockStarted=false;window.__mockLive=false;
+ $("#tab-mock").classList.remove("mock-live","mock-lobby");
+ document.body.classList.remove("mock-desktop","mock-immersive");
+ $("#mockBody").innerHTML="";
+ history.replaceState(null,"",location.pathname+"#mock");
+ showTab("mock");lmLoadIndex();}
+function lmRenderLobby(){
+ lmSync();
+ $("#tab-mock").classList.add("mock-lobby");
+ document.body.classList.remove("mock-desktop","mock-immersive");
+ const st=lmState,host=lmIsHost();
+ const seated=st.order.filter(Boolean).length;
+ $("#mockBody").innerHTML=`
+ <div class="room-panel">
+  <div class="room-note"><b>Live Mock lobby</b> · Host ${esc(st.host)} · ${seated} of 10 seated ·
+   ${st.bots?"Bots fill empty slots":"Bots off, host assigns empty slots"} ·
+   ${st.timerSec?st.timerSec+" sec per pick":"No timer"}${st.status==="expired"?" · Expired":""}</div>
+  <div class="room-btns">
+   <input class="search" id="lmLink" readonly value="${esc(lmShareLink())}" style="flex:1;min-width:220px">
+   <button class="btn ghost" id="lmCopyBtn">Copy share link</button></div>
+  ${st.order.map((m,i)=>`<div class="lm-row">
+   <span class="avatar">${esc(m?m[0].toUpperCase():"?")}</span>
+   <span class="who"><b>Spot ${i+1} · ${esc(m||"Open")}</b>
+   <span>${m===st.host?"Host":m?"Seated":"Anyone can sit here"}</span></span>
+   ${st.status==="lobby"&&(!m||m===me.u)?`<button class="btn ghost" data-lm-seat="${i}">${m===me.u?"Leave seat":"Sit here"}</button>`:""}
+  </div>`).join("")}
+  <div class="room-btns" style="margin-top:10px">
+   ${host&&st.status==="lobby"?'<button class="btn" id="lmStartBtn">Start live mock</button>':""}
+   ${host&&st.status==="lobby"?`<label class="room-toggle"><input type="checkbox" id="lmBotsToggle" ${st.bots?"checked":""}> Bots fill empty slots</label>`:""}
+   ${host?'<button class="btn ghost" id="lmDeleteBtn">Delete mock</button>':""}
+   <button class="btn ghost" id="lmLeaveBtn">Leave lobby</button>
+   <span class="status" id="lmLobbyStatus"></span></div>
+ </div>`;
+ const cp=$("#lmCopyBtn");if(cp)cp.onclick=async()=>{
+  const inp=$("#lmLink");inp.select();
+  try{await navigator.clipboard.writeText(inp.value);}catch(e){document.execCommand("copy");}
+  cp.textContent="Copied";};
+ $$("#mockBody [data-lm-seat]").forEach(b=>b.onclick=()=>lmSeat(+b.dataset.lmSeat));
+ const sb=$("#lmStartBtn");if(sb)sb.onclick=lmStart;
+ const bt=$("#lmBotsToggle");if(bt)bt.onchange=async()=>{
+  await lmWrite(s=>{if(s.host!==me.u||s.status!=="lobby")return false;s.bots=bt.checked;});
+  lmSync();lmRenderLobby();};
+ const db=$("#lmDeleteBtn");if(db)db.onclick=lmDelete;
+ const lb=$("#lmLeaveBtn");if(lb)lb.onclick=lmExit;}
+async function lmSeat(seat){
+ const st=await lmWrite(s=>{
+  if(s.status!=="lobby")return false;
+  const cur=s.order.indexOf(me.u);
+  if(cur===seat){if(me.u===s.host)return false;s.order[seat]=null;return;}
+  if(s.order[seat])return false;
+  if(cur>=0)s.order[cur]=null;
+  s.order[seat]=me.u;});
+ if(st){lmState=st;lmSync();lmRenderLobby();
+  await lmUpdateIndex(lmSummary(st));}}
+async function lmStart(){
+ const st=await lmWrite(s=>{
+  if(s.host!==me.u||s.status!=="lobby")return false;
+  if(s.bots)s.order=s.order.map((m,i)=>m||("Bot "+(i+1)));
+  s.status="live";s.picks=[];
+  s.deadline=s.timerSec?Date.now()+s.timerSec*1000:null;
+  lmAudit(s,"started live mock");});
+ if(st){lmState=st;lmSync();
+  await lmUpdateIndex(lmSummary(st));
+  mockRenderAll();lmMaybeDrive();}}
+async function lmDelete(){
+ if(!lmIsHost()||!confirm("Delete this live mock?"))return;
+ const id=lmId;
+ await apiPost("mocks/"+id,{id,status:"none",v:(lmState.v||0)+1,updatedAt:Date.now()});
+ await lmUpdateIndex({id},true);
+ lmExit();}
+async function lmLoadQueue(){
+ if(!lmId||!me)return;
+ try{const q=await apiGet("mocks/"+lmId+"/queues/"+slug(me.u));
+  mockQueue=q&&Array.isArray(q.queue)?q.queue:[];}catch(e){mockQueue=[];}}
+async function lmSaveQueue(){
+ if(lmId&&me)try{await apiPost("mocks/"+lmId+"/queues/"+slug(me.u),{queue:mockQueue});}catch(e){}}
+function lmAppend(st,name,source,idx){
+ const seat=mockMgrAtPick(idx,st.order);
+ st.picks=(st.picks||[]).filter(x=>x.pick!==idx+1);
+ st.picks.push({name,mgr:st.order[seat],pick:idx+1,
+  round:Math.floor(idx/10)+1,source:source||"manual",ts:new Date().toISOString()});
+ st.picks.sort((a,b)=>a.pick-b.pick);
+ const first=mockFirstEmptyFrom(st.picks);
+ if(st.status==="live"&&st.timerSec&&first<130)st.deadline=Date.now()+st.timerSec*1000;
+ if(st.picks.length>=130)st.deadline=null;}
+function mockFirstEmptyFrom(picks){
+ const have=new Set((picks||[]).map(x=>x.pick));
+ for(let i=0;i<130;i++)if(!have.has(i+1))return i;return 130;}
+async function lmMakePick(name){
+ if(!lmState||lmState.status!=="live")return;
+ const idx=mockFirstEmpty();
+ if(mockSpot<0||mockMgrAtPick(idx)!==mockSpot)return;
+ const p=mockByName[name];
+ if(!p||mockLegal(p,mockSpot,mockRound(idx),idx))return;
+ const st=await lmWrite(s=>{
+  if(s.status!=="live")return false;
+  const i2=mockFirstEmptyFrom(s.picks);
+  if(i2!==idx||s.order[mockMgrAtPick(i2,s.order)]!==me.u)return false;
+  lmSyncState(s);
+  if(mockLegal(p,mockSpot,mockRound(i2),i2))return false;
+  lmAppend(s,name,"manual",i2);});
+ if(st){lmState=st;lmSync();mockQueue=mockQueue.filter(x=>x!==name);lmSaveQueue();
+  mockRenderAll();lmMaybeDrive();}}
+function lmSyncState(st){
+ mockManagers=st.order.map((m,i)=>m||("Open "+(i+1)));
+ mockPicks=(st.picks||[]).map(x=>({name:x.name,mgr:mockMgrAtPick(x.pick-1,st.order),pick:x.pick,round:Math.floor((x.pick-1)/10)+1}));
+ mockSpot=me?st.order.indexOf(me.u):-1;}
+function lmAutoName(st,idx){
+ const seat=mockMgrAtPick(idx,st.order);
+ lmSyncState(st);
+ const legal=DATA.mock_pool.filter(p=>!mockLegal(p,seat,mockRound(idx),idx));
+ return legal.length?legal[0].name:null;}
+async function lmAutoPickSlot(idx,source){
+ const st=await lmWrite(s=>{
+  if(s.status!=="live")return false;
+  if(mockFirstEmptyFrom(s.picks)!==idx)return false;
+  const name=lmAutoName(s,idx);
+  if(!name)return false;
+  lmAppend(s,name,source||"auto",idx);});
+ if(st){lmState=st;lmSync();mockRenderAll();lmMaybeDrive();}
+ return st;}
+function lmMaybeDrive(){
+ if(mockMode!=="live"||!lmState||lmState.status!=="live")return;
+ const cw=$("#roomChangeWrap");if(cw&&cw.classList.contains("on"))return;
+ const pm=$("#roomPickMenu");if(pm&&pm.classList.contains("on"))return;
+ const idx=mockFirstEmpty();
+ if(idx>=130)return;
+ const mgr=lmState.order[mockMgrAtPick(idx,lmState.order)];
+ const isBot=mgr&&mgr.startsWith("Bot ");
+ const expired=lmState.timerSec&&lmState.deadline&&Date.now()>lmState.deadline;
+ if(!isBot&&!expired)return;
+ const key=lmId+":"+idx+":"+(lmState.deadline||0);
+ if(lmDriveKey===key)return;lmDriveKey=key;
+ setTimeout(async()=>{
+  if(!lmState||lmState.status!=="live")return;
+  const i2=mockFirstEmpty();
+  const m2=lmState.order[mockMgrAtPick(i2,lmState.order)];
+  const exp2=lmState.timerSec&&lmState.deadline&&Date.now()>lmState.deadline;
+  if((m2&&m2.startsWith("Bot "))||exp2)await lmAutoPickSlot(i2,isBot?"bot":"timer-auto");
+ },isBot?700:50);}
+async function lmTogglePause(){
+ if(!lmIsHost())return;
+ const st=await lmWrite(s=>{
+  if(s.host!==me.u)return false;
+  if(s.status==="live"){s.status="paused";
+   s.pausedLeft=s.deadline?Math.max(0,s.deadline-Date.now()):null;s.deadline=null;}
+  else if(s.status==="paused"){s.status="live";
+   s.deadline=s.timerSec?Date.now()+(s.pausedLeft||s.timerSec*1000):null;}
+  else return false;
+  lmAudit(s,s.status==="paused"?"paused":"resumed");});
+ if(st){lmState=st;lmSync();mockRenderAll();lmMaybeDrive();}}
+async function lmAutoRoll(){
+ if(!lmIsHost()){alert("Only the host can auto-pick through turns.");return;}
+ for(let n=0;n<130;n++){
+  if(!lmState||lmState.status!=="live")break;
+  const idx=mockFirstEmpty();
+  if(idx>=130||mockMgrAtPick(idx)===mockSpot)break;
+  const before=lmState.picks.length;
+  await lmAutoPickSlot(idx,"host-auto");
+  if(!lmState||lmState.picks.length===before)break;}}
+async function lmHoldForHost(){
+ if(lmIsHost()&&lmState&&lmState.status==="live"){
+  window.__lmHeld=true;await lmTogglePause();}}
+function openLmAssign(idx){
+ if(!lmIsHost())return;
+ lmHoldForHost();
+ mockHoldBots();
+ openPickModal({kind:"lm-assign",idx},"Assign pick "+roomPickLabel(idx),
+  mockManagers[mockMgrAtPick(idx)]+" · choose a player for this empty slot",
+  "Search player to assign…");}
+async function lmAssignPick(idx,name){
+ if(!lmIsHost())return;
+ const p=mockByName[name];
+ const why=p?mockLegal(p,mockMgrAtPick(idx),mockRound(idx),idx):"Player not found";
+ if(why){alert(name+": "+why+". List refreshed.");renderRoomChangeList();return;}
+ if(!confirm("Assign "+name+" at "+roomPickLabel(idx)+" to "+mockManagers[mockMgrAtPick(idx)]+"?"))return;
+ const st=await lmWrite(s=>{
+  if(s.host!==me.u||(s.picks||[]).some(x=>x.pick===idx+1))return false;
+  lmSyncState(s);
+  if(mockLegal(p,mockMgrAtPick(idx,s.order),mockRound(idx),idx))return false;
+  lmAppend(s,name,"host-assign",idx);
+  lmAudit(s,"assigned pick "+roomPickLabel(idx)+" "+name);});
+ if(st){closeRoomChange();lmState=st;lmSync();mockQueue=mockQueue.filter(x=>x!==name);lmSaveQueue();
+  mockRenderAll();lmMaybeDrive();}}
+async function lmChangePick(idx,name){
+ if(!lmIsHost())return;
+ const old=mockPickAt(idx);if(!old)return;
+ if(mockReplacementWhy(idx,mockByName[name]))return;
+ if(!confirm("Change "+roomPickLabel(idx)+" from "+old.name+" to "+name+"?"))return;
+ const st=await lmWrite(s=>{
+  if(s.host!==me.u)return false;
+  const rec=(s.picks||[]).find(x=>x.pick===idx+1);
+  if(!rec||rec.name!==old.name)return false;
+  lmSyncState(s);
+  if(mockReplacementWhy(idx,mockByName[name]))return false;
+  rec.name=name;rec.source="host-change";rec.ts=new Date().toISOString();
+  lmAudit(s,"changed pick "+roomPickLabel(idx)+" "+old.name+" to "+name);});
+ if(st){closeRoomChange();lmState=st;lmSync();mockRenderAll();lmMaybeDrive();}}
+async function lmRemovePick(idx){
+ if(!lmIsHost())return;
+ const old=mockPickAt(idx);if(!old)return;
+ if(!confirm("Remove "+old.name+" at "+roomPickLabel(idx)+"?"))return;
+ const st=await lmWrite(s=>{
+  if(s.host!==me.u)return false;
+  s.picks=(s.picks||[]).filter(x=>x.pick!==idx+1);
+  if(s.status==="live")s.status="paused";
+  lmAudit(s,"removed pick "+roomPickLabel(idx)+" "+old.name);});
+ if(st){lmState=st;lmSync();mockRenderAll();}}
+async function lmUndoFrom(idx){
+ if(!lmIsHost())return;
+ const count=mockFilledAtAfter(idx);
+ if(!confirm("Undo "+count+" pick(s) from "+roomPickLabel(idx)+" onward?"))return;
+ const st=await lmWrite(s=>{
+  if(s.host!==me.u)return false;
+  s.picks=(s.picks||[]).filter(x=>x.pick<=idx);
+  if(s.status==="live"||s.status==="complete")s.status="paused";
+  s.completedAt=null;
+  lmAudit(s,"undid picks from "+roomPickLabel(idx));});
+ if(st){lmState=st;lmSync();mockRenderAll();}}
+async function lmUndoLast(){
+ if(!lmState||!lmState.picks.length)return;
+ const idx=Math.max(...lmState.picks.map(x=>x.pick))-1;
+ await lmUndoFrom(idx);}
+async function lmReset(){
+ if(!lmIsHost()||!confirm("Reset this live mock back to the lobby?"))return;
+ const st=await lmWrite(s=>{
+  if(s.host!==me.u)return false;
+  s.order=s.order.map(m=>m&&m.startsWith("Bot ")?null:m);
+  s.picks=[];s.status="lobby";s.deadline=null;s.completedAt=null;
+  lmAudit(s,"reset live mock");});
+ if(st){lmState=st;lmSync();await lmUpdateIndex(lmSummary(st));lmRenderLobby();}}
+function lmSettingsHtml(){
+ const st=lmState,host=lmIsHost();
+ return`<div class="room-settingswrap" id="mockSettingsWrap">
+ <div class="room-settings" role="dialog" aria-modal="true" aria-label="Live mock settings">
+ <button class="x" id="mockSettingsX" aria-label="Close settings">×</button>
+ <div class="rs-nav"><div class="rs-title">Live Mock</div>
+  <button class="on">General</button></div>
+ <div class="rs-body">
+  <h3>Live Mock settings</h3>
+  <div class="rs-row"><span>Host</span><b>${esc(st.host)}</b></div>
+  <div class="rs-row"><span>Status</span><b>${esc(st.status)} · ${mockFilled()} of 130 picks</b></div>
+  <div class="rs-row"><span>Share link</span><input class="search" readonly value="${esc(lmShareLink())}" style="flex:1"></div>
+  ${host?`<div class="rs-btns">
+   ${st.status==="live"?'<button class="btn ghost" id="lmPauseBtn">Pause</button>':""}
+   ${st.status==="paused"?'<button class="btn" id="lmPauseBtn">Resume</button>':""}
+   <button class="btn ghost" id="lmForceBtn">Force auto-pick</button>
+   <button class="btn ghost" id="lmUndoBtn">Undo last pick</button>
+   <button class="btn ghost" id="lmResetBtn">Reset to lobby</button>
+   <button class="btn ghost" id="lmDeleteBtn2">Delete mock</button></div>`
+  :'<div class="rs-note">Only the host can pause, assign, change or undo picks.</div>'}
+  <div class="rs-btns"><button class="btn ghost" id="lmExitBtn">Leave live mock</button></div>
+  <div class="rs-note">Empty slots: host clicks to assign. Filled picks: host right-clicks or long-presses to change, undo or remove.</div>
+ </div></div></div>`;}
+async function lmView(id){
+ const st=await lmFetch(id);
+ if(!st)return;
+ const totals=lmTotals(st);
+ const byPick={};(st.picks||[]).forEach(x=>byPick[x.pick]=x);
+ let board='<div class="room-boardwrap"><div class="room-board" style="grid-template-columns:repeat(10,118px)">';
+ board+=st.order.map((m,i)=>`<div class="room-mgr"><span class="avatar">${esc((m||"?")[0].toUpperCase())}</span><b>${esc(m||("Open "+(i+1)))}</b></div>`).join("");
+ for(let idx=0;idx<130;idx++){
+  const rec=byPick[idx+1];
+  if(!rec){board+=`<div class="room-empty"><span>${roomPickLabel(idx)}</span></div>`;continue;}
+  const p=mockByName[rec.name]||{role:"",team:""};
+  board+=`<div class="room-pick role-${esc(p.role)}"><span class="nm">${esc(rec.name)}</span>
+   <span class="meta">${esc(p.role)} · ${esc(p.team)}</span><span class="pk">${roomPickLabel(idx)}</span></div>`;}
+ board+="</div></div>";
+ const rosters=totals.map((t,seat)=>{
+  const squad=(st.picks||[]).filter(x=>mockMgrAtPick(x.pick-1,st.order)===seat)
+   .sort((a,b)=>a.pick-b.pick);
+  return`<div class="room-panel" style="margin-top:10px"><div class="room-note">
+   <b>${esc(t.mgr)}</b> · XI proj ${t.xi.toLocaleString()} · Squad proj ${t.squad.toLocaleString()}</div>
+   <div class="note">${squad.map(x=>roomPickLabel(x.pick-1)+" "+esc(x.name)).join(" · ")||"No picks"}</div></div>`;}).join("");
+ $("#lmViewTitle").textContent=st.host+"'s mock";
+ $("#lmViewSub").textContent=new Date(st.completedAt||st.createdAt).toLocaleString()+" · "+st.status+
+  " · "+st.order.filter(Boolean).join(", ");
+ $("#lmViewBody").innerHTML=board+rosters;
+ $("#lmViewWrap").classList.add("on");
+ $("#lmViewWrap").setAttribute("aria-hidden","false");}
+function lmCloseView(){
+ $("#lmViewWrap").classList.remove("on");
+ $("#lmViewWrap").setAttribute("aria-hidden","true");}
+async function lmPoll(){
+ if(!lmId||!me||mockMode!=="live")return;
+ if(!$("#tab-mock").classList.contains("on"))return;
+ const st=await lmFetch(lmId);
+ if(!st||st.status==="none")return;
+ const changed=!lmState||st.v!==lmState.v||st.status!==lmState.status;
+ lmState=st;lmSync();
+ if(changed){
+  if(st.status==="lobby"||st.status==="expired")lmRenderLobby();
+  else mockRenderAll();
+  const cw=$("#roomChangeWrap");
+  if(cw&&cw.classList.contains("on")&&pickModalCtx&&
+   String(pickModalCtx.kind).startsWith("lm"))renderRoomChangeList();}
+ lmMaybeDrive();}
+setInterval(lmPoll,2000);
+(function lmInit(){
+ const pending=new URLSearchParams(location.search).get("mock");
+ if(pending)sessionStorage.setItem("fasakipl-pending-mock",pending);
+ const create=$("#lmCreateBtn");if(create)create.onclick=lmCreate;
+ const join=$("#lmJoinBtn");if(join)join.onclick=()=>{
+  let v=($("#lmJoinInput").value||"").trim();
+  const m=v.match(/[?&]mock=([a-z0-9]+)/i);
+  lmOpen(m?m[1]:v);};
+ const x=$("#lmViewX");if(x)x.onclick=lmCloseView;
+ const wrap=$("#lmViewWrap");if(wrap)wrap.addEventListener("click",e=>{
+  if(e.target===wrap)lmCloseView();});
+ if(me&&pending){sessionStorage.removeItem("fasakipl-pending-mock");
+  setTimeout(()=>lmOpen(pending),50);}
+})();
+
 renderDraftControls();renderDraft();renderSquads();renderPast();renderHome();renderChat();syncTopbar();
 const savedUser=localStorage.getItem("fasakipl-user");
 if(savedUser==="guest"){localStorage.removeItem("fasakipl-user");localStorage.removeItem("fasakipl-session");}
