@@ -2092,6 +2092,80 @@ h2.sec{font-size:21px;font-weight:820;letter-spacing:-.25px}
  .subnav button{font-size:13.5px}
  .ipl27-tabs button{font-size:13px}
 }
+
+/* ===== Spacing / centering pass Dec 21: even, centered, compact ===== */
+.wrap{padding-left:12px;padding-right:12px}
+.topwrap{margin:0 -12px;padding-left:12px;padding-right:12px}
+header.top{grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.brand-left{justify-self:start;align-self:center}
+.brand-center{justify-self:center;text-align:center}
+.brand-title{padding:0 4px;text-align:center}
+.header-right{justify-self:end;align-self:center}
+#avatarBtn{padding:4px 0}
+nav.tabs,.subnav.on{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;
+ width:calc(100% + 24px);margin:0 -12px;padding:0;overflow:visible}
+nav.tabs button,.subnav button{width:100%;min-width:0;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding-left:2px;padding-right:2px}
+nav.tabs button[data-group]::before{content:"";width:16px;flex:0 0 16px}
+nav.tabs button .chev{width:12px;flex:0 0 12px;margin-left:4px;text-align:center}
+.subnav button{flex:none}
+section.tab{padding-top:14px}
+.home-head{padding:2px 0 12px;gap:12px}
+.home-status{gap:12px;margin-bottom:12px;align-items:stretch}
+.home-card{padding:16px;display:flex;flex-direction:row;flex-wrap:wrap;height:100%;box-sizing:border-box}
+.home-card>*{flex:1 1 100%}
+.home-card .sub2{margin-bottom:12px}
+.home-card .btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+ flex:1 1 calc(50% - 4px);width:auto;padding:0 10px;margin:0 8px 0 0;box-sizing:border-box;text-align:center}
+.home-card .btn:first-of-type{margin-top:auto}
+.home-cols{gap:12px}
+.home-cols>.home-card{height:auto}
+.home-h{margin:0 0 8px}
+.home-table th,.home-table td{padding:9px 8px;height:42px;box-sizing:border-box;vertical-align:middle}
+.home-table th:first-child,.home-table td:first-child{width:36px;text-align:center;padding-left:4px;padding-right:4px}
+.home-table th.num,.home-table td.num{width:84px;text-align:center}
+.home-table th:last-child,.home-table td:last-child{width:96px;text-align:right;padding-right:4px}
+.home-row{min-height:52px;box-sizing:border-box;padding:8px 4px;gap:12px}
+.home-row .val{min-width:52px;text-align:right}
+.ipl27-head{margin:0 0 12px;padding:14px 16px}
+.ipl27-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-bottom:12px}
+.ipl27-tabs button{width:100%;min-width:0;text-align:center;padding-left:0;padding-right:0}
+.tm-head{margin:0 0 10px}
+.tm-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.tm-stat{flex:none;min-width:0;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;box-sizing:border-box}
+.tm-panel{padding:14px 16px;margin:12px 0}
+.tm-grid{gap:12px}
+.tm-row{padding-left:8px;padding-right:8px}
+.tm-btns{justify-content:center}
+.room-dbanner{padding-left:16px;padding-right:16px;gap:12px}
+.room-dstatus{padding-left:16px;padding-right:16px}
+@media(max-width:760px){
+ header.top{gap:6px}
+ nav.tabs button{padding-top:12px;padding-bottom:10px}
+ nav.tabs button[data-group]::before{width:14px;flex-basis:14px}
+ nav.tabs button .chev{width:10px;flex-basis:10px;margin-left:4px}
+ .subnav button{font-size:12.5px;padding:11px 0 9px;letter-spacing:-.1px}
+ .subnav:has(button:nth-child(5)) button{font-size:11px;letter-spacing:-.3px}
+ section.tab{padding-top:12px}
+ .home-head{padding:0 0 12px}
+ .home-status{gap:10px;margin-bottom:10px}
+ .home-card{padding:14px}
+ .home-card .btn{min-width:0;width:100%;margin:0 0 8px}
+ .home-card .btn{flex-basis:100%;width:100%}.home-card .btn:last-child{margin-bottom:0}
+ .home-cols{gap:10px}
+ .home-table th,.home-table td{padding:8px 6px;height:40px}
+ .home-table th:first-child,.home-table td:first-child{width:30px}
+ .home-table th.num,.home-table td.num{width:64px}
+ .home-table th:last-child,.home-table td:last-child{width:82px}
+ .ipl27-head{padding:13px 14px;margin-bottom:10px}
+ .ipl27-tabs{margin-bottom:10px}
+ .ipl27-tabs button{font-size:12.3px;letter-spacing:-.2px;padding:12px 0 10px}
+ .tm-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tm-stat{grid-column:span 2}
+ .tm-stat:nth-child(4),.tm-stat:nth-child(5){grid-column:span 3}
+ .tm-panel{padding:13px 14px;margin:10px 0}
+ .tm-grid{gap:10px}
+}
 </style>
 
 </head><body class="locked"><div id="ptr" aria-hidden="true"><span class="ptr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6 11 6 6 6-6"/></svg></span><span id="ptrText">Pull to refresh</span></div><div class="wrap">
