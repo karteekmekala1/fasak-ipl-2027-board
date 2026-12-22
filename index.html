@@ -4047,9 +4047,10 @@ function mockRenderAll(){
  const sd0=$("#mockBody .room-side");if(sd0)mockScrollMem.side=sd0.scrollTop;
  const mobile=mockIsMobile();
  const desktop=!mockIsMobile();
- document.body.classList.toggle("mock-immersive",mobile);
- document.body.classList.toggle("mock-desktop",desktop);
- document.body.classList.add("mock-board-open");
+ const mockVisible=currentTab==="mock";
+ document.body.classList.toggle("mock-immersive",mobile&&mockVisible);
+ document.body.classList.toggle("mock-desktop",desktop&&mockVisible);
+ document.body.classList.toggle("mock-board-open",mockVisible);
  const tab=$("#tab-mock");if(tab)tab.classList.add("mock-live");
  if(mobile){body.innerHTML=mockMobileHtml(searchVal);}
  else body.innerHTML=mockBannerHtml()+`
@@ -5125,7 +5126,8 @@ function renderRoom(){
  const _immersive=!!(st&&st.status!=="lobby"&&roomIsMobile()&&currentTab==="room");
  const _desktop=!!(!roomIsMobile()&&currentTab==="room");
  document.body.classList.toggle("room-immersive",_immersive);
- document.body.classList.toggle("room-desktop",_desktop);document.body.classList.add("room-board-open");
+ document.body.classList.toggle("room-desktop",_desktop);
+ document.body.classList.toggle("room-board-open",currentTab==="room");
  $("#tab-room").dataset.mtab=roomMtab;
  if(!st){
   body.innerHTML=(_desktop?roomBannerHtml(null):"")+`<div class="room-nodraft"><div class="room-panel"><h3>No draft created yet</h3>
