@@ -2508,6 +2508,59 @@ body:has(#tab-mock.on.mock-live),body:has(#tab-room.on){overflow:hidden;overscro
 [data-theme=light] .mock-setmenu span{color:#687992}
 .mock-setmenu button.danger b{color:#ff8a8a}
 @media(max-width:760px){.mock-setmenu-wrap{padding:58px 10px 10px}.mock-setmenu button{padding:16px 22px}.mock-setmenu b{font-size:17.5px}}
+/* Gear cleanup + uniform banner/settings spacing and colors Dec 21 */
+:root{color-scheme:dark}
+[data-theme=light]{color-scheme:light}
+.room-settings select,.rs-row select,.room-field select,.mock-controls select,#mockTimerSel{
+ height:40px;min-width:150px;box-sizing:border-box;padding:0 34px 0 12px;
+ background:var(--rm-panel2);color:var(--ink);border:1px solid var(--rm-line);
+ border-radius:10px;font:inherit;font-size:13.5px;font-weight:700;outline:none;cursor:pointer}
+.room-settings select option,.rs-row select option,.room-field select option,
+.mock-controls select option,#mockTimerSel option{background:var(--rm-panel);color:var(--ink)}
+.room-settings select:focus,.rs-row select:focus,.room-field select:focus,
+.mock-controls select:focus,#mockTimerSel:focus{border-color:var(--accent);
+ box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
+.room-settings select:disabled,.rs-row select:disabled{opacity:.55;cursor:default}
+.mock-setmenu{width:min(380px,100%);display:grid;gap:4px;padding:8px;
+ background:var(--rm-panel);color:var(--ink);border:1px solid var(--rm-line);border-radius:14px}
+.mock-setmenu button{padding:14px 16px;border-radius:10px}
+.mock-setmenu button:hover:not(:disabled),.mock-setmenu button:focus-visible{background:var(--rm-panel2)}
+.mock-setmenu b{font-size:16px;font-weight:780;color:var(--ink)}
+.mock-setmenu span{font-size:13px;color:var(--rm-muted);margin-top:2px}
+.mock-setmenu button.danger b{color:var(--bad)}
+[data-theme=light] .mock-setmenu{background:var(--rm-panel);color:var(--ink);border-color:var(--rm-line)}
+[data-theme=light] .mock-setmenu b{color:var(--ink)}
+[data-theme=light] .mock-setmenu span{color:var(--rm-muted)}
+.room-dbanner{gap:10px;padding:12px 16px}
+.room-dbanner .room-dicons{gap:8px}
+.room-dbanner .room-dback,.room-dbanner .room-dicons button{width:38px;height:38px;flex:0 0 38px;border-radius:10px}
+.room-dbanner .room-pause-pill{height:38px;padding:0 14px;border-radius:10px}
+.lm-bannerctl{gap:8px}
+.lm-bannerctl .btn{height:38px;min-height:38px;padding:0 14px;border-radius:10px;
+ display:inline-flex;align-items:center;justify-content:center}
+.room-setbody{padding:24px 28px}
+.room-field{margin:0 0 18px}
+.rs-row{min-height:56px;box-sizing:border-box;gap:16px;padding:10px 0}
+.rs-row>span{flex:0 0 132px}
+.rs-share{gap:8px;align-items:center}
+.rs-share input{height:40px;padding:0 12px;border-radius:10px}
+.rs-share .btn{height:40px;min-height:40px;padding:0 14px;border-radius:10px}
+.room-settings .room-btns,.room-settings .rs-btns{gap:10px;margin-top:16px}
+.room-settings .btn{min-height:42px;padding:10px 14px;border-radius:10px}
+.room-settings .room-toggle{min-height:40px;padding:0;gap:10px}
+@media(max-width:760px){
+ .mock-setmenu-wrap{padding:58px 10px 10px}
+ .mock-setmenu button{padding:14px 16px}
+ .mock-setmenu b{font-size:16px}
+ .room-mtop{gap:8px;padding-left:10px;padding-right:10px}
+ .room-mtop .x,.room-mtop .gear{width:38px;height:38px;flex:0 0 38px}
+ .lm-bannerctl .btn{height:38px;min-height:38px;padding:0 10px}
+ .room-setbody{padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+ .rs-row{gap:12px}
+ .rs-row>span{flex-basis:96px}
+ .room-settings select,.rs-row select{min-width:132px}
+}
+
 
 </style>
 
@@ -2757,7 +2810,7 @@ const VIEW_ONLY_DISABLE=[
  "[data-pick-act='change']","[data-pick-act='undo']","[data-pick-act='remove']","[data-change-to]",
  "[data-q]","[data-qdraft]","[data-draft]","[data-lm-seat]","[data-lm-start]","[data-lm-copy]",
  "[data-mock-pause]","[data-mock-autoroll]","#mockAutoRollBtn","#mockGearBtn","#mockGearBtnD",
- "#mockMenuCopy","#mockMenuSettings","#mockMenuStart","#mockMenuDelete","#mockMenuLeave",
+ "#mockMenuCopy","#mockMenuSettings","#mockMenuStart","#mockMenuDelete",
  "#lmPauseBtn","#lmForceBtn","#lmUndoBtn","#lmResetBtn","#lmDeleteBtn2","#lmBotsToggle","#lmSettingsCopyBtn","#lmTimerSel",
  "#mockUndoBtn","#mockResetBtn","#mockNewBtn","#mockTimerSel2",
  "[data-mock-act='change']","[data-mock-act='undo']","[data-mock-act='remove']",
@@ -4033,7 +4086,6 @@ function bindMock(){
  on("[data-lm-copy]",async e=>{const b=e.currentTarget,orig=b.innerHTML;
   try{await navigator.clipboard.writeText(lmShareLink());b.textContent="Copied";setTimeout(()=>{if(b.isConnected)b.innerHTML=orig;},1800);}
   catch(err){prompt("Copy invite link",lmShareLink());}});
- on("#mockMenuLeave",()=>{mockSettingsOpen=false;lmExit();});
  const lt=$("#lmTimerSel");if(lt)lt.onchange=async()=>{lt.disabled=true;const v=+lt.value;
   await lmWrite(s=>{if(s.host!==me.u)return false;s.timerSec=v;
    if(s.status==="live")s.deadline=v?Date.now()+v*1000:null;
@@ -4057,8 +4109,9 @@ function bindMock(){
  on("#mockMenuStart",async()=>{mockSettingsOpen=false;
   if(mockMode==="live"&&lmState){
    if(lmState.status==="lobby")await lmStart();
-   else if(lmState.status==="paused")await lmTogglePause();
-  }else if(mockPaused){mockPaused=false;mockRenderAll();mockAdvance();}});
+   else if(["live","paused"].includes(lmState.status))await lmTogglePause();
+  }else{mockPaused=!mockPaused;if(mockPaused)clearTimeout(mockBotTimer);
+   mockRenderAll();if(!mockPaused)mockAdvance();}});
  on("#mockMenuDelete",async()=>{mockSettingsOpen=false;
   if(mockMode==="live"&&lmState)await lmDelete();
   else if(confirm("Delete this mock draft?"))mockReset();});
@@ -5637,16 +5690,15 @@ function bindPlayerLinks(scope){
 function mockSettingsMenuHtml(){
  const live=mockMode==="live"&&lmState,host=live&&lmIsHost();
  const lobby=live&&lmState.status==="lobby";
- const canStart=live?host&&(lobby||lmState.status==="paused"):mockPaused;
- const startLabel=live&&lmState.status==="paused"?"Resume Draft":"Start Draft";
+ const canStart=live?host&&["lobby","live","paused"].includes(lmState.status):mockFilled()<130;
+ const startLabel=lobby?"Start Draft":(live?lmState.status==="paused":mockPaused)?"Resume Draft":"Pause Draft";
+ const startSub=lobby?"Finalize settings and start the draft now":live&&!host?"Only the host can start or pause this draft":startLabel==="Pause Draft"?"Pause the draft clock and picks":"Resume the draft now";
  const canDelete=live?host:true;
  return `<div class="mock-setmenu-wrap" id="mockSetMenuWrap"><div class="mock-setmenu" role="menu" aria-label="Mock draft menu">
   <button type="button" id="mockMenuCopy" role="menuitem"><b>Copy Invite Link</b><span>${live?"Your friends can join via this link":"Create a shareable mock and copy its link"}</span></button>
   <button type="button" id="mockMenuSettings" role="menuitem"><b>Draft Settings</b><span>Draft order, timer, scoring, and more</span></button>
-  <button type="button" id="mockMenuStart" role="menuitem" ${canStart?"":"disabled"}><b>${startLabel}</b><span>${lobby?"Finalize settings and start the draft now":live&&lmState.status==="live"?"Draft already in progress":mockPaused?"Resume the draft now":"Draft already in progress"}</span></button>
-  ${host&&lobby?`<label class="menu-toggle"><span style="margin:0"><b>Bots fill empty slots</b><span>Bot teams take any open seats at start</span></span><input type="checkbox" id="lmBotsToggle" ${lmState.bots?"checked":""} aria-label="Bots fill empty slots"></label>`:""}
+  <button type="button" id="mockMenuStart" role="menuitem" ${canStart?"":"disabled"}><b>${startLabel}</b><span>${startSub}</span></button>
   <button type="button" id="mockMenuDelete" role="menuitem" class="danger" ${canDelete?"":"disabled"}><b>Delete Draft</b><span>${live&&!host?"Only the host can delete this draft":"Delete this draft"}</span></button>
-  ${live?'<button type="button" id="mockMenuLeave" role="menuitem"><b>Leave Lobby</b><span>Leave this mock draft</span></button>':""}
  </div></div>`;}
 let lmFetchErr=null;let lmMoveFrom=null;
 async function lmFetch(id){
