@@ -2388,7 +2388,11 @@ body:has(#tab-mock.on.mock-live),body:has(#tab-room.on){overflow:hidden;overscro
 .lm-bannerctl .btn{min-height:36px;padding:8px 13px;border-radius:10px;font-size:13px;font-weight:750;box-shadow:none;white-space:nowrap}
 .lm-bannerctl .btn.ghost{background:var(--rm-panel2);color:var(--ink);border:1px solid var(--rm-line)}
 .lm-bannerctl .room-toggle{white-space:nowrap;font-size:12.5px}
-@media(max-width:760px){.lm-bannerctl .room-toggle{display:none}.lm-bannerctl .btn{padding:7px 10px;font-size:12px}}
+.lm-bannerctl .copy-short{display:none}
+.mock-setmenu .menu-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box;padding:18px 28px;cursor:pointer}
+.mock-setmenu .menu-toggle b{margin:0}
+.mock-setmenu .menu-toggle input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--accent);cursor:pointer}
+@media(max-width:760px){.lm-bannerctl .btn{min-height:36px;padding:7px 9px;font-size:12px}.lm-bannerctl .copy-full{display:none}.lm-bannerctl .copy-short{display:inline}.room-mtop{gap:6px;padding-left:8px;padding-right:8px}.room-mtop:has(.lm-bannerctl) .ttl{display:none}.room-mtop:has(.lm-bannerctl) .room-mclock{margin-right:auto;text-align:left}.room-mtop .room-pause-pill{padding:0 10px;font-size:12.5px;white-space:nowrap}.room-mtop .room-mclock{min-width:44px}.mock-setmenu .menu-toggle{padding:16px 22px}}
 #tab-mock.on.mock-live{position:fixed;inset:0;z-index:120;width:auto;left:0;transform:none;background:var(--rm-bg);display:flex;flex-direction:column;margin:0;padding:0}
 #tab-mock.mock-live .mock-head,#tab-mock.mock-live .mock-landing{display:none!important}
 #tab-mock.mock-live #mockBody{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -3708,8 +3712,7 @@ function mockPausePill(){
  return `<button class="room-pause-pill${mockPaused?" resume":""}" data-mock-pause aria-label="${mockPaused?"Resume mock draft":"Pause mock draft"}">${roomIcon(mockPaused?"play":"pause")}${mockPaused?"Resume":"Pause"}</button>`;}
 function lmLobbyBannerCtl(){
  if(!(mockMode==="live"&&lmState&&lmState.status==="lobby"))return "";
- const host=lmIsHost();
- return `<span class="lm-bannerctl"><button class="btn ghost" data-lm-copy>Copy invite</button>${host?`<label class="room-toggle"><input type="checkbox" id="lmBotsToggle" ${lmState.bots?"checked":""}> Bots fill</label>`:""}</span>`;}
+ return `<span class="lm-bannerctl"><button class="btn ghost" data-lm-copy aria-label="Copy invite link" title="Copy invite link"><span class="copy-full">Copy invite</span><span class="copy-short">Invite</span></button></span>`;}
 function mockBannerHtml(){
  const unread=typeof chatUnread==="function"?chatUnread():0;
  const secs=mockMode==="live"&&lmState?lmState.timerSec:+($("#mockTimerSel")?$("#mockTimerSel").value:0);
@@ -3718,7 +3721,7 @@ function mockBannerHtml(){
   <button class="room-dback" id="mockBackBtn" aria-label="Back to main page" title="Back">${roomIcon("back")}</button>
   <div class="room-dtitle"><b>Fasak IPL HQ</b><span>${"Mock Draft"} · ${timer} · 10 teams · 13 rounds · Snake${mockSpot>=0?" · Spot "+(mockSpot+1):" · Spectating"}</span></div>
   <div class="room-dclock"><div class="big" id="mockClockBigD">—</div><div class="lab" id="mockClockLabD">Mock draft</div></div>
-  ${mockPausePill()}${lmLobbyBannerCtl()}
+  ${lmLobbyBannerCtl()}${mockPausePill()}
   <div class="room-dicons">
    <button id="mockBellBtn" class="${roomNotify?"on":"off"}" aria-label="Notifications ${roomNotify?"on":"off"}" title="Notifications">${roomIcon(roomNotify?"bell":"bellOff")}${unread?`<span class="bdg">${unread>99?"99+":unread}</span>`:""}</button>
    <button id="mockSoundBtn" class="${roomSound?"on":"off"}" aria-label="Pick sound ${roomSound?"on":"off"}" title="Pick sound">${roomSound?roomIcon("sound"):roomIcon("soundOff")}</button>
@@ -3881,7 +3884,7 @@ function mockMobileHtml(searchVal){
   <div class="ttl"><b>${mockMode==="live"&&lmState&&lmState.status==="lobby"?"Mock Draft lobby":mockFilled()>=130?"Draft complete":mockPaused?"Mock paused":"Mock Draft"}</b>
   <span>${mockFilled()>=130?"130 picks in":"Round "+round+" · Pick "+round+"."+((i%10)+1)+" · #"+(i+1)+" overall · "+mockFilled()+" of 130 in"}</span></div>
   <div class="room-mclock"><div class="big" id="mockClockBigM">—</div><div class="lab" id="mockClockLabM">On the clock</div></div>
-  ${mockPausePill()}${lmLobbyBannerCtl()}
+  ${lmLobbyBannerCtl()}${mockPausePill()}
   <button class="gear" id="mockGearBtn" aria-label="Mock draft settings">${roomIcon("gear")}</button>
  </div>
  <div class="room-mstatus">${mockStatusHtml()}</div></div>
@@ -3935,11 +3938,11 @@ function bindMock(){
  on("[data-lm-start]",()=>lmStart());
  on("#lmDeleteBtn",()=>lmDelete());
  on("#lmLeaveBtn",()=>lmExit());
- on("[data-lm-copy]",async e=>{
-  try{await navigator.clipboard.writeText(lmShareLink());e.currentTarget.textContent="Copied";}
+ on("[data-lm-copy]",async e=>{const b=e.currentTarget,orig=b.innerHTML;
+  try{await navigator.clipboard.writeText(lmShareLink());b.textContent="Copied";setTimeout(()=>{if(b.isConnected)b.innerHTML=orig;},1800);}
   catch(err){prompt("Copy invite link",lmShareLink());}});
  on("#mockMenuLeave",()=>{mockSettingsOpen=false;lmExit();});
- const bt=$("#lmBotsToggle");if(bt)bt.onchange=async()=>{
+ const bt=$("#lmBotsToggle");if(bt)bt.onchange=async()=>{bt.disabled=true;
   await lmWrite(s=>{if(s.host!==me.u||s.status!=="lobby")return false;s.bots=bt.checked;});
   lmSync();mockRenderAll();};
  const sw=$("#mockSettingsWrap");
@@ -5539,6 +5542,7 @@ function mockSettingsMenuHtml(){
   <button type="button" id="mockMenuCopy" role="menuitem"><b>Copy Invite Link</b><span>${live?"Your friends can join via this link":"Create a shareable mock and copy its link"}</span></button>
   <button type="button" id="mockMenuSettings" role="menuitem"><b>Draft Settings</b><span>Draft order, timer, scoring, and more</span></button>
   <button type="button" id="mockMenuStart" role="menuitem" ${canStart?"":"disabled"}><b>${startLabel}</b><span>${lobby?"Finalize settings and start the draft now":live&&lmState.status==="live"?"Draft already in progress":mockPaused?"Resume the draft now":"Draft already in progress"}</span></button>
+  ${host&&lobby?`<label class="menu-toggle"><span style="margin:0"><b>Bots fill empty slots</b><span>Bot teams take any open seats at start</span></span><input type="checkbox" id="lmBotsToggle" ${lmState.bots?"checked":""} aria-label="Bots fill empty slots"></label>`:""}
   <button type="button" id="mockMenuDelete" role="menuitem" class="danger" ${canDelete?"":"disabled"}><b>Delete Draft</b><span>${live&&!host?"Only the host can delete this draft":"Delete this draft"}</span></button>
   ${live?'<button type="button" id="mockMenuLeave" role="menuitem"><b>Leave Lobby</b><span>Leave this mock draft</span></button>':""}
  </div></div>`;}
@@ -5864,6 +5868,7 @@ function lmSettingsHtml(){
   <div class="rs-row"><span>Host</span><b>${esc(st.host)}</b></div>
   <div class="rs-row"><span>Status</span><b>${esc(st.status)} · ${mockFilled()} of 130 picks</b></div>
   <div class="rs-row"><span>Share link</span><div class="rs-share"><input id="lmSettingsLink" readonly value="${esc(lmShareLink())}" aria-label="Mock draft invite link"><button class="btn ghost" id="lmSettingsCopyBtn" style="width:auto;flex:0 0 auto">Copy link</button></div></div>
+  ${host&&st.status==="lobby"?`<div class="rs-row"><span>Bots fill empty slots</span><label class="room-toggle"><input type="checkbox" id="lmBotsToggle" ${st.bots?"checked":""}> Bots fill</label></div>`:""}
   ${host?`<div class="rs-btns">
    ${st.status==="live"?'<button class="btn ghost" id="lmPauseBtn">Pause</button>':""}
    ${st.status==="paused"?'<button class="btn" id="lmPauseBtn">Resume</button>':""}
