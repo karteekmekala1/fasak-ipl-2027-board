@@ -148,6 +148,14 @@ summary{cursor:pointer;font-weight:800;font-size:13.5px;padding:8px 2px}
 .login input:focus{border-color:var(--accent)}
 .login .err{color:var(--bad);font-weight:700;font-size:13.5px;min-height:20px;margin:4px 0}
 .login .btn{width:100%;padding:15px;font-size:16px;margin-top:6px}
+/* Milo view-only: hide commissioner/write surfaces, keep reading/navigation */
+body.view-only #chatAdmin,body.view-only .chat-del,body.view-only [data-gear="commissioner"],
+body.view-only [data-gear="pin"],body.view-only .btier-ctl,body.view-only .movewrap,
+body.view-only #roomGearBtn,body.view-only #roomGearBtnD,body.view-only #mockGearBtn,
+body.view-only #mockGearBtnD,body.view-only #roomPickMenu,body.view-only [data-lm-copy]{display:none!important}
+body.view-only [data-room-empty],body.view-only [data-mock-empty]{pointer-events:none}
+body.view-only [data-room-empty] .assign-plus,body.view-only [data-mock-empty] .assign-plus{display:none}
+body.view-only button:disabled,body.view-only input:disabled,body.view-only select:disabled{opacity:.45;cursor:not-allowed}
 footer{color:var(--muted);font-size:12.5px;line-height:1.6;margin:28px 4px 0;text-align:center}
 .empty{text-align:center;color:var(--muted);padding:34px 12px;font-weight:700}
 h2.sec{font-size:22px;margin:18px 2px 6px}
@@ -2600,7 +2608,7 @@ body:has(#tab-mock.on.mock-live),body:has(#tab-room.on){overflow:hidden;overscro
    <span class="lab">Your draft spot</span>
    <div class="spotrow" id="mockSpots" style="margin:0 0 12px"></div>
    <span class="lab">Timer per pick</span>
-   <select id="mockTimerSel"><option value="0">Off</option><option value="30">30 sec</option><option value="60">60 sec</option><option value="90">90 sec</option></select>
+   <select id="mockTimerSel"><option value="0">No timer</option><option value="15">15 sec</option><option value="30">30 sec</option><option value="60">60 sec</option><option value="90">90 sec</option></select>
    <label class="room-toggle" style="margin-top:12px"><input type="checkbox" id="lmBots" checked> Bots fill empty slots</label>
    <div class="status" id="mockSpotStatus" style="margin-top:8px"></div>
    <div class="mock-join"><input id="lmJoinInput" placeholder="Mock ID or invite link" aria-label="Mock ID or invite link"><button class="btn ghost" id="lmJoinBtn">Join</button></div>
@@ -2688,7 +2696,7 @@ body:has(#tab-mock.on.mock-live),body:has(#tab-room.on){overflow:hidden;overscro
 <input id="pinInput" placeholder="PIN (4–6 digits)" inputmode="numeric" autocomplete="current-password" type="password" maxlength="6">
 <div class="err" id="loginErr"></div>
 <button class="btn" id="loginBtn">Let's go</button>
-<p class="note">Managers: karteek, Harsha, Vishal, Anirudh, Sai, Sid, vishwa, Ravi, Raja, Karthik V</p>
+<p class="note">Managers: karteek, Harsha, Vishal, Anirudh, Sai, Sid, vishwa, Ravi, Raja, Karthik V · Milo (view only)</p>
 </div></div>
 <div class="sheetwrap" id="sortSheetWrap"><div class="sheet" role="dialog" aria-label="Player grid settings"><div class="sheethead"><div class="grab"></div><h3>Player Grid Settings</h3><button class="sheetx" aria-label="Close">×</button></div><div class="sheetbody">
 <div class="seclabel">Sort by</div><div class="opts" id="sortOpts"></div>
@@ -2731,6 +2739,60 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 const byId={}; DATA.board.forEach(p=>byId[p.id]=p);
 const miloOrder=DATA.board.map(p=>p.id), miloRank={}; miloOrder.forEach((id,i)=>miloRank[id]=i+1);
 let me=null, order=miloOrder.slice(), viewing=null, boardRoles=new Set(), saveTimer=null, expandedId=null;
+/* Milo view-only pseudo-user: not one of the 10 managers, never in standings/draft order.
+   Only a PBKDF2 verifier is embedded; the PIN itself is not in source. */
+const VIEW_ONLY_USER={u:"Milo",t:"View only",viewOnly:true};
+const VIEW_ONLY_VERIFIER={salt:"155d6b682b025b4fc70ef32fc252036b",hash:"f40a7a63460a4f26b100c52bbb995ac334ed12ee020d73ddb182da6b913c5c07"};
+function isViewOnly(){return !!(me&&me.viewOnly);}
+const VIEW_ONLY_DISABLE=[
+ "#resetBtn","#mockNewTopBtn","#lmCreateBtn","#mockStartBtn","#lmJoinBtn","#lmJoinInput",
+ "#mockTimerSel","#lmBots","[data-spot]","#chatInput","#chatSend","#chatDockInput","#chatDockSend",
+ "#mockChatInput","#mockChatSend","#roomChatInput","#roomChatSend",".chat-del","#resetPinBtn","#resetMember",
+ "[data-room-draft]","[data-room-q]","[data-room-qup]","[data-room-qdown]","[data-room-qdel]",
+ "[data-room-seat]","[data-room-leave]","[data-room-mv]","[data-room-pause-toggle]",
+ "#roomCreateBtn","#roomStartBtn","#roomPauseBtn","#roomResumeBtn","#roomForceBtn","#roomUndoBtn",
+ "#roomResetBtn","#roomDeleteBtn","#roomRandomBtn","#roomReverseBtn","#roomLockSeatsBtn","#roomReadyBtn",
+ "#roomAutoRollBtn","#roomAutoRollBtnTop","#roomGearBtn","#roomGearBtnD","#roomSettingsUpdate",
+ "#roomNameInput","#roomTimerSel","#roomFirst4","#roomAutoExpiry",
+ "[data-pick-act='change']","[data-pick-act='undo']","[data-pick-act='remove']","[data-change-to]",
+ "[data-q]","[data-qdraft]","[data-draft]","[data-lm-seat]","[data-lm-start]","[data-lm-copy]",
+ "[data-mock-pause]","[data-mock-autoroll]","#mockAutoRollBtn","#mockGearBtn","#mockGearBtnD",
+ "#mockMenuCopy","#mockMenuSettings","#mockMenuStart","#mockMenuDelete","#mockMenuLeave",
+ "#lmPauseBtn","#lmForceBtn","#lmUndoBtn","#lmResetBtn","#lmDeleteBtn2","#lmBotsToggle","#lmSettingsCopyBtn","#lmTimerSel",
+ "#mockUndoBtn","#mockResetBtn","#mockNewBtn","#mockTimerSel2",
+ "[data-mock-act='change']","[data-mock-act='undo']","[data-mock-act='remove']",
+ "#tmAutoBtn","#tmAutoSave","#tmCaptainSel","#tmVcSel","[data-tm-swap]","[data-tm-bid]","[data-tm-tradefor]",
+ "[data-tm-accept]","[data-tm-reject]","[data-tm-counter]","[data-tm-bidcancel]",
+ "[data-tm-give]","[data-tm-get]","[data-tm-blockcheck]","#tmTradePartner","#tmTradeSend","#tmTradeCancelCounter",
+ "#tmBidAmt","#tmBidDrop","#tmBidSend","#tmSettingsSave","[data-tm-set]",
+ "#tmProcessWaivers","#tmReverseTrade","#tmCommMgr","#tmCommAdd","#tmCommDrop","#tmCommRosterSave",
+ "#tmPinMgr","#tmPinReset"].join(",");
+function applyViewOnlyControls(){
+ document.querySelectorAll("[data-viewonly-disabled]").forEach(el=>{
+  if(!isViewOnly()){el.disabled=false;el.removeAttribute("data-viewonly-disabled");el.removeAttribute("aria-disabled");}});
+ if(!isViewOnly())return;
+ document.querySelectorAll(VIEW_ONLY_DISABLE).forEach(el=>{
+  if(!el.disabled){el.disabled=true;el.setAttribute("data-viewonly-disabled","1");}
+  el.setAttribute("aria-disabled","true");el.title="View only";});}
+new MutationObserver(()=>{if(isViewOnly())applyViewOnlyControls();})
+ .observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("click",e=>{
+ if(isViewOnly()&&e.target.closest&&e.target.closest(VIEW_ONLY_DISABLE)){
+  e.preventDefault();e.stopImmediatePropagation();}},true);
+document.addEventListener("contextmenu",e=>{
+ if(isViewOnly()&&e.target.closest&&e.target.closest("[data-room-pick],[data-mock-pick],[data-room-empty],[data-mock-empty]")){
+  e.preventDefault();e.stopImmediatePropagation();}},true);
+/* Hard backend guard: view-only can read shared state, never POST to it.
+   This also stops timer/bot auto-pick drivers from writing while Milo watches. */
+const __nativeFetch=window.fetch.bind(window);
+window.fetch=function(input,init){
+ if(isViewOnly()){
+  const url=typeof input==="string"?input:(input&&input.url)||"";
+  const method=String((init&&init.method)||(input&&input.method)||"GET").toUpperCase();
+  if(url.indexOf(API)===0&&method!=="GET"&&method!=="HEAD"){
+   return Promise.resolve(new Response(JSON.stringify({error:"View only"}),
+    {status:403,headers:{"Content-Type":"application/json"}}));}}
+ return __nativeFetch(input,init);};
 /* editable tiers: [{start:0-based board index, name}]; defaults until user edits */
 function defaultTiers(){return DATA.tiers.map(t=>({start:parseInt(t.ranks)-1,name:t.name}));}
 function sanitizeTiers(arr){
@@ -2932,7 +2994,8 @@ $$("[data-hist]").forEach(b=>b.onclick=()=>{histView=b.dataset.hist;showTab("his
 $$("[data-go-home]").forEach(b=>b.onclick=()=>showTab("home"));
 /* login */
 const ALIASES={"karthikvepuri":"Karthik V","karthik vepuri":"Karthik V","karthikv":"Karthik V","raja shekar reddy erri":"Raja","raja erri":"Raja","karteek mekala":"karteek"};
-function findMember(name){const n=name.trim().toLowerCase(); if(ALIASES[n])return DATA.members.find(m=>m.u===ALIASES[n]);
+function findMember(name){const n=name.trim().toLowerCase(); if(n==="milo")return VIEW_ONLY_USER;
+ if(ALIASES[n])return DATA.members.find(m=>m.u===ALIASES[n]);
  return DATA.members.find(m=>m.u.toLowerCase()===n);}
 function syncTopbar(){const t=document.querySelector(".topwrap");if(t)document.documentElement.style.setProperty("--topbar-h",t.offsetHeight+"px");}
 window.addEventListener("resize",syncTopbar);
@@ -2944,15 +3007,17 @@ function applyAuthGate(){const locked=!me;document.body.classList.toggle("locked
 function closeLogin(){if(me)return;document.body.classList.add("login-dismissed");applyAuthGate();syncTopbar();
  const b=$("#switchBtn");if(b)b.focus({preventScroll:true});}
 function closeAllSheets(){$$(".sheetwrap.on,.overlay.on:not(#loginOverlay)").forEach(el=>el.classList.remove("on"));document.body.classList.remove("sheet-open");}
-function setMe(m){me=m;$("#whoBox").style.display="flex";$("#whoRow").classList.add("on");
- $("#whoName").textContent=m?m.u:"Login";const av=$("#whoAv");if(av)av.textContent=m?m.u.charAt(0).toUpperCase():"?";$("#switchBtn").textContent=m?"Switch":"Login";
+function setMe(m){me=m;document.body.classList.toggle("view-only",isViewOnly());
+ $("#whoBox").style.display="flex";$("#whoRow").classList.add("on");
+ $("#whoName").textContent=m?(m.viewOnly?m.u+" · View only":m.u):"Login";const av=$("#whoAv");if(av)av.textContent=m?m.u.charAt(0).toUpperCase():"?";$("#switchBtn").textContent=m?"Switch":"Login";
  $("#switchBtn").setAttribute("aria-label",m?("Logged in as "+m.u+". Switch manager"):"Login with name and PIN");
  applyAuthGate();syncTopbar();const hw=$("#homeWho");if(hw)hw.textContent=m?m.u:"Login";
  if(typeof renderHome==="function")renderHome();if(typeof renderChat==="function")renderChat();
  if(m&&typeof fetchChat==="function")fetchChat();if(m&&typeof fetchRoom==="function"){fetchRoom();roomLoadQueue();}
  if(m&&typeof tmLoad==="function")tmLoad();
  if(m&&typeof lmOpen==="function"){const pend=sessionStorage.getItem("fasakipl-pending-mock");
-  if(pend){sessionStorage.removeItem("fasakipl-pending-mock");setTimeout(()=>lmOpen(pend),50);}}}
+  if(pend){sessionStorage.removeItem("fasakipl-pending-mock");setTimeout(()=>lmOpen(pend),50);}}
+ applyViewOnlyControls();if(m&&!m.viewOnly&&typeof renderChat==="function")renderChat();}
 /* name + PIN auth. PIN stored only as PBKDF2 hash in shared store. */
 async function pinHash(pin,saltHex){
  const enc=new TextEncoder();
@@ -2973,6 +3038,25 @@ const SERVER_BUSY="League server is busy right now. Your PIN is fine, wait a few
 async function login(name,pin,fromSession){
  const m=findMember(name||"");
  if(!m){$("#loginErr").textContent="That name isn't in the league. Check spelling.";return false;}
+ if(m.viewOnly){
+  let sess=null;try{sess=JSON.parse(localStorage.getItem("fasakipl-session")||"null");}catch(e){}
+  if(fromSession){
+   if(sess&&sess.u==="Milo"&&sess.v===VIEW_ONLY_VERIFIER.hash.slice(0,24)){
+    saveLocalVerifier("Milo",VIEW_ONLY_VERIFIER.salt,VIEW_ONLY_VERIFIER.hash);
+    setMe(m);await loadMyBoard();return true;}
+   localStorage.removeItem("fasakipl-session");localStorage.removeItem("fasakipl-user");
+   $("#loginInput").value="Milo";document.body.classList.remove("login-dismissed");
+   $("#loginOverlay").classList.add("on");$("#loginErr").textContent="Enter your PIN to continue.";
+   setMe(null);return false;}
+  pin=String(pin||"").trim();
+  if(!/^\d{4,6}$/.test(pin)){$("#loginErr").textContent="PIN must be 4–6 digits.";$("#pinInput").focus();return false;}
+  $("#loginErr").textContent="Checking…";
+  const hash=await pinHash(pin,VIEW_ONLY_VERIFIER.salt);
+  if(hash!==VIEW_ONLY_VERIFIER.hash){$("#loginErr").textContent="Wrong PIN.";return false;}
+  localStorage.setItem("fasakipl-session",JSON.stringify({u:"Milo",v:hash.slice(0,24)}));
+  saveLocalVerifier("Milo",VIEW_ONLY_VERIFIER.salt,VIEW_ONLY_VERIFIER.hash);
+  $("#loginErr").textContent="";$("#pinInput").value="";
+  localStorage.setItem("fasakipl-user","Milo");setMe(m);await loadMyBoard();return true;}
  if(fromSession){
    const rec=await fetchUser(m.u);
    let sess=null;try{sess=JSON.parse(localStorage.getItem("fasakipl-session")||"null");}catch(e){}
@@ -3035,6 +3119,8 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="chatLoginBtn")
 function sanitize(ids){const seen=new Set(),out=[];(ids||[]).forEach(id=>{if(byId[id]&&!seen.has(id)){seen.add(id);out.push(id);}});
  miloOrder.forEach(id=>{if(!seen.has(id))out.push(id);});return out;}
 async function loadMyBoard(){
+ if(isViewOnly()){order=miloOrder.slice();myTiers=defaultTiers();editingTier=null;viewing=null;
+  setStatus("View only");renderBoard();return;}
  let local=null; try{local=JSON.parse(localStorage.getItem("fasakipl-board-"+slug(me.u))||"null");}catch(e){}
  let remote=null;
  try{const r=await fetch(API+"/boards/"+slug(me.u)); if(r.ok)remote=await r.json();}catch(e){}
@@ -3048,6 +3134,7 @@ function timeLabel(iso){const d=new Date(iso);return d.toLocaleDateString([],{mo
 function setStatus(msg,err){const el=$("#saveStatus");el.textContent=msg;el.classList.toggle("err",!!err);}
 /* save */
 function onOrderChanged(){
+ if(isViewOnly())return;
  if(!me){openLogin();return;}
  const payload={username:me.u,team:me.t,order:order.slice(),tiers:myTiers.map(t=>({...t})),updated_at:new Date().toISOString()};
  localStorage.setItem("fasakipl-board-"+slug(me.u),JSON.stringify(payload));
@@ -3098,8 +3185,9 @@ function renameTier(idx,name){
  if(n&&n!==myTiers[idx].name){myTiers[idx].name=n;onTiersChanged();}
  else renderBoard();}
 function renderBoard(){
- const src=viewing?viewing.order:order, readOnly=!!viewing;
- $("#viewBanner").innerHTML=viewing?`<div class="banner">👁️ Viewing ${esc(viewing.username)}'s board (read-only)
+ const src=viewing?viewing.order:order, readOnly=!!viewing||isViewOnly();
+ $("#viewBanner").innerHTML=isViewOnly()?`<div class="banner">Milo · View only. Board editing is disabled.</div>`
+  :viewing?`<div class="banner">👁️ Viewing ${esc(viewing.username)}'s board (read-only)
   <button class="btn small" id="backBtn">Back to mine</button></div>`:"";
  if(viewing)$("#backBtn").onclick=()=>{viewing=null;renderBoard();};
  const q=$("#boardSearch").value.trim().toLowerCase(), filtering=q||boardRoles.size;
@@ -3190,6 +3278,7 @@ function dropPlayer(srcIdx,insertIdx,intendedTier){
   myTiers[0].start=0;}
  const y=window.scrollY;renderBoard();window.scrollTo(0,y);onOrderChanged();}
 function initBoardDrag(list){
+ if(isViewOnly())return;
  list.querySelectorAll(".brow2").forEach(row=>{
   row.addEventListener("pointerdown",e=>{
    if(e.button!=null&&e.button!==0)return;
@@ -3628,6 +3717,7 @@ function mockRenderSpots(){
   $("#mockSpotStatus").textContent=mockSpotChoice==="random"?"Random spot at start":"Spot "+mockSpotChoice+" selected";
   mockRenderSpots();});}
 function mockStart(){
+ if(isViewOnly()){lmCreateMsg("View only. Mock creation is disabled.",true);return;}
  if(mockSpotChoice==null)mockSpotChoice="random";
  mockSpot=mockSpotChoice==="random"?Math.floor(Math.random()*10):mockSpotChoice-1;
  lmCreateMsg("",false);
@@ -3647,6 +3737,7 @@ function mockReset(){
  const tm=$("#tab-mock");if(tm)tm.classList.remove("mock-live","mock-lobby");
  mockRenderSpots();if(typeof mockRenderLanding==="function")mockRenderLanding();}
 function mockMakePick(p,mi,slotIdx){
+ if(isViewOnly())return false;
  const idx=slotIdx==null?mockFirstEmpty():slotIdx;
  if(idx>=130||mockPickAt(idx))return false;
  mockPicks.push({name:p.name,mgr:mi,round:mockRound(idx),pick:idx+1});
@@ -3667,6 +3758,7 @@ function mockBotChoice(mi){
   return {p,score};}).sort((a,b)=>b.score-a.score);
  return scored[0]&&scored[0].p;}
 function mockAdvance(){
+ if(isViewOnly())return;
  if(mockMode==="live"){lmMaybeDrive();return;}
  clearTimeout(mockBotTimer);
  if(!mockStarted||mockPaused||mockFilled()>=130){mockRenderClock();return;}
@@ -3744,7 +3836,7 @@ function mockBoardHtml(){
  let h=mockManagers.map((m,i)=>{
   if(lobby){
    const occ=lmState.order[i],mine=me&&occ===me.u;
-   const sub=mine?(lmMoveFrom===i?"Tap an open spot to move":(lmIsHost()?"Host · you · tap to move":"You · tap to move")):!occ?(lmMoveFrom!=null?"Move here":"Sit here"):mockSpot>=0?"Swap here":occ===lmState.host?"Host":"Seated";
+   const sub=isViewOnly()?(occ?(occ===lmState.host?"Host":"Seated"):"Open"):mine?(lmMoveFrom===i?"Tap an open spot to move":(lmIsHost()?"Host · you · tap to move":"You · tap to move")):!occ?(lmMoveFrom!=null?"Move here":"Sit here"):mockSpot>=0?"Swap here":occ===lmState.host?"Host":"Seated";
    return `<button type="button" class="room-mgr seatbtn${mine?" me":""}${occ?"":" open-seat"}${lmMoveFrom===i?" moving":lmMoveFrom!=null&&!occ?" move-target":""}" data-lm-seat="${i}" title="${esc(sub)} · Spot ${i+1}" aria-label="Spot ${i+1}, ${esc(occ||"open")}, ${esc(sub)}">${avatarHtml(occ||"?","","ava")}<span class="mgrname">${esc(occ||("Spot "+(i+1)))}${mine?" (you)":""}</span><span class="seat-sub">${esc(sub)}</span></button>`;}
   return `<div class="room-mgr${i===mockSpot?" me":""}${on===i?" onclock":""}">${avatarHtml(m,"","ava")}<span class="mgrname">${esc(m)}${i===mockSpot?" (you)":""}</span></div>`;}).join("");
  for(let r=1;r<=13;r++)for(let c=0;c<10;c++){
@@ -3825,7 +3917,7 @@ function mockSideHtml(bare){
   <div class="room-chatbar"><input id="mockChatInput" placeholder="Message as ${esc(me?me.u:"")}…" autocomplete="off">
   <button class="btn small" id="mockChatSend">Send</button></div></div>`;
  }else{
-  const view=mockTeamView==null?mockSpot:mockTeamView;
+  const view=mockTeamView==null?(mockSpot>=0?mockSpot:0):mockTeamView;
   const roster=mockRoster(view),best=mockBestXI(roster);
   body=`<div class="room-btns" style="margin:0 0 8px"><select id="mockTeamSel">${mockManagers.map((m,i)=>`<option value="${i}"${i===view?" selected":""}>${esc(m)}${i===mockSpot?" (you)":""}</option>`).join("")}</select>
   <span class="room-status">${roster.length}/13 · Squad proj ${roster.reduce((a,p)=>a+p.proj,0)}${best?" · Best XI "+best.total:""}</span></div>`
@@ -3850,7 +3942,7 @@ function mockSettingsHtml(){
   <div class="room-setbody"><h3>Mock Draft Settings</h3><div class="sub">Bots fill the other nine spots · no league sync</div>
   <div class="room-field"><span class="lab">Draft type</span><div class="room-seg"><div class="on">Snake<small>Default</small></div><div>10<small>Teams</small></div><div>13<small>Rounds</small></div></div></div>
   <div class="room-field"><label for="mockTimerSel2">Timer per pick</label>
-  <select id="mockTimerSel2">${[0,30,60,90].map(v=>`<option value="${v}"${secs===v?" selected":""}>${v?v+" sec":"Off"}</option>`).join("")}</select></div>
+  <select id="mockTimerSel2">${[0,15,30,60,90].map(v=>`<option value="${v}"${secs===v?" selected":""}>${v?v+" sec":"No timer"}</option>`).join("")}</select></div>
   <div class="room-field"><span class="lab">Your spot</span><div class="room-seg"><div class="on">Spot ${mockSpot+1}<small>${esc(mockManagers[mockSpot]||"")}</small></div></div></div>
   <div class="room-btns">
    <button class="btn ghost small" id="mockUndoBtn" ${mockPicks.some(x=>x.mgr===mockSpot)?"":"disabled"}>Undo my last pick</button>
@@ -3942,6 +4034,11 @@ function bindMock(){
   try{await navigator.clipboard.writeText(lmShareLink());b.textContent="Copied";setTimeout(()=>{if(b.isConnected)b.innerHTML=orig;},1800);}
   catch(err){prompt("Copy invite link",lmShareLink());}});
  on("#mockMenuLeave",()=>{mockSettingsOpen=false;lmExit();});
+ const lt=$("#lmTimerSel");if(lt)lt.onchange=async()=>{lt.disabled=true;const v=+lt.value;
+  await lmWrite(s=>{if(s.host!==me.u)return false;s.timerSec=v;
+   if(s.status==="live")s.deadline=v?Date.now()+v*1000:null;
+   if(s.status==="paused")s.pausedLeft=v?v*1000:null;});
+  lmSync();mockRenderAll();};
  const bt=$("#lmBotsToggle");if(bt)bt.onchange=async()=>{bt.disabled=true;
   await lmWrite(s=>{if(s.host!==me.u||s.status!=="lobby")return false;s.bots=bt.checked;});
   lmSync();mockRenderAll();};
@@ -4162,8 +4259,8 @@ function renderHome(){
    </div>
   </div>
  </div>
- <div class="home-card home-yourboard"><div class="lab">Your board</div><div class="big" id="homeWho">${me?esc(me.u):"Login"}</div>
-  <div class="sub2">Saved order and tiers ready</div>
+ <div class="home-card home-yourboard"><div class="lab">${me&&me.viewOnly?"View only board":"Your board"}</div><div class="big" id="homeWho">${me?esc(me.u):"Login"}</div>
+  <div class="sub2">${me&&me.viewOnly?"Read-only access to every page":"Saved order and tiers ready"}</div>
   <button class="btn ghost small" data-home-tab="board">Open board</button></div>`;
  $$("#homeBody [data-home-year]").forEach(b=>b.onclick=()=>{homeYear=b.dataset.homeYear;renderHome();});
  $$("#homeBody [data-home-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.homeTab));
@@ -4260,8 +4357,8 @@ function updateChatDock(){
  const n=chatUnread(),b=$("#chatDockBadge");
  if(b){b.textContent=n>99?"99+":String(n);b.classList.toggle("on",n>0&&!chatDockOpen);}
  const di=$("#chatDockInput"),ds=$("#chatDockSend");
- if(di){di.placeholder=me?`Message as ${me.u}…`:"Login required";di.disabled=!me;}
- if(ds)ds.disabled=!me||chatSending;}
+ if(di){di.placeholder=isViewOnly()?"View only":me?`Message as ${me.u}…`:"Login required";di.disabled=!me||isViewOnly();}
+ if(ds){ds.disabled=!me||chatSending||isViewOnly();ds.style.display=isViewOnly()?"none":"";}}
 function setChatDockState(state){chatDockState=state;
  localStorage.setItem("fasakipl-chat-bubble",state);
  updateChatDock();
@@ -4283,9 +4380,10 @@ function renderChat(){
  document.querySelectorAll("#chatFeed [data-del],#chatDockFeed [data-del],#roomChatFeed [data-del]").forEach(b=>b.onclick=()=>deleteChat(b.dataset.del));
  updateChatDock();
  const inp=$("#chatInput"),send=$("#chatSend"),cl=$("#chatLoginBtn");
- if(inp){inp.placeholder=me?`Message as ${me.u}…`:"Login required";inp.disabled=!me;}
+ if(inp){inp.placeholder=isViewOnly()?"View only":me?`Message as ${me.u}…`:"Login required";inp.disabled=!me||isViewOnly();}
  if(cl)cl.style.display=me?"none":"block";
- if(send){send.style.display=me?"block":"none";send.disabled=!me||chatSending;}}
+ if(send){send.style.display=me&&!isViewOnly()?"block":"none";send.disabled=!me||chatSending||isViewOnly();}
+ applyViewOnlyControls();}
 async function fetchChat(){
  if(!me)return chatMsgs;
  try{const r=await fetch(API+"/chat/messages",{cache:"no-store"});
@@ -4305,7 +4403,7 @@ async function postChat(msgs){
   body:JSON.stringify({messages:msgs.slice(-300),updated_at:new Date().toISOString()})});
  if(!r.ok)throw new Error(r.status);}
 async function sendChat(inp){
- if(!me)return;
+ if(!me||isViewOnly())return;
  inp=inp||$("#chatInput");const text=inp.value.trim();if(!text)return;
  const msg={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),u:me.u,text:text.slice(0,500),ts:new Date().toISOString()};
  /* optimistic: show instantly, sync in background */
@@ -4320,7 +4418,7 @@ async function sendChat(inp){
   $("#chatStatus").textContent="Send failed. Try again.";inp.value=text;}
  chatSending=false;renderChat();}
 async function deleteChat(id){
- if(!me)return;chatPending.delete(id);chatMsgs=chatMsgs.filter(m=>m.id!==id);renderChat();
+ if(!me||isViewOnly())return;chatPending.delete(id);chatMsgs=chatMsgs.filter(m=>m.id!==id);renderChat();
  try{const latest=await fetchChat();const merged=latest.filter(m=>m.id!==id);
   await postChat(merged);chatMsgs=merged;renderChat();
  }catch(e){$("#chatStatus").textContent="Delete failed. Try again.";}}
@@ -4415,7 +4513,7 @@ async function fetchRoom(){
  if(d&&d.status==="lobby"&&currentTab==="room"&&(!window.__readyAt||Date.now()-window.__readyAt>30000)){window.__readyAt=Date.now();roomFetchReady();}
  roomMaybeAuto();}
 async function writeRoom(mutator){
- if(roomBusy||!me)return false;roomBusy=true;
+ if(roomBusy||!me||isViewOnly())return false;roomBusy=true;
  try{
   /* read-modify-write with optimistic retry: re-read right before posting;
      if another manager wrote in between, re-apply on the freshest state
@@ -4451,17 +4549,18 @@ function roomAppendPick(st,p,mgr,source,slotIdx){
  else if(st.status==="live"&&wasFirst)roomSetDeadline(st);
  return true;}
 async function roomSaveQueue(){
+ if(isViewOnly())return;
  try{localStorage.setItem("fasakipl-room-queue",JSON.stringify(roomQueue));}catch(e){}
  if(!me)return;
  try{await fetch(API+"/draft/queues/"+slug(me.u),{method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify({u:me.u,queue:roomQueue,updatedAt:new Date().toISOString()})});}catch(e){}}
 async function roomLoadQueue(){
- if(!me)return;
+ if(!me||isViewOnly()){roomQueue=[];return;}
  try{const r=await fetch(API+"/draft/queues/"+slug(me.u),{cache:"no-store"});
   if(r.ok){const d=await r.json();if(d&&Array.isArray(d.queue)){roomQueue=d.queue;
    try{localStorage.setItem("fasakipl-room-queue",JSON.stringify(roomQueue));}catch(e){}}}}catch(e){}}
 async function roomHeartbeat(){
- if(!me||currentTab!=="room")return;
+ if(!me||isViewOnly()||currentTab!=="room")return;
  try{await fetch(API+"/draft/presence/"+slug(me.u),{method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify({u:me.u,ts:Date.now()})});}catch(e){}}
 async function roomFetchReady(){
@@ -4483,6 +4582,7 @@ function roomOnline(u){return roomPresence[u]&&Date.now()-roomPresence[u]<50000;
 function roomBeep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=roomBeep.ctx||(roomBeep.ctx=new C());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.36);}catch(e){}}
 function roomPickAlert(st){const mine=me&&roomOnClock(st)===me.u;if(roomSound)roomBeep();if(roomNotify&&mine&&"Notification" in window&&Notification.permission==="granted"){try{new Notification("Fasak IPL HQ",{body:"You are on the clock"});}catch(e){}}}
 async function roomMaybeAuto(){
+ if(isViewOnly())return;
  const st=roomState;
  if(!st||st.status!=="live"||st.autoExpiry===false||!st.deadline||Date.now()<st.deadline||roomAutoBusy||!me)return;
  const key=roomFirstEmpty(st)+":"+st.deadline;
@@ -4570,7 +4670,7 @@ function roomSettingsHtml(st){
   <div class="room-field"><label for="roomNameInput">Draft name</label><input type="text" id="roomNameInput" value="${esc(st.name||"Fasak IPL 27")}" ${dis}></div>
   <div class="room-field"><span class="lab">Draft type</span><div class="room-seg"><div class="on">Snake<small>Default</small></div><div>Linear<small>Locked</small></div><div>Auction<small>Locked</small></div></div></div>
   <div class="room-field"><span class="lab">Teams / rounds</span><div class="room-seg"><div class="on">10<small>Teams</small></div><div class="on">13<small>Rounds</small></div></div></div>
-  <div class="room-field"><label for="roomTimerSel">Timer per pick</label><select id="roomTimerSel" ${dis}>${[0,30,60,90,120].map(v=>`<option value="${v}"${st.timerSec===v?" selected":""}>${v?v+" sec":"Off"}</option>`).join("")}</select></div>
+  <div class="room-field"><label for="roomTimerSel">Timer per pick</label><select id="roomTimerSel" ${dis}>${[0,15,30,60,90].map(v=>`<option value="${v}"${st.timerSec===v?" selected":""}>${v?v+" sec":"No timer"}</option>`).join("")}</select></div>
   <label class="room-toggle"><input type="checkbox" id="roomAutoExpiry" ${st.autoExpiry===false?"":"checked"} ${dis}> Auto-pick when timer expires</label>
   ${comm?`<div class="room-btns">
    ${st.status==="lobby"?`<button class="btn small" id="roomStartBtn">Start draft</button>`:""}
@@ -4613,7 +4713,7 @@ function roomCommBar(st){
  const live=st.status==="live",paused=st.status==="paused",lobby=st.status==="lobby";
  return `<div class="room-panel"><h3>Commissioner</h3>
  <div class="room-btns">
- <label class="room-status">Timer <select id="roomTimerSel">${[0,30,60,90,120].map(v=>`<option value="${v}"${st.timerSec===v?" selected":""}>${v?v+" sec":"Off"}</option>`).join("")}</select></label>
+ <label class="room-status">Timer <select id="roomTimerSel">${[0,15,30,60,90].map(v=>`<option value="${v}"${st.timerSec===v?" selected":""}>${v?v+" sec":"No timer"}</option>`).join("")}</select></label>
  ${lobby?`<button class="btn ghost small" id="roomRandomBtn">Randomize order</button>
  <button class="btn small" id="roomStartBtn">Start draft</button>
  <button class="btn ghost small" id="roomDeleteBtn">Delete draft</button>`:""}
@@ -4747,6 +4847,7 @@ function chScrollSpy(){
  secs.forEach(s=>{if(s.getBoundingClientRect().top<=y+14)cur=s.dataset.chSec;});
  chSetChip(cur);}
 function openPickModal(ctx,title,sub,placeholder){
+ if(isViewOnly())return;
  pickModalCtx=ctx;roomChangeIdx=ctx.idx;
  $("#roomChangeTitle").textContent=title;
  $("#roomChangeSub").textContent=sub;
@@ -4887,6 +4988,7 @@ function bindRoomBoardPicks(){
  });}
 function hideMockPickMenu(){hideRoomPickMenu();mockReleaseBots();}
 function showMockPickMenu(idx,x,y){
+ if(isViewOnly())return;
  const pick=mockPickAt(idx);if(!pick)return;
  mockHoldBots();
  const p=mockByName[pick.name];
@@ -5019,7 +5121,7 @@ function roomSideHtml(st,bare){
   <div class="room-chatbar"><input id="roomChatInput" placeholder="Message as ${esc(me?me.u:"")}…" autocomplete="off">
   <button class="btn small" id="roomChatSend">Send</button></div></div>`;
  }else if(roomSide==="team"){
-  const view=roomTeamView||(me&&me.u)||st.order[0];
+  const view=roomTeamView||(me&&st.order.includes(me.u)?me.u:st.order[0]);
   const roster=roomRoster(st,view);
   body=`<div class="room-btns" style="margin:0 0 8px"><select id="roomTeamSel">${st.order.map(u=>`<option${u===view?" selected":""}>${esc(u)}</option>`).join("")}</select>
   <span class="room-status">${roster.length}/13 · Squad proj ${roster.reduce((a,p)=>a+p.proj,0)}</span></div>`+
@@ -5209,7 +5311,7 @@ function roomFilterPool(q){
  q=(q||"").toLowerCase();
  $$("#roomPool [data-room-row]").forEach(r=>{r.style.display=!q||r.dataset.roomRow.includes(q)?"":"none";});}
 async function roomMakePick(name){
- if(!me)return;
+ if(!me||isViewOnly())return;
  const p=mockByName[name];if(!p)return;
  await writeRoom(st=>{
   if(!st||st.status!=="live")return{error:"Draft is not live."};
@@ -5435,7 +5537,7 @@ renderBoardChips();renderBoard();renderStatControls();renderStats();
 /* ===== Live Mock: share link, seat claim, host controls, previous mocks ===== */
 async function apiGet(key){const r=await fetch(API+"/"+key,{cache:"no-store"});
  if(!r.ok){const e=new Error("get "+key+" "+r.status);e.status=r.status;throw e;}return await r.json();}
-async function apiPost(key,val){const r=await fetch(API+"/"+key,{method:"POST",
+async function apiPost(key,val){if(isViewOnly()){const e=new Error("View only");e.status=403;throw e;}const r=await fetch(API+"/"+key,{method:"POST",
  headers:{"Content-Type":"application/json"},body:JSON.stringify(val)});
  if(!r.ok){const e=new Error("post "+key+" "+r.status);e.status=r.status;throw e;}return r;}
 function lmErrText(e,what){
@@ -5603,7 +5705,7 @@ async function lmOpen(id){window.__mockBoardOpen=true;
   lmCreateMsg(msg,true);
   lmId=null;return;}
  lmState=st;
- if(["lobby","live","paused"].includes(st.status)&&Date.now()-(st.updatedAt||st.createdAt)>7*864e5){
+ if(!isViewOnly()&&["lobby","live","paused"].includes(st.status)&&Date.now()-(st.updatedAt||st.createdAt)>7*864e5){
   st.status="expired";
   await apiPost("mocks/"+id,{...st,v:(st.v||0)+1,updatedAt:Date.now()});
   await lmUpdateIndex(lmSummary(st));}
@@ -5615,6 +5717,7 @@ async function lmOpen(id){window.__mockBoardOpen=true;
  lmMaybeDrive();}
 let lmCreating=false;
 async function lmCreate(){
+ if(isViewOnly()){lmCreateMsg("View only. Mock creation is disabled.",true);return;}
  if(lmCreating)return;
  if(!me){lmCreateMsg("Log in first, then tap New Mock Draft.",true);
   if(typeof openLogin==="function")openLogin();return;}
@@ -5660,7 +5763,7 @@ function lmRenderLobby(){
  showTab("mock");
  mockRenderAll();}
 async function lmSeat(seat){
- if(!lmState||lmState.status!=="lobby"||!me)return;
+ if(isViewOnly()||!lmState||lmState.status!=="lobby"||!me)return;
  const cur0=lmDedupeOrder(lmState.order).indexOf(me.u);
  if(cur0===seat){lmMoveFrom=lmMoveFrom===seat?null:seat;mockRenderAll();return;}
  lmMoveFrom=null;
@@ -5695,10 +5798,12 @@ async function lmDelete(){
  await lmUpdateIndex({id},true);
  lmExit();}
 async function lmLoadQueue(){
+ if(isViewOnly()){mockQueue=[];return;}
  if(!lmId||!me)return;
  try{const q=await apiGet("mocks/"+lmId+"/queues/"+slug(me.u));
   mockQueue=q&&Array.isArray(q.queue)?q.queue:[];}catch(e){mockQueue=[];}}
 async function lmSaveQueue(){
+ if(isViewOnly())return;
  if(lmId&&me)try{await apiPost("mocks/"+lmId+"/queues/"+slug(me.u),{queue:mockQueue});}catch(e){}}
 function lmAppend(st,name,source,idx){
  const seat=mockMgrAtPick(idx,st.order);
@@ -5746,6 +5851,7 @@ async function lmAutoPickSlot(idx,source){
  if(st){lmState=st;lmSync();mockRenderAll();lmMaybeDrive();}
  return st;}
 function lmMaybeDrive(){
+ if(isViewOnly())return;
  if(mockMode!=="live"||!lmState||lmState.status!=="live")return;
  const cw=$("#roomChangeWrap");if(cw&&cw.classList.contains("on"))return;
  const pm=$("#roomPickMenu");if(pm&&pm.classList.contains("on"))return;
@@ -5868,6 +5974,7 @@ function lmSettingsHtml(){
   <div class="rs-row"><span>Host</span><b>${esc(st.host)}</b></div>
   <div class="rs-row"><span>Status</span><b>${esc(st.status)} · ${mockFilled()} of 130 picks</b></div>
   <div class="rs-row"><span>Share link</span><div class="rs-share"><input id="lmSettingsLink" readonly value="${esc(lmShareLink())}" aria-label="Mock draft invite link"><button class="btn ghost" id="lmSettingsCopyBtn" style="width:auto;flex:0 0 auto">Copy link</button></div></div>
+  <div class="rs-row"><span>Timer per pick</span>${host?`<select id="lmTimerSel" aria-label="Timer per pick">${[0,15,30,60,90].map(v=>`<option value="${v}"${st.timerSec===v?" selected":""}>${v?v+" sec":"No timer"}</option>`).join("")}</select>`:`<b>${st.timerSec?st.timerSec+" sec":"No timer"}</b>`}</div>
   ${host&&st.status==="lobby"?`<div class="rs-row"><span>Bots fill empty slots</span><label class="room-toggle"><input type="checkbox" id="lmBotsToggle" ${st.bots?"checked":""}> Bots fill</label></div>`:""}
   ${host?`<div class="rs-btns">
    ${st.status==="live"?'<button class="btn ghost" id="lmPauseBtn">Pause</button>':""}
@@ -5956,6 +6063,7 @@ let tmTradeTab="offers",tmHistFilter="all";
 const tmMgrs=()=>DATA.members.map(m=>m.u);
 const tmTeamName=u=>{const m=DATA.members.find(x=>x.u===u);return m?ownerFull(m.t):u;};
 const tmIsComm=()=>!!(me&&me.u==="karteek");
+const tmMe=()=>isViewOnly()?"karteek":(me&&me.u);
 function tmDefaultSettings(){return{leagueName:"Fasak IPL 27",lineupLock:"30 min before match",
  faabBudget:200,waiverDay:"Wednesday",waiverTime:"8:00 PM PT",tradeDeadline:"TBD",
  playoffTeams:4,captainMult:2,vcMult:1.5,momPoints:"TBD (30 or 50)",
@@ -5976,7 +6084,7 @@ async function tmLoad(){
  if(d!==undefined){tmState=d;tmLoaded=true;}
  if(TM_TABS.includes(currentTab))tmRenderAll();}
 async function tmWrite(mutator){
- if(tmBusy||!me)return false;tmBusy=true;
+ if(tmBusy||!me||isViewOnly())return false;tmBusy=true;
  try{
   for(let attempt=0;attempt<6;attempt++){
    const latest=await tmFetchRaw();
@@ -6087,7 +6195,7 @@ function tmWeekSel(){
 /* ===== Team ===== */
 function tmRenderTeam(){
  const el=$("#tmTeam");if(!el||!me)return;
- const st=tmState||tmDefaultState(),u=me.u,L=tmLineup(st,u);
+ const st=tmState||tmDefaultState(),u=tmMe(),L=tmLineup(st,u);
  const standings=tmStandings(st),rank=standings.findIndex(x=>x.u===u)+1;
  const opp=tmOpponent(tmWeek,u),t=tmTeam(JSON.parse(JSON.stringify(st)),u);
  const counts=tmCounts(L.xi);
@@ -6107,7 +6215,7 @@ function tmRenderTeam(){
    <div class="tm-btns" style="margin-top:10px"><button class="btn small" id="tmAutoSave">Save best XI</button>
    <button class="btn ghost small" id="tmAutoCancel">Cancel</button></div></div>`;}
  const capOpts=(sel,exclude)=>L.xi.filter(p=>p.name!==exclude).map(p=>`<option value="${esc(p.name)}"${p.name===sel?" selected":""}>${esc(p.name)} · ${p.role}</option>`).join("");
- el.innerHTML=tmHead(tmTeamName(u),u+" · Offseason · "+tmDraftNote(),
+ el.innerHTML=tmHead(tmTeamName(u),(isViewOnly()?"View only · viewing "+u+" · ":u+" · ")+"Offseason · "+tmDraftNote(),
   `<button class="btn ghost small" id="tmAutoBtn">Auto best XI</button>`)
  +`<div class="tm-stats">
    <div class="tm-stat"><small>Record</small><b>0-0</b></div>
@@ -6200,9 +6308,9 @@ function tmMatchupCard(st,a,b,full){
  return h+"</div>";}
 function tmRenderMatchup(){
  const el=$("#tmMatchup");if(!el||!me)return;
- const st=tmState||tmDefaultState(),opp=tmOpponent(tmWeek,me.u);
+ const st=tmState||tmDefaultState(),opp=tmOpponent(tmWeek,tmMe());
  el.innerHTML=tmHead("Matchup","Week "+tmWeek+" · preseason schedule, no results yet",tmWeekSel())
-  +(opp?tmMatchupCard(st,me.u,opp,true):'<div class="tm-panel tm-note">No matchup this week.</div>');
+  +(opp?tmMatchupCard(st,tmMe(),opp,true):'<div class="tm-panel tm-note">No matchup this week.</div>');
  tmBindWeeks(el);tmBindPlayerClicks(el);}
 function tmRenderScores(){
  const el=$("#tmScores");if(!el||!me)return;
@@ -6245,8 +6353,8 @@ function tmRenderLeague(){
 function tmRenderPlayers(){
  const el=$("#tmPlayers");if(!el||!me)return;
  const st=tmState||tmDefaultState(),owners=tmOwnerMap(st);
- const myBids=(st.bids||[]).filter(b=>b.mgr===me.u&&b.status==="pending");
- const budget=tmSettings(st).faabBudget-(((st.teams||{})[me.u]||{}).faabSpent||0);
+ const myBids=(st.bids||[]).filter(b=>b.mgr===tmMe()&&b.status==="pending");
+ const budget=tmSettings(st).faabBudget-(((st.teams||{})[tmMe()]||{}).faabSpent||0);
  const pendingMine=myBids.reduce((a,b)=>a+b.amount,0);
  let list=mockPool.slice();
  if(tmPoolRole!=="ALL")list=list.filter(p=>p.role===tmPoolRole);
@@ -6271,7 +6379,7 @@ function tmRenderPlayers(){
    const onBlock=owner&&(((st.teams||{})[owner]||{}).tradeBlock||[]).includes(p.name);
    const badges=owner?(onBlock?[["Trade block","block"]]:[]):[["Free agent","fa"]];
    const meta=owner?("Owned by "+owner):"Free agent";
-   const acts=owner===me.u?'<span class="tm-badge">Your player</span>'
+   const acts=owner===tmMe()?'<span class="tm-badge">Your player</span>'
     :owner?`<button class="tm-mini" data-tm-tradefor="${esc(p.name)}" data-owner="${esc(owner)}">Trade</button>`
     :`<button class="tm-mini" data-tm-bid="${esc(p.name)}" ${tmBiddingOpen()?"":"disabled title=\"Bidding opens after draft\""}>Bid</button>`;
    return tmPlayerRow(p,{badges,meta,actions:acts});}).join("")
@@ -6289,7 +6397,7 @@ function tmRenderPlayers(){
 function tmOpenBid(player){
  if(!tmBiddingOpen()){tmSetMsg("Bidding is paused in offseason. It opens after the real draft is complete.",true);tmRenderAll();return;}
  const st=tmState||tmDefaultState();
- const budget=tmSettings(st).faabBudget-(((st.teams||{})[me.u]||{}).faabSpent||0);
+ const budget=tmSettings(st).faabBudget-(((st.teams||{})[tmMe()]||{}).faabSpent||0);
  const roster=tmRoster(st,me.u);
  tmOpenModal("FAAB bid · "+player,
   "Blind bid from your "+budget+" remaining budget. Processed "+tmSettings(st).waiverDay+" "+tmSettings(st).waiverTime+".",
@@ -6339,14 +6447,14 @@ function tmHistoryEntries(st){
 function tmRenderTrades(){
  const el=$("#tmTrades");if(!el||!me)return;
  const st=tmState||tmDefaultState();
- if(!tmTradePartner||tmTradePartner===me.u)tmTradePartner=tmMgrs().find(u=>u!==me.u);
- const myRoster=tmRoster(st,me.u),theirRoster=tmRoster(st,tmTradePartner);
- const myBlock=new Set(((st.teams||{})[me.u]||{}).tradeBlock||[]);
+ if(!tmTradePartner||tmTradePartner===tmMe())tmTradePartner=tmMgrs().find(u=>u!==tmMe());
+ const myRoster=tmRoster(st,tmMe()),theirRoster=tmRoster(st,tmTradePartner);
+ const myBlock=new Set(((st.teams||{})[tmMe()]||{}).tradeBlock||[]);
  const check=(p,set,side)=>`<label class="tm-check"><input type="checkbox" data-tm-${side}="${esc(p.name)}" ${set.has(p.name)?"checked":""}>
   ${avatarHtml(p.name,p.team,"ava")}<span class="main"><span class="nm">${esc(p.name)}</span>
   <span class="meta" style="display:block">${p.role} · ${esc(p.team)} · proj ${p.proj}</span></span></label>`;
  const pending=(st.trades||[]).filter(t=>t.status==="pending");
- const mine=pending.filter(t=>t.from===me.u||t.to===me.u);
+ const mine=pending.filter(t=>t.from===tmMe()||t.to===tmMe());
  const blockRows=tmMgrs().flatMap(u=>(((st.teams||{})[u]||{}).tradeBlock||[])
   .map(n=>({u,p:mockByName[n]})).filter(x=>x.p));
  const seg=`<div class="tm-seg" role="tablist" aria-label="Trades">
@@ -6354,9 +6462,9 @@ function tmRenderTrades(){
    `<button role="tab" aria-selected="${tmTradeTab===v}" class="${tmTradeTab===v?"on":""}" data-tm-tradetab="${v}">${l}</button>`).join("")}</div>`;
  let body="";
  if(tmTradeTab==="bidding"){
-  const spent=((st.teams||{})[me.u]||{}).faabSpent||0;
+  const spent=((st.teams||{})[tmMe()]||{}).faabSpent||0;
   const left=tmSettings(st).faabBudget-spent;
-  const myBids=(st.bids||[]).filter(b=>b.mgr===me.u&&b.status==="pending");
+  const myBids=(st.bids||[]).filter(b=>b.mgr===tmMe()&&b.status==="pending");
   const pendingAmt=myBids.reduce((a,b)=>a+b.amount,0);
   const results=(st.bids||[]).filter(b=>b.status!=="pending").slice().reverse().slice(0,20);
   body=`<div class="tm-stats">
@@ -6386,7 +6494,7 @@ function tmRenderTrades(){
  }else{
   body=`<div class="tm-panel"><h3>${tmCounterOf?"Counter offer":"New trade"}</h3>
    <div class="tm-tools"><label class="tm-note">Trade with</label>
-    <select id="tmTradePartner">${tmMgrs().filter(u=>u!==me.u).map(u=>
+    <select id="tmTradePartner">${tmMgrs().filter(u=>u!==tmMe()).map(u=>
      `<option value="${esc(u)}"${u===tmTradePartner?" selected":""}>${esc(u)}</option>`).join("")}</select></div>
    <div class="tm-grid">
     <div><div class="tm-sec">You send</div>${myRoster.length?myRoster.map(p=>check(p,tmTradeGive,"give")).join(""):'<div class="tm-note">Your squad is empty until the draft.</div>'}</div>
@@ -6398,13 +6506,13 @@ function tmRenderTrades(){
    ${mine.length?mine.map(t=>`<div class="tm-row"><div class="main">
      <div class="nm">${esc(tmTradeSummary(t))}</div>
      <div class="meta">${new Date(t.ts).toLocaleString()}${t.parentId?" · counter":""}</div></div>
-     <div class="tm-btns">${t.to===me.u?`<button class="tm-mini on" data-tm-accept="${esc(t.id)}">Accept</button>
+     <div class="tm-btns">${t.to===tmMe()?`<button class="tm-mini on" data-tm-accept="${esc(t.id)}">Accept</button>
       <button class="tm-mini" data-tm-reject="${esc(t.id)}">Reject</button>
       <button class="tm-mini" data-tm-counter="${esc(t.id)}">Counter</button>`
      :`<button class="tm-mini" data-tm-reject="${esc(t.id)}">Withdraw</button>`}</div></div>`).join("")
    :'<div class="tm-note">No pending offers involving you.</div>'}
-   ${pending.filter(t=>t.from!==me.u&&t.to!==me.u).length?`<div class="tm-sec">Around the league</div>`+
-    pending.filter(t=>t.from!==me.u&&t.to!==me.u).map(t=>
+   ${pending.filter(t=>t.from!==tmMe()&&t.to!==tmMe()).length?`<div class="tm-sec">Around the league</div>`+
+    pending.filter(t=>t.from!==tmMe()&&t.to!==tmMe()).map(t=>
      `<div class="tm-row"><div class="main"><div class="nm">${esc(tmTradeSummary(t))}</div></div></div>`).join(""):""}
   </div>
   <div class="tm-panel"><h3>Your trade block</h3>
@@ -6416,7 +6524,7 @@ function tmRenderTrades(){
    :'<div class="tm-note">Your squad is empty until the draft.</div>'}</div>
   <div class="tm-panel"><h3>League trade block</h3>
    ${blockRows.length?blockRows.map(({u,p})=>tmPlayerRow(p,{badges:[["Trade block","block"]],
-     meta:"Owned by "+u,actions:u===me.u?'<span class="tm-badge">Yours</span>':`<button class="tm-mini" data-tm-tradefor="${esc(p.name)}" data-owner="${esc(u)}">Trade</button>`})).join("")
+     meta:"Owned by "+u,actions:u===tmMe()?'<span class="tm-badge">Yours</span>':`<button class="tm-mini" data-tm-tradefor="${esc(p.name)}" data-owner="${esc(u)}">Trade</button>`})).join("")
    :'<div class="tm-note">Nobody on the trade block yet.</div>'}</div>`;
  }
  el.innerHTML=tmHead("Trades","Offers, blind bidding and history · no veto · deadline "+tmSettings(st).tradeDeadline)+seg+body;
